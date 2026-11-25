@@ -17,7 +17,20 @@
       the async-context glue), so a minimal run loop is written here on top
       of the btstack_run_loop_base_* primitives, timed by millis() and
       serviced from esphostedBtLoop().  btstack_run_loop_execute() is never
-      used; the Arduino main loop is the driver.
+      used; the Arduino main loop is the driver.  Verified: advertising
+      reaches the air (bluetoothctl scan sees the device) and BTstack
+      timers fire from the pump.
+      Task 7 (FreeRTOS): this run loop is single-threaded by design — the
+      FreeRTOS build must either run the pump from one dedicated task (all
+      BTstack calls stay on it) or add locking around esphostedBtLoop() and
+      every BTstack entry point, and fix BluetoothLock's cyw43-based
+      implementation which is unusable without a CYW43 chip.
+    - IRQ-context invariant (Review Focus 2): no BTstack call ever happens
+      from the SPI GPIO interrupt.  In a BLE-only build the DATA_READY
+      interrupt is not even attached (only LwipIntfDev attaches it); HCI
+      frames are popped and delivered to BTstack exclusively from
+      esphostedBtLoop() in thread context.  WiFi coexistence (Task 6) must
+      keep the rxHciQueue push/pop race-free.
     - The ESPHost callback registry keeps one callback per event, so this
       module owns the ESP init-event callback for the whole build and the
       WiFi driver delegates bring-up to esphostedLinkBringUp().
