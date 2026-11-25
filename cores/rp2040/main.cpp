@@ -31,6 +31,7 @@
 #ifdef RP2350_PSRAM_CS
 #include "psram.h"
 #endif
+#include "esphosted_bt.h"
 
 RP2040 rp2040;
 extern "C" {
@@ -96,6 +97,10 @@ extern void __loop() {
 #ifdef USE_TINYUSB
     yield();
 #endif
+
+    // Bluetooth over an ESP-Hosted link: pump the SPI bus and BTstack from
+    // thread context (no-op unless ESPHOST_BT built in and BLE initialized).
+    esphostedBtLoop();
 
     if (arduino::serialEventRun) {
         arduino::serialEventRun();
