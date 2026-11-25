@@ -100,6 +100,8 @@ bool esphostedLinkBringUp(void) {
 #if defined(ESPHOST_BT) && (defined(ENABLE_BLE) || defined(ENABLE_CLASSIC))
 
 #include <btstack.h>
+#include <btstack_tlv_none.h>
+#include <ble/le_device_db_tlv.h>
 
 // ---------------------------------------------------------------------------
 // BTstack HCI transport
@@ -244,6 +246,14 @@ void esphostedBtInit(void) {
         return; // retry on the next call
     }
     btstack_memory_init();
+    // Bonding-key storage: on Pico W this is configured by
+    // btstack_cyw43_init() (flash-backed TLV); nothing does it for an
+    // ESP-Hosted controller, and the LE security manager's IRK lookup
+    // dereferences the unset device-db storage on the first connection
+    // (hard fault).  The "none" TLV is a RAM-less no-op store: the device
+    // db stays empty and bonds do not survive a reboot (a LittleFS-backed
+    // TLV can replace it later).
+    le_device_db_tlv_configure(btstack_tlv_none_init_instance(), NULL);
     btstack_run_loop_init(&s_runLoop);
     hci_init(hci_transport_esphosted_instance(), NULL);
     // No hci_set_chipset(): the C6 runs a standard LE controller, the default
