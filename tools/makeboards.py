@@ -326,12 +326,15 @@ def BuildGlobalMenuList():
     print("menu.ipbtstack=IP/Bluetooth Stack")
     print("menu.uploadmethod=Upload Method")
 
-def BuildWifiType(name, hosted = False, matter = False):
+def BuildWifiType(name, hosted = False, matter = False, hosted_bt = False):
     print("%s.menu.espwifitype.esp_at=ESP AT" % (name))
     print("%s.menu.espwifitype.esp_at.build.espwifitype=-DWIFIESPAT2" % (name))
     if hosted:
+        # hosted_bt: the co-processor firmware also exposes Bluetooth HCI over
+        # the ESP-Hosted SPI link (ESP32-C6 on the Challenger 2350 WiFi/BLE).
+        hosted_flags = "-DESPHOSTSPI=SPI1 -DESPHOST_BT" if hosted_bt else "-DESPHOSTSPI=SPI1"
         print("%s.menu.espwifitype.esp_hosted=ESP Hosted" % (name))
-        print("%s.menu.espwifitype.esp_hosted.build.espwifitype=-DESPHOSTSPI=SPI1" % (name))
+        print("%s.menu.espwifitype.esp_hosted.build.espwifitype=%s" % (name, hosted_flags))
     print("%s.menu.espwifitype.esp_now=ESP-NOW" % (name))
     print("%s.menu.espwifitype.esp_now.build.espwifitype=-DILABS_ESPNOW" % (name))
     # Hearth speaks Matter over a UART to an ESP32-C6, so it is offered only on
@@ -380,7 +383,7 @@ def MakeBoard(name, chip, vendor_name, product_name, vid, pid, pwr, boarddefine,
         BuildFlashMenu(name, chip, 2*1024*1024, [*smallfs, 1024 * 1024])
         BuildFlashMenu(name, chip, 16*1024*1024, [0, 15*1024*1024, 14*1024*1024, 12*1024*1024, 8*1024*1024, 4*1024*1024, 2*1024*1024])
     elif name == "challenger_2350_wifi6_ble5":
-        BuildWifiType(name, hosted = True, matter = True)
+        BuildWifiType(name, hosted = True, matter = True, hosted_bt = True)
         BuildCountry(name)
         BuildFlashMenu(name, chip, 8*1024*1024, [0, 7*1024*1024, 4*1024*1024, 2*1024*1024])
         BuildFlashMenu(name, chip, 16*1024*1024, [0, 15*1024*1024, 14*1024*1024, 12*1024*1024, 8*1024*1024, 4*1024*1024, 2*1024*1024])

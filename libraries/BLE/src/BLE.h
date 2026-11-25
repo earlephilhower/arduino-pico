@@ -21,6 +21,13 @@
 
 #include <_needsbt.h>
 #include <Arduino.h>
+#ifdef ESPHOST_BT
+// Textual include on purpose: the Arduino library dependency scanner follows
+// library headers, so this is what pulls the ESPHost library into the link
+// for BLE builds (the core's esphosted_bt.cpp calls into CEspControl; on
+// boards without it the code is dropped by --gc-sections).
+#include <CEspControl.h>
+#endif
 #include "BLEAddress.h"
 #include "BLEAdvertising.h"
 #include "BLEBeacon.h"
