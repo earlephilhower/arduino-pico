@@ -109,9 +109,14 @@ void BluetoothHCI::install() {
 #endif
 
 void BluetoothHCI::begin() {
-    // ESP-Hosted controller: bring up the link + BTstack transport before
-    // hci_power_control below (no-op on the CYW43/Pico W path).
-    esphostedBtInit();
+    // ESP-Hosted controller: pull the driver glue in and bring up the link +
+    // BTstack transport before hci_power_control below (no-op on the
+    // CYW43/Pico W path).  Bail out if the link never came up: BTstack is
+    // uninitialized then.
+    esphostedBtGlueInstall();
+    if (!esphostedBtInit()) {
+        return;
+    }
     _running = true;
     hci_power_control(HCI_POWER_ON);
 }

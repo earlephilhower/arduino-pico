@@ -24,19 +24,28 @@
 
 #include <_needsbt.h>
 #include <Arduino.h>
+#if defined(ESPHOST_BT) && !defined(__FREERTOS)
+#include "lwip_wrap.h"
+#else
 #include <pico/cyw43_arch.h>
+#endif
 
 class BluetoothLock {
 public:
 #if defined(ESPHOST_BT) && !defined(__FREERTOS)
-    // Bluetooth over an ESP-Hosted link (no CYW43 on the bus): on the no-OS
-    // core every BTstack call — the public API and the esphostedBtLoop()
-    // pump — runs on the main thread, and the SPI GPIO interrupt never
-    // enters BTstack, so there is nothing to serialize against.
-    // (The FreeRTOS build needs a real mutex; the cyw43_thread_* primitives
-    // below require an actual CYW43 chip.)
+    // Bluetooth over an ESP-Hosted link (no CYW43 on the bus): BTstack is
+    // serviced from the main loop (esphostedBtLoop) and, when WiFi is
+    // linked, from the lwIP/ESPHost background pump (low-priority IRQ, the
+    // role the cyw43 background async context plays on Pico W).  LWIPMutex
+    // is that lock here: the recursive async-context lock the background
+    // pump holds during its pass, plus __inLWIP which defers the SPI
+    // DATA_READY GPIO interrupt.  (The cyw43_thread_*/cyw43_arch
+    // primitives below require an actual CYW43 chip.)
     BluetoothLock() {}
     ~BluetoothLock() {}
+
+private:
+    LWIPMutex _lock;
 #elif defined(__FREERTOS)
     BluetoothLock() {
         cyw43_thread_enter();
