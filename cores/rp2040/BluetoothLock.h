@@ -28,7 +28,16 @@
 
 class BluetoothLock {
 public:
-#ifdef __FREERTOS
+#if defined(ESPHOST_BT) && !defined(__FREERTOS)
+    // Bluetooth over an ESP-Hosted link (no CYW43 on the bus): on the no-OS
+    // core every BTstack call — the public API and the esphostedBtLoop()
+    // pump — runs on the main thread, and the SPI GPIO interrupt never
+    // enters BTstack, so there is nothing to serialize against.
+    // (The FreeRTOS build needs a real mutex; the cyw43_thread_* primitives
+    // below require an actual CYW43 chip.)
+    BluetoothLock() {}
+    ~BluetoothLock() {}
+#elif defined(__FREERTOS)
     BluetoothLock() {
         cyw43_thread_enter();
     }
