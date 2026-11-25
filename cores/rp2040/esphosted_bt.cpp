@@ -9,31 +9,41 @@
     - The ESPHost driver multiplexes WiFi, control and HCI over one SPI
       link.  Frames are only exchanged when someone calls
       CEspControl::communicateWithEsp(); on the WiFi path that happens from
-      the DATA_READY GPIO interrupt (LwipIntfDev).  A BLE-only sketch has no
-      such pump, so esphostedBtLoop() provides one from thread context and
-      also delivers HCI frames to BTstack there — BTstack is never called
-      from IRQ context.
+      the DATA_READY GPIO interrupt (LwipIntfDev) and from the lwIP_Ethernet
+      background pump (low-priority IRQ).  A BLE-only sketch has no such
+      pump, so esphostedBtLoop() provides one from thread context.  When
+      lwIP_Ethernet is linked, esphostedBtInit() additionally registers the
+      same servicing pass with the background pump, so BLE keeps flowing
+      while user code blocks inside WiFiClient calls — the same model the
+      CYW43 background async context provides on Pico W (BTstack and user
+      BLE callbacks may therefore run in the low-priority background IRQ;
+      BluetoothLock serializes the main thread against it).
     - pico-sdk's prebuilt liblwip-bt.a contains no BTstack run loop (only
       the async-context glue), so a minimal run loop is written here on top
       of the btstack_run_loop_base_* primitives, timed by millis() and
-      serviced from esphostedBtLoop().  btstack_run_loop_execute() is never
-      used; the Arduino main loop is the driver.  Verified: advertising
-      reaches the air (bluetoothctl scan sees the device) and BTstack
-      timers fire from the pump.
-      Task 7 (FreeRTOS): this run loop is single-threaded by design — the
-      FreeRTOS build must either run the pump from one dedicated task (all
-      BTstack calls stay on it) or add locking around esphostedBtLoop() and
-      every BTstack entry point, and fix BluetoothLock's cyw43-based
+      serviced from esphostedBtLoop()/the background pump.
+      btstack_run_loop_execute() is never used; the Arduino main loop is the
+      driver.  Verified: advertising reaches the air (bluetoothctl scan sees
+      the device) and BTstack timers fire from the pump.
+      Task 7 (FreeRTOS): the background pump does not exist there (the LWIP
+      task polls instead); the FreeRTOS build must run the pump from one
+      dedicated task or add locking around esphostedBtLoop() and every
+      BTstack entry point, and fix BluetoothLock's cyw43-based
       implementation which is unusable without a CYW43 chip.
-    - IRQ-context invariant (Review Focus 2): no BTstack call ever happens
-      from the SPI GPIO interrupt.  In a BLE-only build the DATA_READY
-      interrupt is not even attached (only LwipIntfDev attaches it); HCI
-      frames are popped and delivered to BTstack exclusively from
-      esphostedBtLoop() in thread context.  WiFi coexistence (Task 6) must
-      keep the rxHciQueue push/pop race-free.
-    - The ESPHost callback registry keeps one callback per event, so this
-      module owns the ESP init-event callback for the whole build and the
-      WiFi driver delegates bring-up to esphostedLinkBringUp().
+    - Locking invariant: every pass over the link + BTstack (main-thread
+      esphostedBtLoop, background pump, and the public API via
+      BluetoothLock/transport) holds LWIPMutex, so the DATA_READY GPIO
+      interrupt (which pumps the same link/queues but never enters BTstack)
+      is the only other context touching CEspControl, and __inLWIP defers it
+      while any of those run.  In a BLE-only build the DATA_READY interrupt
+      is not even attached (only LwipIntfDev attaches it).
+    - The ESPHost callback registry keeps one callback per event, so the
+      ESPHost library's glue (EsphostedBtGlue.cpp) owns the ESP init-event
+      callback for the whole build; the core reaches the driver only through
+      the ops table the glue registers (esphostedBtRegisterOps), and the
+      WiFi driver delegates bring-up to esphostedLinkBringUp().  Keeping
+      CEspControl out of the core is what lets a sketch that uses neither
+      WiFi nor BLE link without the ESPHost library.
 
     Copyright (c) 2026 Pontus Oldberg
 
@@ -58,42 +68,47 @@
 
 #include <Arduino.h>
 #include <string.h>
+#include <functional>
 
-// Core sources are not given the library include paths, so reach the ESPHost
-// driver through a relative path (same pattern as sdkoverride/).  The ESPHost
-// library is pulled into the link by a textual include in the BLE library
-// (see libraries/BLE/src/BLE.cpp); the WiFi driver already depends on it.
-#include "../../libraries/ESPHost/src/CEspControl.h"
+// Link-access serialization convention (WiFi+BLE coexistence):
+// With WiFi up, the DATA_READY GPIO interrupt and the lwIP_Ethernet
+// background pump touch the very same SPI link, queues and message routing
+// that esphostedBtLoop() drives from thread context.  The rx/tx queues are
+// plain std::queue, so these contexts must never be inside the driver at
+// once.  The rule is the core's LWIPMutex: while held, __inLWIP makes the
+// GPIO IRQ defer its work (and it re-fires when released); the background
+// pump sets __inLWIP around its pass (LwipEthernet.cpp) and runs under the
+// async-context lock that LWIPMutex also takes (recursive, so BTstack
+// callbacks re-entering the transport or BluetoothLock are fine).  With the
+// WiFi library absent the weak ethernet_arch_lwip_* hooks fall back to a
+// plain recursive mutex, so BLE-only builds pay nothing.
+// FreeRTOS needs a different guard (the packet handler runs in the LWIP
+// task, not the IRQ) -- see the header comment, Task 7.
+#include "lwip_wrap.h"
 
 // ---------------------------------------------------------------------------
-// ESP-Hosted link bring-up (shared with the WiFi driver)
+// Driver hooks (registered by the ESPHost library's glue object)
 // ---------------------------------------------------------------------------
 
-static volatile bool s_linkUp = false;
+static const esphostedHciOps *s_ops = nullptr;
 
-static int esphostedInitEventCb(CCtrlMsgWrapper *resp) {
-    (void) resp;
-    s_linkUp = true;
-    return ESP_CONTROL_OK;
+void esphostedBtRegisterOps(const esphostedHciOps *ops) {
+    s_ops = ops;
 }
 
 bool esphostedLinkBringUp(void) {
-    if (s_linkUp) {
-        return true;
-    }
-    // CEspCbk keeps a single callback per event: the init-event slot belongs
-    // to this module whenever ESPHOST_BT is defined.
-    CEspControl::getInstance().listenForInitEvent(esphostedInitEventCb);
-    if (CEspControl::getInstance().initSpiDriver() != 0) {
-        return false;
-    }
-    uint32_t start = millis();
-    while (!s_linkUp && (millis() - start < 10000)) {
-        CEspControl::getInstance().communicateWithEsp();
-        delay(100);
-    }
-    return s_linkUp;
+    // Without the glue registered (no ESPHost library in the link) there is
+    // no link to bring up; callers treat false as "Bluetooth unavailable".
+    return s_ops && s_ops->bringUp();
 }
+
+// Background servicing hook (lwIP_Ethernet pump, low-priority IRQ context --
+// the same model the CYW43 async background context uses on Pico W).  Weak:
+// a BLE-only build links no lwIP_Ethernet, then esphostedBtLoop() from the
+// main loop is the only servicing point.
+extern int __addEthernetPacketHandler(std::function<void(void)>) __attribute__((weak));
+
+static int s_bgHandlerId = -1;
 
 #endif // ESPHOST_BT
 
@@ -137,12 +152,17 @@ static int esphostedTransportSendPacket(uint8_t packet_type, uint8_t *packet, in
     // BTstack passes the H4 packet type separately from the bare HCI packet;
     // the ESPHost HCI channel takes exactly that (the type travels in the
     // frame header, see the framing notes in CEspControl::sendHciPacket).
-    // sendHciPacket only queues: the bytes go out on the next
-    // communicateWithEsp() from esphostedBtLoop().  Flow control stays
-    // BTstack's job (ACL credits from HCI_Reset), like the CYW43 transport,
-    // so can_send_packet_now stays NULL.
-    int rv = CEspControl::getInstance().sendHciPacket(packet_type, packet, (uint16_t) size);
-    return rv == ESP_CONTROL_OK ? 0 : -1;
+    // sendHci only queues: the bytes go out on the next pump from
+    // esphostedBtService().  Flow control stays BTstack's job (ACL credits
+    // from HCI_Reset), like the CYW43 transport, so can_send_packet_now
+    // stays NULL.
+    // The TX queue is shared with the WiFi stack (and its DATA_READY IRQ
+    // pump), so the push runs under the link lock (see file header).
+    if (!s_ops) {
+        return -1;
+    }
+    LWIPMutex m;
+    return s_ops->sendHci(packet_type, packet, (uint16_t) size);
 }
 
 static const hci_transport_t s_transport = {
@@ -205,8 +225,7 @@ static uint32_t rlGetTimeMs(void) {
     return millis();
 }
 static void rlPollDataSourcesFromIRQ(void) {
-    // Never called: HCI delivery and run-loop servicing happen in thread
-    // context only (esphostedBtLoop), never from the SPI GPIO interrupt.
+    // Not used: data sources are polled in every esphostedBtService() pass.
 }
 static void rlExecuteOnMainThread(btstack_context_callback_registration_t *callback_registration) {
     btstack_run_loop_base_add_callback(callback_registration);
@@ -238,12 +257,18 @@ static const btstack_run_loop_t s_runLoop = {
 
 static bool s_btInited = false;
 
-void esphostedBtInit(void) {
+static void esphostedBtService(void);
+
+bool esphostedBtInit(void) {
     if (s_btInited) {
-        return;
+        return true;
     }
+    // BLE-only builds never run lwip_init(), which is where the core
+    // normally initializes __lwipMutex -- the LWIPMutex fallback uses it,
+    // and bring-up below already takes LWIPMutex.
+    recursive_mutex_init(&__lwipMutex);
     if (!esphostedLinkBringUp()) {
-        return; // retry on the next call
+        return false; // retry on the next call
     }
     btstack_memory_init();
     // Bonding-key storage: on Pico W this is configured by
@@ -258,31 +283,58 @@ void esphostedBtInit(void) {
     hci_init(hci_transport_esphosted_instance(), NULL);
     // No hci_set_chipset(): the C6 runs a standard LE controller, the default
     // (NULL) chipset needs no vendor-specific power-on commands.
+    // With WiFi linked, also service BTstack from the lwIP/ESPHost background
+    // pump so BLE keeps flowing while user code blocks in WiFiClient calls
+    // (Pico W gets this from the cyw43 background async context).
+    if (__addEthernetPacketHandler && s_bgHandlerId < 0) {
+        s_bgHandlerId = __addEthernetPacketHandler([]() {
+            esphostedBtService();
+        });
+    }
     s_btInited = true;
+    return true;
 }
 
-void esphostedBtLoop(void) {
-    if (!s_btInited) {
+// One full servicing pass: pump the SPI link, deliver HCI frames to BTstack,
+// run the BTstack run loop.  The whole pass runs under LWIPMutex (the
+// async-context lock the lwIP/ESPHost background pump also holds, plus
+// __inLWIP which defers the SPI DATA_READY GPIO interrupt); it is recursive,
+// so BTstack callbacks re-entering the transport (sendHciPacket) or the
+// public BLE API (BluetoothLock) are fine.
+static void esphostedBtService(void) {
+    if (!s_ops) {
         return;
     }
+    LWIPMutex m;
     // 1. SPI pump: flush queued HCI/control TX, store RX frames in queues.
-    CEspControl::getInstance().communicateWithEsp();
+    s_ops->pump();
 
-    // 2. Deliver HCI frames to BTstack (thread context, never from IRQ).
+    // 2. Deliver HCI frames to BTstack.  The rxHciQueue pop races the
+    //    DATA_READY IRQ's push; the link lock above excludes it.
     if (s_packetHandler) {
         uint8_t pktType = 0;
         uint16_t len;
-        while ((len = CEspControl::getInstance().getHciRx(pktType,
-                       &s_rxBuffer[HCI_INCOMING_PRE_BUFFER_SIZE],
-                       HCI_INCOMING_PACKET_BUFFER_SIZE)) > 0) {
-            s_packetHandler(pktType, &s_rxBuffer[HCI_INCOMING_PRE_BUFFER_SIZE], len);
-        }
+        do {
+            len = s_ops->getHciRx(&pktType,
+                                  &s_rxBuffer[HCI_INCOMING_PRE_BUFFER_SIZE],
+                                  HCI_INCOMING_PACKET_BUFFER_SIZE);
+            if (len > 0) {
+                s_packetHandler(pktType, &s_rxBuffer[HCI_INCOMING_PRE_BUFFER_SIZE], len);
+            }
+        } while (len > 0);
     }
 
     // 3. Service the run loop: data sources, deferred callbacks, timers.
     btstack_run_loop_base_poll_data_sources();
     btstack_run_loop_base_execute_callbacks();
     btstack_run_loop_base_process_timers(millis());
+}
+
+void esphostedBtLoop(void) {
+    if (!s_btInited) {
+        return;
+    }
+    esphostedBtService();
 }
 
 #endif // ESPHOST_BT && (ENABLE_BLE || ENABLE_CLASSIC)

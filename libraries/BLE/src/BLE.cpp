@@ -24,7 +24,8 @@
 // Textual include on purpose: the Arduino library dependency scanner ignores
 // #ifdef, so the ESPHost library is linked for any BLE build (on boards
 // without it the code is dropped by --gc-sections).  It is required because
-// the core's esphosted_bt.cpp calls into CEspControl.
+// the ESP-Hosted BT glue (EsphostedBtGlue.cpp, pulled in by
+// esphostedBtGlueInstall() in begin()) lives in that library.
 #include <CEspControl.h>
 #include <esphosted_bt.h>
 #endif
@@ -76,9 +77,15 @@ void BLEClass::setSecurity(BLESecurityMode m) {
 
 void BLEClass::begin(String name) {
 #ifdef ESPHOST_BT
-    // ESP-Hosted controller: bring up the link + BTstack transport before
-    // hci_power_control below (no-op on the CYW43/Pico W path).
-    esphostedBtInit();
+    // ESP-Hosted controller: pull the driver glue in (registers the CEspControl
+    // hooks with the core), then bring up the link + BTstack transport before
+    // hci_power_control below (no-op on the CYW43/Pico W path).  If the
+    // link never came up, BTstack is uninitialized — bail out rather than
+    // fault in l2cap_init/hci_add_event_handler.
+    esphostedBtGlueInstall();
+    if (!esphostedBtInit()) {
+        return;
+    }
 #endif
 
     _advertising.setName(name.c_str());

@@ -118,6 +118,8 @@ bool ESPHostLwIP::initHW() {
 #ifdef ESPHOST_BT
     // The init-event callback slot belongs to the core's ESP-Hosted link
     // module (shared with Bluetooth); it brings the link up idempotently.
+    // Pull the ESPHost-side glue in first so the core has driver hooks.
+    esphostedBtGlueInstall();
     if (!esphostedLinkBringUp()) {
         return false;
     }

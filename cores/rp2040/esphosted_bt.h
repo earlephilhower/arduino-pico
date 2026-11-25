@@ -43,6 +43,39 @@ extern "C" {
 #if defined(ESPHOST_BT)
 
 /**
+ * Driver hooks the ESPHost library registers at link time (see
+ * libraries/ESPHost/src/EsphostedBtGlue.cpp).  The core must not reference
+ * CEspControl directly: a sketch using neither WiFi nor BLE never links the
+ * ESPHost library, and a hard reference there would break its link.  The
+ * glue object is pulled in (and registers itself) by BLE.begin() and by the
+ * WiFi driver's initHW(), i.e. exactly when the driver is present.
+ */
+typedef struct esphostedHciOps {
+    /** Idempotent link bring-up: true once the ESP init-event handshake done */
+    bool (*bringUp)(void);
+    /** One SPI pump: flush queued TX frames, store RX frames in queues */
+    void (*pump)(void);
+    /** Queue one H4 HCI packet (type + bare packet); 0 on success */
+    int (*sendHci)(uint8_t packetType, uint8_t *packet, uint16_t size);
+    /** Pop one received HCI frame; returns packet length, 0 when empty */
+    uint16_t (*getHciRx)(uint8_t *packetType, uint8_t *buf, uint16_t bufsize);
+} esphostedHciOps;
+
+/**
+ * Register the driver hooks (called by the ESPHost library glue; last
+ * registration wins, all registrations are identical).
+ */
+void esphostedBtRegisterOps(const esphostedHciOps *ops);
+
+/**
+ * Pull the ESPHost library's BT glue into the link and register it.  Call
+ * from any entry point that needs the ESP-Hosted link (BLE.begin, WiFi
+ * driver init); without a call site the glue -- and with it the whole
+ * ESPHost driver -- stays out of sketches that use neither.
+ */
+void esphostedBtGlueInstall(void);
+
+/**
  * Idempotent ESP-Hosted link bring-up: SPI driver init + control handshake.
  * Owns the single-slot ESP init-event callback for the whole build; the WiFi
  * driver (ESPHostLwIP::initHW) delegates here too, so whichever of WiFi and
@@ -57,8 +90,10 @@ bool esphostedLinkBringUp(void);
  * One-time BTstack bring-up: esphostedLinkBringUp(), then the BTstack run
  * loop and hci_init() with the ESP-Hosted HCI transport. Call before any
  * hci_power_control() (BLEClass::begin / BluetoothHCI::begin do this).
+ * Returns true when BTstack is initialized; false if the ESP-Hosted link
+ * did not come up (callers must not touch BTstack then).
  */
-void esphostedBtInit(void);
+bool esphostedBtInit(void);
 
 /**
  * Thread-context pump: services the ESP-Hosted SPI link, delivers queued
@@ -76,16 +111,19 @@ void esphostedBtLoop(void);
 const hci_transport_t *hci_transport_esphosted_instance(void);
 
 #else // ESPHOST_BT without BTstack: keep the __loop/begin hooks compiling
+// (esphostedBtGlueInstall is declared above for all ESPHOST_BT builds; the
+// glue object itself is linked via the WiFi driver in that configuration)
 
-static inline void esphostedBtInit(void) {}
+static inline bool esphostedBtInit(void) { return true; }
 static inline void esphostedBtLoop(void) {}
 
 #endif // ENABLE_BLE || ENABLE_CLASSIC
 
 #else // !ESPHOST_BT: no-ops so unguarded call sites compile away
 
-static inline void esphostedBtInit(void) {}
+static inline bool esphostedBtInit(void) { return true; }
 static inline void esphostedBtLoop(void) {}
+static inline void esphostedBtGlueInstall(void) {}
 
 #endif // ESPHOST_BT
 
