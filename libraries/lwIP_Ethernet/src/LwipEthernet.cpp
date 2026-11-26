@@ -103,6 +103,13 @@ int __addEthernetPacketHandler(std::function<void(void)> _packetHandler) {
 #ifdef __FREERTOS
     // Only create the task if we need to poll
     if (!_ethernetTask) {
+        // The poll task only schedules: its work runs via lwip_callback(),
+        // i.e. in the LWIP task, and its first sys_timeouts_sleeptime() is
+        // a wrapped lwIP call.  Both need the LWIP task's queue, so make
+        // sure it exists (idempotent; same early start as the cyw43 driver
+        // and ESPHostLwIP::begin perform).
+        extern void __startLWIPThread();
+        __startLWIPThread();
         xTaskCreate(ethernetTask, "EthPoll", 256, nullptr, 1, &_ethernetTask);
     }
 #endif

@@ -76,6 +76,10 @@ enum EthernetLinkStatus {
 #endif
 
 #include <lwip_wrap.h>
+#ifdef ESPHOST_BT
+// esphostedBtMutex(): shared BT/link lock adopted as _hwMutex below
+#include <esphosted_bt.h>
+#endif
 
 template<class RawDev>
 class LwipIntfDev: public LwipIntf, public RawDev {
@@ -84,7 +88,15 @@ public:
         RawDev(cs, spi, intr), _spiUnit(spi), _mtu(DEFAULT_MTU), _intrPin(intr), _started(false), _default(false) {
         memset(&_netif, 0, sizeof(_netif));
 #ifdef __FREERTOS
+#ifdef ESPHOST_BT
+        // Bluetooth runs over this same SPI link (esp-hosted): adopt the
+        // core's shared recursive BT/link mutex instead of a private one,
+        // so BTstack servicing and lwIP packet handling serialize on a
+        // single lock (see cores/rp2040/esphosted_bt.h).
+        _hwMutex = (SemaphoreHandle_t)esphostedBtMutex();
+#else
         _hwMutex = xSemaphoreCreateMutex();
+#endif
 #endif
     }
 

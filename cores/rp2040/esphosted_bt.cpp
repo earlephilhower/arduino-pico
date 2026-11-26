@@ -82,9 +82,51 @@
 // callbacks re-entering the transport or BluetoothLock are fine).  With the
 // WiFi library absent the weak ethernet_arch_lwip_* hooks fall back to a
 // plain recursive mutex, so BLE-only builds pay nothing.
-// FreeRTOS needs a different guard (the packet handler runs in the LWIP
-// task, not the IRQ) -- see the header comment, Task 7.
+// Under FreeRTOS the model changes: the packet handler runs in the LWIP
+// task (not the IRQ) and LWIPMutex is a no-op, so the guard is the core's
+// shared recursive BT/link mutex instead (see esphosted_bt.h); the lwIP
+// driver adopts the same mutex as its hardware lock.
 #include "lwip_wrap.h"
+
+#ifdef __FREERTOS
+#include "FreeRTOS.h"
+#include "semphr.h"
+
+static SemaphoreHandle_t s_btLinkMutex = nullptr;
+
+void *esphostedBtMutex(void) {
+    if (!s_btLinkMutex) {
+        s_btLinkMutex = xSemaphoreCreateRecursiveMutex();
+    }
+    return s_btLinkMutex;
+}
+
+void esphostedBtLock(void) {
+    if (s_btLinkMutex) {
+        xSemaphoreTakeRecursive(s_btLinkMutex, portMAX_DELAY);
+    }
+}
+
+void esphostedBtUnlock(void) {
+    if (s_btLinkMutex) {
+        xSemaphoreGiveRecursive(s_btLinkMutex);
+    }
+}
+
+// RAII guard over the shared BT/link lock (FreeRTOS).
+class EsphostedBtGuard {
+public:
+    EsphostedBtGuard() {
+        esphostedBtLock();
+    }
+    ~EsphostedBtGuard() {
+        esphostedBtUnlock();
+    }
+};
+#else
+// no-OS: the LWIPMutex convention described above.
+typedef LWIPMutex EsphostedBtGuard;
+#endif
 
 // ---------------------------------------------------------------------------
 // Driver hooks (registered by the ESPHost library's glue object)
@@ -97,6 +139,12 @@ void esphostedBtRegisterOps(const esphostedHciOps *ops) {
 }
 
 bool esphostedLinkBringUp(void) {
+#ifdef __FREERTOS
+    // Create the shared link lock before bring-up takes it (belt & braces:
+    // the LwipIntfDev constructor already adopts/creates it whenever the
+    // WiFi driver is linked).
+    esphostedBtMutex();
+#endif
     // Without the glue registered (no ESPHost library in the link) there is
     // no link to bring up; callers treat false as "Bluetooth unavailable".
     return s_ops && s_ops->bringUp();
@@ -161,7 +209,7 @@ static int esphostedTransportSendPacket(uint8_t packet_type, uint8_t *packet, in
     if (!s_ops) {
         return -1;
     }
-    LWIPMutex m;
+    EsphostedBtGuard g;
     return s_ops->sendHci(packet_type, packet, (uint16_t) size);
 }
 
@@ -296,16 +344,17 @@ bool esphostedBtInit(void) {
 }
 
 // One full servicing pass: pump the SPI link, deliver HCI frames to BTstack,
-// run the BTstack run loop.  The whole pass runs under LWIPMutex (the
-// async-context lock the lwIP/ESPHost background pump also holds, plus
-// __inLWIP which defers the SPI DATA_READY GPIO interrupt); it is recursive,
-// so BTstack callbacks re-entering the transport (sendHciPacket) or the
-// public BLE API (BluetoothLock) are fine.
+// run the BTstack run loop.  The whole pass runs under the link lock (no-OS:
+// LWIPMutex -- the async-context lock the lwIP/ESPHost background pump also
+// holds, plus __inLWIP which defers the SPI DATA_READY GPIO interrupt;
+// FreeRTOS: the shared recursive BT/link mutex the lwIP driver adopts as
+// its hardware lock); it is recursive, so BTstack callbacks re-entering the
+// transport (sendHciPacket) or the public BLE API (BluetoothLock) are fine.
 static void esphostedBtService(void) {
     if (!s_ops) {
         return;
     }
-    LWIPMutex m;
+    EsphostedBtGuard g;
     // 1. SPI pump: flush queued HCI/control TX, store RX frames in queues.
     s_ops->pump();
 

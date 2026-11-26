@@ -144,6 +144,16 @@ bool ESPHostLwIP::initHW() {
 }
 
 bool ESPHostLwIP::begin() {
+#ifdef __FREERTOS
+    // Under FreeRTOS every wrapped lwIP call (starting with the netif_init
+    // inside lwip_init) posts work to the LWIP task's queue, so the thread
+    // must exist before LwipIntfDev::begin() runs lwip_init().  This is the
+    // same early start the cyw43 driver performs (see cyw43_wrappers.cpp);
+    // without it __wrap_lwip_init runs the real init on the caller's task
+    // and the nested wrapped calls dead-end on the not-yet-created queue.
+    extern void __startLWIPThread();
+    __startLWIPThread();
+#endif
     if (!initHW()) {
         return false;
     }
