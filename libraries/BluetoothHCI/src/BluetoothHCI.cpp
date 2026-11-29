@@ -25,12 +25,12 @@
 
 #include "BluetoothHCI.h"
 #include "BluetoothLock.h"
-#ifdef ESPHOST_BT
-// Textual include on purpose (dependency scanner ignores #ifdef): the core's
-// esphosted_bt.cpp needs the ESPHost library linked. See BLE.cpp.
+// Textual include on purpose (dependency scanner ignores #ifdef): a sketch
+// using BluetoothHCI over ESP-Hosted must link the ESPHost driver.  With
+// ESPHOST_BT undefined, esphosted_bt.h's entry points are no-ops and
+// CEspControl.h is not referenced, keeping the CYW43/Pico W build as before.
 #include <CEspControl.h>
 #include <esphosted_bt.h>
-#endif
 
 #define CCALLBACKNAME _BTHCICB
 #include <ctocppcallback.h>
