@@ -19,6 +19,7 @@ menu.exceptions=C++ Exceptions
 menu.dbgport=Debug Port
 menu.dbglvl=Debug Level
 menu.boot2=Boot Stage 2
+menu.cyw43=CYW43 Support
 menu.wificountry=WiFi Region
 menu.usbstack=USB Stack
 menu.espwifitype=ESP Wifi Type
@@ -33552,7 +33553,7 @@ soldered_nula_node_rp2040.build.ldscript=memmap_default.ld
 soldered_nula_node_rp2040.build.boot2=boot2_w25q080_2_padded_checksum
 soldered_nula_node_rp2040.build.usb_manufacturer="Soldered Electronics"
 soldered_nula_node_rp2040.build.usb_product="NULA Node"
-soldered_nula_node_rp2040.build.extra_flags=-DPICO_CYW43_SUPPORTED=1 -DCYW43_PIN_WL_DYNAMIC=1
+soldered_nula_node_rp2040.build.extra_flags=-DPICO_CYW43_SUPPORTED=1 -DCYW43_PIN_WL_DYNAMIC=1 -DPICO_CYW43_PINOUT=23,24,24,24,29,25
 soldered_nula_node_rp2040.menu.flash.16777216_0=16MB (no FS)
 soldered_nula_node_rp2040.menu.flash.16777216_0.upload.maximum_size=16773120
 soldered_nula_node_rp2040.menu.flash.16777216_0.build.flash_total=16777216
@@ -33894,7 +33895,7 @@ sparkfun_iotredboard_rp2350.build.boot2=none
 sparkfun_iotredboard_rp2350.build.usb_manufacturer="SparkFun"
 sparkfun_iotredboard_rp2350.build.usb_product="IoT RedBoard RP2350"
 sparkfun_iotredboard_rp2350.build.psram_length=0x800000
-sparkfun_iotredboard_rp2350.build.extra_flags=-DPICO_CYW43_SUPPORTED=1 -DCYW43_PIN_WL_DYNAMIC=1
+sparkfun_iotredboard_rp2350.build.extra_flags=-DPICO_CYW43_SUPPORTED=1 -DCYW43_PIN_WL_DYNAMIC=1 -DPICO_CYW43_PINOUT=24,38,38,38,37,36
 sparkfun_iotredboard_rp2350.menu.flash.16777216_0=16MB (no FS)
 sparkfun_iotredboard_rp2350.menu.flash.16777216_0.upload.maximum_size=16769024
 sparkfun_iotredboard_rp2350.menu.flash.16777216_0.build.flash_total=16777216
@@ -36707,7 +36708,7 @@ sparkfun_xrp_controller.build.boot2=none
 sparkfun_xrp_controller.build.usb_manufacturer="SparkFun"
 sparkfun_xrp_controller.build.usb_product="XRP Controller"
 sparkfun_xrp_controller.build.psram_length=0x800000
-sparkfun_xrp_controller.build.extra_flags=-DPICO_CYW43_SUPPORTED=1 -DCYW43_PIN_WL_DYNAMIC=1
+sparkfun_xrp_controller.build.extra_flags=-DPICO_CYW43_SUPPORTED=1 -DCYW43_PIN_WL_DYNAMIC=1 -DPICO_CYW43_PINOUT=26,29,29,29,28,27
 sparkfun_xrp_controller.menu.flash.16777216_0=16MB (no FS)
 sparkfun_xrp_controller.menu.flash.16777216_0.upload.maximum_size=16769024
 sparkfun_xrp_controller.menu.flash.16777216_0.build.flash_total=16777216
@@ -38009,6 +38010,345 @@ seeed_xiao_rp2350.menu.uploadmethod.picoprobe_cmsis_dap.upload.wait_for_upload_p
 seeed_xiao_rp2350.menu.uploadmethod.picoprobe_cmsis_dap.upload.maximum_data_size=524288
 seeed_xiao_rp2350.menu.uploadmethod.picoprobe_cmsis_dap.upload.tool=picoprobe_cmsis_dap
 seeed_xiao_rp2350.menu.uploadmethod.picoprobe_cmsis_dap.upload.tool.default=picoprobe_cmsis_dap
+
+# -----------------------------------
+# UNIT Electronics Pulsar RP2350A Sense
+# -----------------------------------
+unit_pulsar_rp2350a.name=UNIT Electronics Pulsar RP2350A Sense
+unit_pulsar_rp2350a.vid.0=0x2e8a
+unit_pulsar_rp2350a.pid.0=0x1189
+unit_pulsar_rp2350a.vid.1=0x2e8a
+unit_pulsar_rp2350a.pid.1=0x5189
+unit_pulsar_rp2350a.vid.2=0x2e8a
+unit_pulsar_rp2350a.pid.2=0x9189
+unit_pulsar_rp2350a.vid.3=0x2e8a
+unit_pulsar_rp2350a.pid.3=0xd189
+unit_pulsar_rp2350a.upload_port.0.vid=0x2e8a
+unit_pulsar_rp2350a.upload_port.0.pid=0x1189
+unit_pulsar_rp2350a.upload_port.1.vid=0x2e8a
+unit_pulsar_rp2350a.upload_port.1.pid=0x5189
+unit_pulsar_rp2350a.upload_port.2.vid=0x2e8a
+unit_pulsar_rp2350a.upload_port.2.pid=0x9189
+unit_pulsar_rp2350a.upload_port.3.vid=0x2e8a
+unit_pulsar_rp2350a.upload_port.3.pid=0xd189
+unit_pulsar_rp2350a.build.usbvid=-DUSBD_VID=0x2e8a
+unit_pulsar_rp2350a.build.usbpid=-DUSBD_PID=0x1189
+unit_pulsar_rp2350a.build.usbpwr=-DUSBD_MAX_POWER_MA=500
+unit_pulsar_rp2350a.build.board=UNIT_PULSAR_RP2350A
+unit_pulsar_rp2350a.build.variant=unit_pulsar_rp2350a
+unit_pulsar_rp2350a.upload.maximum_size=16777216
+unit_pulsar_rp2350a.upload.wait_for_upload_port=true
+unit_pulsar_rp2350a.upload.erase_cmd=
+unit_pulsar_rp2350a.serial.disableDTR=false
+unit_pulsar_rp2350a.serial.disableRTS=false
+unit_pulsar_rp2350a.build.f_cpu=125000000
+unit_pulsar_rp2350a.build.led=
+unit_pulsar_rp2350a.build.core=rp2040
+unit_pulsar_rp2350a.build.ldscript=memmap_default.ld
+unit_pulsar_rp2350a.build.boot2=none
+unit_pulsar_rp2350a.build.usb_manufacturer="UNIT Electronics"
+unit_pulsar_rp2350a.build.usb_product="Pulsar RP2350A Sense"
+unit_pulsar_rp2350a.build.psram_length=0x800000
+unit_pulsar_rp2350a.menu.flash.16777216_0=16MB (no FS)
+unit_pulsar_rp2350a.menu.flash.16777216_0.upload.maximum_size=16769024
+unit_pulsar_rp2350a.menu.flash.16777216_0.build.flash_total=16777216
+unit_pulsar_rp2350a.menu.flash.16777216_0.build.flash_length=16769024
+unit_pulsar_rp2350a.menu.flash.16777216_0.build.eeprom_start=285204480
+unit_pulsar_rp2350a.menu.flash.16777216_0.build.fs_start=285204480
+unit_pulsar_rp2350a.menu.flash.16777216_0.build.fs_end=285204480
+unit_pulsar_rp2350a.menu.flash.16777216_65536=16MB (Sketch: 16320KB, FS: 64KB)
+unit_pulsar_rp2350a.menu.flash.16777216_65536.upload.maximum_size=16703488
+unit_pulsar_rp2350a.menu.flash.16777216_65536.build.flash_total=16777216
+unit_pulsar_rp2350a.menu.flash.16777216_65536.build.flash_length=16703488
+unit_pulsar_rp2350a.menu.flash.16777216_65536.build.eeprom_start=285204480
+unit_pulsar_rp2350a.menu.flash.16777216_65536.build.fs_start=285138944
+unit_pulsar_rp2350a.menu.flash.16777216_65536.build.fs_end=285204480
+unit_pulsar_rp2350a.menu.flash.16777216_131072=16MB (Sketch: 16256KB, FS: 128KB)
+unit_pulsar_rp2350a.menu.flash.16777216_131072.upload.maximum_size=16637952
+unit_pulsar_rp2350a.menu.flash.16777216_131072.build.flash_total=16777216
+unit_pulsar_rp2350a.menu.flash.16777216_131072.build.flash_length=16637952
+unit_pulsar_rp2350a.menu.flash.16777216_131072.build.eeprom_start=285204480
+unit_pulsar_rp2350a.menu.flash.16777216_131072.build.fs_start=285073408
+unit_pulsar_rp2350a.menu.flash.16777216_131072.build.fs_end=285204480
+unit_pulsar_rp2350a.menu.flash.16777216_262144=16MB (Sketch: 16128KB, FS: 256KB)
+unit_pulsar_rp2350a.menu.flash.16777216_262144.upload.maximum_size=16506880
+unit_pulsar_rp2350a.menu.flash.16777216_262144.build.flash_total=16777216
+unit_pulsar_rp2350a.menu.flash.16777216_262144.build.flash_length=16506880
+unit_pulsar_rp2350a.menu.flash.16777216_262144.build.eeprom_start=285204480
+unit_pulsar_rp2350a.menu.flash.16777216_262144.build.fs_start=284942336
+unit_pulsar_rp2350a.menu.flash.16777216_262144.build.fs_end=285204480
+unit_pulsar_rp2350a.menu.flash.16777216_524288=16MB (Sketch: 15872KB, FS: 512KB)
+unit_pulsar_rp2350a.menu.flash.16777216_524288.upload.maximum_size=16244736
+unit_pulsar_rp2350a.menu.flash.16777216_524288.build.flash_total=16777216
+unit_pulsar_rp2350a.menu.flash.16777216_524288.build.flash_length=16244736
+unit_pulsar_rp2350a.menu.flash.16777216_524288.build.eeprom_start=285204480
+unit_pulsar_rp2350a.menu.flash.16777216_524288.build.fs_start=284680192
+unit_pulsar_rp2350a.menu.flash.16777216_524288.build.fs_end=285204480
+unit_pulsar_rp2350a.menu.flash.16777216_1048576=16MB (Sketch: 15MB, FS: 1MB)
+unit_pulsar_rp2350a.menu.flash.16777216_1048576.upload.maximum_size=15720448
+unit_pulsar_rp2350a.menu.flash.16777216_1048576.build.flash_total=16777216
+unit_pulsar_rp2350a.menu.flash.16777216_1048576.build.flash_length=15720448
+unit_pulsar_rp2350a.menu.flash.16777216_1048576.build.eeprom_start=285204480
+unit_pulsar_rp2350a.menu.flash.16777216_1048576.build.fs_start=284155904
+unit_pulsar_rp2350a.menu.flash.16777216_1048576.build.fs_end=285204480
+unit_pulsar_rp2350a.menu.flash.16777216_2097152=16MB (Sketch: 14MB, FS: 2MB)
+unit_pulsar_rp2350a.menu.flash.16777216_2097152.upload.maximum_size=14671872
+unit_pulsar_rp2350a.menu.flash.16777216_2097152.build.flash_total=16777216
+unit_pulsar_rp2350a.menu.flash.16777216_2097152.build.flash_length=14671872
+unit_pulsar_rp2350a.menu.flash.16777216_2097152.build.eeprom_start=285204480
+unit_pulsar_rp2350a.menu.flash.16777216_2097152.build.fs_start=283107328
+unit_pulsar_rp2350a.menu.flash.16777216_2097152.build.fs_end=285204480
+unit_pulsar_rp2350a.menu.flash.16777216_3145728=16MB (Sketch: 13MB, FS: 3MB)
+unit_pulsar_rp2350a.menu.flash.16777216_3145728.upload.maximum_size=13623296
+unit_pulsar_rp2350a.menu.flash.16777216_3145728.build.flash_total=16777216
+unit_pulsar_rp2350a.menu.flash.16777216_3145728.build.flash_length=13623296
+unit_pulsar_rp2350a.menu.flash.16777216_3145728.build.eeprom_start=285204480
+unit_pulsar_rp2350a.menu.flash.16777216_3145728.build.fs_start=282058752
+unit_pulsar_rp2350a.menu.flash.16777216_3145728.build.fs_end=285204480
+unit_pulsar_rp2350a.menu.flash.16777216_4194304=16MB (Sketch: 12MB, FS: 4MB)
+unit_pulsar_rp2350a.menu.flash.16777216_4194304.upload.maximum_size=12574720
+unit_pulsar_rp2350a.menu.flash.16777216_4194304.build.flash_total=16777216
+unit_pulsar_rp2350a.menu.flash.16777216_4194304.build.flash_length=12574720
+unit_pulsar_rp2350a.menu.flash.16777216_4194304.build.eeprom_start=285204480
+unit_pulsar_rp2350a.menu.flash.16777216_4194304.build.fs_start=281010176
+unit_pulsar_rp2350a.menu.flash.16777216_4194304.build.fs_end=285204480
+unit_pulsar_rp2350a.menu.flash.16777216_5242880=16MB (Sketch: 11MB, FS: 5MB)
+unit_pulsar_rp2350a.menu.flash.16777216_5242880.upload.maximum_size=11526144
+unit_pulsar_rp2350a.menu.flash.16777216_5242880.build.flash_total=16777216
+unit_pulsar_rp2350a.menu.flash.16777216_5242880.build.flash_length=11526144
+unit_pulsar_rp2350a.menu.flash.16777216_5242880.build.eeprom_start=285204480
+unit_pulsar_rp2350a.menu.flash.16777216_5242880.build.fs_start=279961600
+unit_pulsar_rp2350a.menu.flash.16777216_5242880.build.fs_end=285204480
+unit_pulsar_rp2350a.menu.flash.16777216_6291456=16MB (Sketch: 10MB, FS: 6MB)
+unit_pulsar_rp2350a.menu.flash.16777216_6291456.upload.maximum_size=10477568
+unit_pulsar_rp2350a.menu.flash.16777216_6291456.build.flash_total=16777216
+unit_pulsar_rp2350a.menu.flash.16777216_6291456.build.flash_length=10477568
+unit_pulsar_rp2350a.menu.flash.16777216_6291456.build.eeprom_start=285204480
+unit_pulsar_rp2350a.menu.flash.16777216_6291456.build.fs_start=278913024
+unit_pulsar_rp2350a.menu.flash.16777216_6291456.build.fs_end=285204480
+unit_pulsar_rp2350a.menu.flash.16777216_7340032=16MB (Sketch: 9MB, FS: 7MB)
+unit_pulsar_rp2350a.menu.flash.16777216_7340032.upload.maximum_size=9428992
+unit_pulsar_rp2350a.menu.flash.16777216_7340032.build.flash_total=16777216
+unit_pulsar_rp2350a.menu.flash.16777216_7340032.build.flash_length=9428992
+unit_pulsar_rp2350a.menu.flash.16777216_7340032.build.eeprom_start=285204480
+unit_pulsar_rp2350a.menu.flash.16777216_7340032.build.fs_start=277864448
+unit_pulsar_rp2350a.menu.flash.16777216_7340032.build.fs_end=285204480
+unit_pulsar_rp2350a.menu.flash.16777216_8388608=16MB (Sketch: 8MB, FS: 8MB)
+unit_pulsar_rp2350a.menu.flash.16777216_8388608.upload.maximum_size=8380416
+unit_pulsar_rp2350a.menu.flash.16777216_8388608.build.flash_total=16777216
+unit_pulsar_rp2350a.menu.flash.16777216_8388608.build.flash_length=8380416
+unit_pulsar_rp2350a.menu.flash.16777216_8388608.build.eeprom_start=285204480
+unit_pulsar_rp2350a.menu.flash.16777216_8388608.build.fs_start=276815872
+unit_pulsar_rp2350a.menu.flash.16777216_8388608.build.fs_end=285204480
+unit_pulsar_rp2350a.menu.flash.16777216_9437184=16MB (Sketch: 7MB, FS: 9MB)
+unit_pulsar_rp2350a.menu.flash.16777216_9437184.upload.maximum_size=7331840
+unit_pulsar_rp2350a.menu.flash.16777216_9437184.build.flash_total=16777216
+unit_pulsar_rp2350a.menu.flash.16777216_9437184.build.flash_length=7331840
+unit_pulsar_rp2350a.menu.flash.16777216_9437184.build.eeprom_start=285204480
+unit_pulsar_rp2350a.menu.flash.16777216_9437184.build.fs_start=275767296
+unit_pulsar_rp2350a.menu.flash.16777216_9437184.build.fs_end=285204480
+unit_pulsar_rp2350a.menu.flash.16777216_10485760=16MB (Sketch: 6MB, FS: 10MB)
+unit_pulsar_rp2350a.menu.flash.16777216_10485760.upload.maximum_size=6283264
+unit_pulsar_rp2350a.menu.flash.16777216_10485760.build.flash_total=16777216
+unit_pulsar_rp2350a.menu.flash.16777216_10485760.build.flash_length=6283264
+unit_pulsar_rp2350a.menu.flash.16777216_10485760.build.eeprom_start=285204480
+unit_pulsar_rp2350a.menu.flash.16777216_10485760.build.fs_start=274718720
+unit_pulsar_rp2350a.menu.flash.16777216_10485760.build.fs_end=285204480
+unit_pulsar_rp2350a.menu.flash.16777216_11534336=16MB (Sketch: 5MB, FS: 11MB)
+unit_pulsar_rp2350a.menu.flash.16777216_11534336.upload.maximum_size=5234688
+unit_pulsar_rp2350a.menu.flash.16777216_11534336.build.flash_total=16777216
+unit_pulsar_rp2350a.menu.flash.16777216_11534336.build.flash_length=5234688
+unit_pulsar_rp2350a.menu.flash.16777216_11534336.build.eeprom_start=285204480
+unit_pulsar_rp2350a.menu.flash.16777216_11534336.build.fs_start=273670144
+unit_pulsar_rp2350a.menu.flash.16777216_11534336.build.fs_end=285204480
+unit_pulsar_rp2350a.menu.flash.16777216_12582912=16MB (Sketch: 4MB, FS: 12MB)
+unit_pulsar_rp2350a.menu.flash.16777216_12582912.upload.maximum_size=4186112
+unit_pulsar_rp2350a.menu.flash.16777216_12582912.build.flash_total=16777216
+unit_pulsar_rp2350a.menu.flash.16777216_12582912.build.flash_length=4186112
+unit_pulsar_rp2350a.menu.flash.16777216_12582912.build.eeprom_start=285204480
+unit_pulsar_rp2350a.menu.flash.16777216_12582912.build.fs_start=272621568
+unit_pulsar_rp2350a.menu.flash.16777216_12582912.build.fs_end=285204480
+unit_pulsar_rp2350a.menu.flash.16777216_13631488=16MB (Sketch: 3MB, FS: 13MB)
+unit_pulsar_rp2350a.menu.flash.16777216_13631488.upload.maximum_size=3137536
+unit_pulsar_rp2350a.menu.flash.16777216_13631488.build.flash_total=16777216
+unit_pulsar_rp2350a.menu.flash.16777216_13631488.build.flash_length=3137536
+unit_pulsar_rp2350a.menu.flash.16777216_13631488.build.eeprom_start=285204480
+unit_pulsar_rp2350a.menu.flash.16777216_13631488.build.fs_start=271572992
+unit_pulsar_rp2350a.menu.flash.16777216_13631488.build.fs_end=285204480
+unit_pulsar_rp2350a.menu.flash.16777216_14680064=16MB (Sketch: 2MB, FS: 14MB)
+unit_pulsar_rp2350a.menu.flash.16777216_14680064.upload.maximum_size=2088960
+unit_pulsar_rp2350a.menu.flash.16777216_14680064.build.flash_total=16777216
+unit_pulsar_rp2350a.menu.flash.16777216_14680064.build.flash_length=2088960
+unit_pulsar_rp2350a.menu.flash.16777216_14680064.build.eeprom_start=285204480
+unit_pulsar_rp2350a.menu.flash.16777216_14680064.build.fs_start=270524416
+unit_pulsar_rp2350a.menu.flash.16777216_14680064.build.fs_end=285204480
+unit_pulsar_rp2350a.menu.flash.16777216_15728640=16MB (Sketch: 1MB, FS: 15MB)
+unit_pulsar_rp2350a.menu.flash.16777216_15728640.upload.maximum_size=1040384
+unit_pulsar_rp2350a.menu.flash.16777216_15728640.build.flash_total=16777216
+unit_pulsar_rp2350a.menu.flash.16777216_15728640.build.flash_length=1040384
+unit_pulsar_rp2350a.menu.flash.16777216_15728640.build.eeprom_start=285204480
+unit_pulsar_rp2350a.menu.flash.16777216_15728640.build.fs_start=269475840
+unit_pulsar_rp2350a.menu.flash.16777216_15728640.build.fs_end=285204480
+unit_pulsar_rp2350a.menu.arch.arm=ARM
+unit_pulsar_rp2350a.menu.arch.arm.build.chip=rp2350
+unit_pulsar_rp2350a.menu.arch.arm.build.toolchain=arm-none-eabi
+unit_pulsar_rp2350a.menu.arch.arm.build.toolchainpkg=pqt-gcc
+unit_pulsar_rp2350a.menu.arch.arm.build.toolchainopts=-mcpu=cortex-m33 -mthumb -march=armv8-m.main+fp+dsp -mfloat-abi=softfp -mcmse
+unit_pulsar_rp2350a.menu.arch.arm.build.uf2family=--family rp2350-arm-s --abs-block
+unit_pulsar_rp2350a.menu.arch.arm.build.mcu=cortex-m33
+unit_pulsar_rp2350a.menu.arch.riscv=RISC-V
+unit_pulsar_rp2350a.menu.arch.riscv.build.chip=rp2350-riscv
+unit_pulsar_rp2350a.menu.arch.riscv.build.toolchain=riscv32-unknown-elf
+unit_pulsar_rp2350a.menu.arch.riscv.build.toolchainpkg=pqt-gcc-riscv
+unit_pulsar_rp2350a.menu.arch.riscv.build.toolchainopts=-march=rv32imac_zicsr_zifencei_zba_zbb_zbs_zbkb -mabi=ilp32
+unit_pulsar_rp2350a.menu.arch.riscv.build.uf2family=--family rp2350-riscv --abs-block
+unit_pulsar_rp2350a.menu.arch.riscv.build.mcu=rv32imac
+unit_pulsar_rp2350a.menu.freq.150=150 MHz
+unit_pulsar_rp2350a.menu.freq.150.build.f_cpu=150000000L
+unit_pulsar_rp2350a.menu.freq.50=50 MHz
+unit_pulsar_rp2350a.menu.freq.50.build.f_cpu=50000000L
+unit_pulsar_rp2350a.menu.freq.100=100 MHz
+unit_pulsar_rp2350a.menu.freq.100.build.f_cpu=100000000L
+unit_pulsar_rp2350a.menu.freq.120=120 MHz
+unit_pulsar_rp2350a.menu.freq.120.build.f_cpu=120000000L
+unit_pulsar_rp2350a.menu.freq.125=125 MHz
+unit_pulsar_rp2350a.menu.freq.125.build.f_cpu=125000000L
+unit_pulsar_rp2350a.menu.freq.128=128 MHz
+unit_pulsar_rp2350a.menu.freq.128.build.f_cpu=128000000L
+unit_pulsar_rp2350a.menu.freq.133=133 MHz
+unit_pulsar_rp2350a.menu.freq.133.build.f_cpu=133000000L
+unit_pulsar_rp2350a.menu.freq.176=176 MHz (Overclock)
+unit_pulsar_rp2350a.menu.freq.176.build.f_cpu=176000000L
+unit_pulsar_rp2350a.menu.freq.200=200 MHz (Overclock)
+unit_pulsar_rp2350a.menu.freq.200.build.f_cpu=200000000L
+unit_pulsar_rp2350a.menu.freq.225=225 MHz (Overclock)
+unit_pulsar_rp2350a.menu.freq.225.build.f_cpu=225000000L
+unit_pulsar_rp2350a.menu.freq.240=240 MHz (Overclock)
+unit_pulsar_rp2350a.menu.freq.240.build.f_cpu=240000000L
+unit_pulsar_rp2350a.menu.freq.250=250 MHz (Overclock)
+unit_pulsar_rp2350a.menu.freq.250.build.f_cpu=250000000L
+unit_pulsar_rp2350a.menu.freq.276=276 MHz (Overclock)
+unit_pulsar_rp2350a.menu.freq.276.build.f_cpu=276000000L
+unit_pulsar_rp2350a.menu.freq.300=300 MHz (Overclock)
+unit_pulsar_rp2350a.menu.freq.300.build.f_cpu=300000000L
+unit_pulsar_rp2350a.menu.opt.Small=Small (-Os) (standard)
+unit_pulsar_rp2350a.menu.opt.Small.build.flags.optimize=-Os
+unit_pulsar_rp2350a.menu.opt.Optimize=Optimize (-O)
+unit_pulsar_rp2350a.menu.opt.Optimize.build.flags.optimize=-O
+unit_pulsar_rp2350a.menu.opt.Optimize2=Optimize More (-O2)
+unit_pulsar_rp2350a.menu.opt.Optimize2.build.flags.optimize=-O2
+unit_pulsar_rp2350a.menu.opt.Optimize3=Optimize Even More (-O3)
+unit_pulsar_rp2350a.menu.opt.Optimize3.build.flags.optimize=-O3
+unit_pulsar_rp2350a.menu.opt.Fast=Fast (-Ofast) (maybe slower)
+unit_pulsar_rp2350a.menu.opt.Fast.build.flags.optimize=-Ofast
+unit_pulsar_rp2350a.menu.opt.Debug=Debug (-Og)
+unit_pulsar_rp2350a.menu.opt.Debug.build.flags.optimize=-Og
+unit_pulsar_rp2350a.menu.opt.Disabled=Disabled (-O0)
+unit_pulsar_rp2350a.menu.opt.Disabled.build.flags.optimize=-O0
+unit_pulsar_rp2350a.menu.os.none=None
+unit_pulsar_rp2350a.menu.os.none.build.os=
+unit_pulsar_rp2350a.menu.os.freertos=FreeRTOS SMP
+unit_pulsar_rp2350a.menu.os.freertos.build.os=-D__FREERTOS
+unit_pulsar_rp2350a.menu.profile.Disabled=Disabled
+unit_pulsar_rp2350a.menu.profile.Disabled.build.flags.profile=
+unit_pulsar_rp2350a.menu.profile.Enabled=Enabled
+unit_pulsar_rp2350a.menu.profile.Enabled.build.flags.profile=-pg -D__PROFILE
+unit_pulsar_rp2350a.menu.rtti.Disabled=Disabled
+unit_pulsar_rp2350a.menu.rtti.Disabled.build.flags.rtti=-fno-rtti
+unit_pulsar_rp2350a.menu.rtti.Enabled=Enabled
+unit_pulsar_rp2350a.menu.rtti.Enabled.build.flags.rtti=
+unit_pulsar_rp2350a.menu.stackprotect.Disabled=Disabled
+unit_pulsar_rp2350a.menu.stackprotect.Disabled.build.flags.stackprotect=
+unit_pulsar_rp2350a.menu.stackprotect.Enabled=Enabled
+unit_pulsar_rp2350a.menu.stackprotect.Enabled.build.flags.stackprotect=-fstack-protector-all
+unit_pulsar_rp2350a.menu.exceptions.Disabled=Disabled
+unit_pulsar_rp2350a.menu.exceptions.Disabled.build.flags.exceptions=-fno-exceptions
+unit_pulsar_rp2350a.menu.exceptions.Disabled.build.flags.libstdcpp=-lstdc++
+unit_pulsar_rp2350a.menu.exceptions.Enabled=Enabled
+unit_pulsar_rp2350a.menu.exceptions.Enabled.build.flags.exceptions=-fexceptions
+unit_pulsar_rp2350a.menu.exceptions.Enabled.build.flags.libstdcpp=-lstdc++-exc
+unit_pulsar_rp2350a.menu.dbgport.Disabled=Disabled
+unit_pulsar_rp2350a.menu.dbgport.Disabled.build.debug_port=
+unit_pulsar_rp2350a.menu.dbgport.Serial=Serial
+unit_pulsar_rp2350a.menu.dbgport.Serial.build.debug_port=-DDEBUG_RP2040_PORT=Serial
+unit_pulsar_rp2350a.menu.dbgport.Serial1=Serial1
+unit_pulsar_rp2350a.menu.dbgport.Serial1.build.debug_port=-DDEBUG_RP2040_PORT=Serial1
+unit_pulsar_rp2350a.menu.dbgport.Serial2=Serial2
+unit_pulsar_rp2350a.menu.dbgport.Serial2.build.debug_port=-DDEBUG_RP2040_PORT=Serial2
+unit_pulsar_rp2350a.menu.dbgport.SerialSemi=SerialSemi
+unit_pulsar_rp2350a.menu.dbgport.SerialSemi.build.debug_port=-DDEBUG_RP2040_PORT=SerialSemi
+unit_pulsar_rp2350a.menu.dbglvl.None=None
+unit_pulsar_rp2350a.menu.dbglvl.None.build.debug_level=
+unit_pulsar_rp2350a.menu.dbglvl.Core=Core
+unit_pulsar_rp2350a.menu.dbglvl.Core.build.debug_level=-DDEBUG_RP2040_CORE
+unit_pulsar_rp2350a.menu.dbglvl.SPI=SPI
+unit_pulsar_rp2350a.menu.dbglvl.SPI.build.debug_level=-DDEBUG_RP2040_SPI
+unit_pulsar_rp2350a.menu.dbglvl.Wire=Wire
+unit_pulsar_rp2350a.menu.dbglvl.Wire.build.debug_level=-DDEBUG_RP2040_WIRE
+unit_pulsar_rp2350a.menu.dbglvl.BTStack=BTStack
+unit_pulsar_rp2350a.menu.dbglvl.BTStack.build.debug_level=-DDEBUG_RP2040_BTSTACK
+unit_pulsar_rp2350a.menu.dbglvl.Bluetooth=Bluetooth
+unit_pulsar_rp2350a.menu.dbglvl.Bluetooth.build.debug_level=-DDEBUG_RP2040_BLUETOOTH
+unit_pulsar_rp2350a.menu.dbglvl.LWIP=LWIP
+unit_pulsar_rp2350a.menu.dbglvl.LWIP.build.debug_level=-DLWIP_DEBUG=1
+unit_pulsar_rp2350a.menu.dbglvl.All=All
+unit_pulsar_rp2350a.menu.dbglvl.All.build.debug_level=-DDEBUG_RP2040_WIRE -DDEBUG_RP2040_SPI -DDEBUG_RP2040_CORE -DDEBUG_RP2040_BTSTACK -DDEBUG_RP2040_BLUETOOTH -DLWIP_DEBUG=1
+unit_pulsar_rp2350a.menu.dbglvl.NDEBUG=NDEBUG
+unit_pulsar_rp2350a.menu.dbglvl.NDEBUG.build.debug_level=-DNDEBUG
+unit_pulsar_rp2350a.menu.usbstack.picosdk=Pico SDK
+unit_pulsar_rp2350a.menu.usbstack.picosdk.build.usbstack_flags=
+unit_pulsar_rp2350a.menu.usbstack.tinyusb=Adafruit TinyUSB
+unit_pulsar_rp2350a.menu.usbstack.tinyusb.build.usbstack_flags=-DUSE_TINYUSB "-I{runtime.platform.path}/libraries/Adafruit_TinyUSB_Arduino/src/arduino"
+unit_pulsar_rp2350a.menu.usbstack.tinyusb_host=Adafruit TinyUSB Host (native)
+unit_pulsar_rp2350a.menu.usbstack.tinyusb_host.build.usbstack_flags=-DUSE_TINYUSB -DUSE_TINYUSB_HOST "-I{runtime.platform.path}/libraries/Adafruit_TinyUSB_Arduino/src/arduino"
+unit_pulsar_rp2350a.menu.usbstack.nousb=No USB
+unit_pulsar_rp2350a.menu.usbstack.nousb.build.usbstack_flags="-DNO_USB -DDISABLE_USB_SERIAL -I{runtime.platform.path}/tools/libpico"
+unit_pulsar_rp2350a.menu.ipbtstack.ipv4only=IPv4 Only
+unit_pulsar_rp2350a.menu.ipbtstack.ipv4only.build.libpicow=liblwip.a
+unit_pulsar_rp2350a.menu.ipbtstack.ipv4only.build.libpicowdefs=-DLWIP_IPV6=0 -DLWIP_IPV4=1
+unit_pulsar_rp2350a.menu.ipbtstack.ipv4ipv6=IPv4 + IPv6
+unit_pulsar_rp2350a.menu.ipbtstack.ipv4ipv6.build.libpicow=liblwip.a
+unit_pulsar_rp2350a.menu.ipbtstack.ipv4ipv6.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1
+unit_pulsar_rp2350a.menu.ipbtstack.ipv4btcble=IPv4 + Bluetooth
+unit_pulsar_rp2350a.menu.ipbtstack.ipv4btcble.build.libpicow=liblwip-bt.a
+unit_pulsar_rp2350a.menu.ipbtstack.ipv4btcble.build.libpicowdefs=-DLWIP_IPV6=0 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1
+unit_pulsar_rp2350a.menu.ipbtstack.ipv4ipv6btcble=IPv4 + IPv6 + Bluetooth
+unit_pulsar_rp2350a.menu.ipbtstack.ipv4ipv6btcble.build.libpicow=liblwip-bt.a
+unit_pulsar_rp2350a.menu.ipbtstack.ipv4ipv6btcble.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1
+unit_pulsar_rp2350a.menu.ipbtstack.ipv4onlybig=IPv4 Only - 32K
+unit_pulsar_rp2350a.menu.ipbtstack.ipv4onlybig.build.libpicow=liblwip.a
+unit_pulsar_rp2350a.menu.ipbtstack.ipv4onlybig.build.libpicowdefs=-DLWIP_IPV6=0 -DLWIP_IPV4=1 -D__LWIP_MEMMULT=2
+unit_pulsar_rp2350a.menu.ipbtstack.ipv4ipv6big=IPv4 + IPv6 - 32K
+unit_pulsar_rp2350a.menu.ipbtstack.ipv4ipv6big.build.libpicow=liblwip.a
+unit_pulsar_rp2350a.menu.ipbtstack.ipv4ipv6big.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -D__LWIP_MEMMULT=2
+unit_pulsar_rp2350a.menu.ipbtstack.ipv4btcblebig=IPv4 + Bluetooth - 32K
+unit_pulsar_rp2350a.menu.ipbtstack.ipv4btcblebig.build.libpicow=liblwip-bt.a
+unit_pulsar_rp2350a.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+unit_pulsar_rp2350a.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
+unit_pulsar_rp2350a.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
+unit_pulsar_rp2350a.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+unit_pulsar_rp2350a.menu.uploadmethod.default=Default (UF2)
+unit_pulsar_rp2350a.menu.uploadmethod.default.build.ram_length=512k
+unit_pulsar_rp2350a.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
+unit_pulsar_rp2350a.menu.uploadmethod.default.upload.maximum_data_size=524288
+unit_pulsar_rp2350a.menu.uploadmethod.default.upload.tool=uf2conv
+unit_pulsar_rp2350a.menu.uploadmethod.default.upload.tool.default=uf2conv
+unit_pulsar_rp2350a.menu.uploadmethod.default.upload.tool.network=uf2conv-network
+unit_pulsar_rp2350a.menu.uploadmethod.picotool=Picotool
+unit_pulsar_rp2350a.menu.uploadmethod.picotool.build.ram_length=512k
+unit_pulsar_rp2350a.menu.uploadmethod.picotool.build.debugscript=picoprobe.tcl
+unit_pulsar_rp2350a.menu.uploadmethod.picotool.build.picodebugflags=-DENABLE_PICOTOOL_USB
+unit_pulsar_rp2350a.menu.uploadmethod.picotool.upload.wait_for_upload_port=false
+unit_pulsar_rp2350a.menu.uploadmethod.picotool.upload.maximum_data_size=524288
+unit_pulsar_rp2350a.menu.uploadmethod.picotool.upload.tool=picotool
+unit_pulsar_rp2350a.menu.uploadmethod.picotool.upload.tool.default=picotool
+unit_pulsar_rp2350a.menu.uploadmethod.picoprobe_cmsis_dap=Picoprobe/Debugprobe (CMSIS-DAP)
+unit_pulsar_rp2350a.menu.uploadmethod.picoprobe_cmsis_dap.build.ram_length=512k
+unit_pulsar_rp2350a.menu.uploadmethod.picoprobe_cmsis_dap.build.debugscript=picoprobe_cmsis_dap.tcl
+unit_pulsar_rp2350a.menu.uploadmethod.picoprobe_cmsis_dap.upload.wait_for_upload_port=false
+unit_pulsar_rp2350a.menu.uploadmethod.picoprobe_cmsis_dap.upload.maximum_data_size=524288
+unit_pulsar_rp2350a.menu.uploadmethod.picoprobe_cmsis_dap.upload.tool=picoprobe_cmsis_dap
+unit_pulsar_rp2350a.menu.uploadmethod.picoprobe_cmsis_dap.upload.tool.default=picoprobe_cmsis_dap
 
 # -----------------------------------
 # uPesy RP2040 DevKit
@@ -41970,7 +42310,7 @@ waveshare_rp2350_pizero.build.ldscript=memmap_default.ld
 waveshare_rp2350_pizero.build.boot2=none
 waveshare_rp2350_pizero.build.usb_manufacturer="Waveshare"
 waveshare_rp2350_pizero.build.usb_product="RP2350 PiZero"
-waveshare_rp2350_pizero.build.psram_length=0x000000
+waveshare_rp2350_pizero.build.psram_length=0x800000
 waveshare_rp2350_pizero.menu.flash.16777216_0=16MB (no FS)
 waveshare_rp2350_pizero.menu.flash.16777216_0.upload.maximum_size=16769024
 waveshare_rp2350_pizero.menu.flash.16777216_0.build.flash_total=16777216
@@ -42153,6 +42493,22 @@ waveshare_rp2350_pizero.menu.freq.276=276 MHz (Overclock)
 waveshare_rp2350_pizero.menu.freq.276.build.f_cpu=276000000L
 waveshare_rp2350_pizero.menu.freq.300=300 MHz (Overclock)
 waveshare_rp2350_pizero.menu.freq.300.build.f_cpu=300000000L
+waveshare_rp2350_pizero.menu.psram.0mb=0MByte PSRAM
+waveshare_rp2350_pizero.menu.psram.0mb.build.psram_length=0x000000
+waveshare_rp2350_pizero.menu.psram.2mb=2MByte PSRAM
+waveshare_rp2350_pizero.menu.psram.2mb.build.psram_length=0x200000
+waveshare_rp2350_pizero.menu.psram.4mb=4MByte PSRAM
+waveshare_rp2350_pizero.menu.psram.4mb.build.psram_length=0x400000
+waveshare_rp2350_pizero.menu.psram.8mb=8MByte PSRAM
+waveshare_rp2350_pizero.menu.psram.8mb.build.psram_length=0x800000
+waveshare_rp2350_pizero.menu.psram.16mb=16MByte PSRAM
+waveshare_rp2350_pizero.menu.psram.16mb.build.psram_length=0x1600000
+waveshare_rp2350_pizero.menu.psramfreq.freq104=104 MHz
+waveshare_rp2350_pizero.menu.psramfreq.freq104.build.psram_freq=-DRP2350_PSRAM_MAX_SCK_HZ=104000000
+waveshare_rp2350_pizero.menu.psramfreq.freq109=109 MHz
+waveshare_rp2350_pizero.menu.psramfreq.freq109.build.psram_freq=-DRP2350_PSRAM_MAX_SCK_HZ=109000000
+waveshare_rp2350_pizero.menu.psramfreq.freq133=133 MHz
+waveshare_rp2350_pizero.menu.psramfreq.freq133.build.psram_freq=-DRP2350_PSRAM_MAX_SCK_HZ=133000000
 waveshare_rp2350_pizero.menu.opt.Small=Small (-Os) (standard)
 waveshare_rp2350_pizero.menu.opt.Small.build.flags.optimize=-Os
 waveshare_rp2350_pizero.menu.opt.Optimize=Optimize (-O)
@@ -42622,7 +42978,7 @@ waveshare_rp2350b_plus_w.build.boot2=none
 waveshare_rp2350b_plus_w.build.usb_manufacturer="Waveshare"
 waveshare_rp2350b_plus_w.build.usb_product="RP2350B Plus W"
 waveshare_rp2350b_plus_w.build.psram_length=0x000000
-waveshare_rp2350b_plus_w.build.extra_flags=-DPICO_CYW43_SUPPORTED=1 -DCYW43_PIN_WL_DYNAMIC=1
+waveshare_rp2350b_plus_w.build.extra_flags=-DPICO_CYW43_SUPPORTED=1 -DCYW43_PIN_WL_DYNAMIC=1 -DPICO_CYW43_PINOUT=36,37,37,37,39,38
 waveshare_rp2350b_plus_w.menu.flash.4194304_0=4MB (no FS)
 waveshare_rp2350b_plus_w.menu.flash.4194304_0.upload.maximum_size=4186112
 waveshare_rp2350b_plus_w.menu.flash.4194304_0.build.flash_total=4194304
@@ -46260,6 +46616,116 @@ generic.menu.usbstack.tinyusb_host=Adafruit TinyUSB Host (native)
 generic.menu.usbstack.tinyusb_host.build.usbstack_flags=-DUSE_TINYUSB -DUSE_TINYUSB_HOST "-I{runtime.platform.path}/libraries/Adafruit_TinyUSB_Arduino/src/arduino"
 generic.menu.usbstack.nousb=No USB
 generic.menu.usbstack.nousb.build.usbstack_flags="-DNO_USB -DDISABLE_USB_SERIAL -I{runtime.platform.path}/tools/libpico"
+generic.menu.cyw43.disabled=Disabled
+generic.menu.cyw43.disabled.build.cyw43option=
+generic.menu.cyw43.enabled=Enabled, Default R.Pi Pinout
+generic.menu.cyw43.enabled.build.cyw43option=-DPICO_CYW43_SUPPORTED=1 -DCYW43_PIN_WL_DYNAMIC=1
+generic.menu.cyw43.custom=Enabled, Custom Pinout
+generic.menu.cyw43.custom.build.cyw43option=-DPICO_CYW43_SUPPORTED=1 -DCYW43_PIN_WL_DYNAMIC=1 -DPICO_CYW43_NO_DEFAULT_INIT
+generic.menu.wificountry.worldwide=Worldwide
+generic.menu.wificountry.worldwide.build.wificc=-DWIFICC=CYW43_COUNTRY_WORLDWIDE
+generic.menu.wificountry.australia=Australia
+generic.menu.wificountry.australia.build.wificc=-DWIFICC=CYW43_COUNTRY_AUSTRALIA
+generic.menu.wificountry.austria=Austria
+generic.menu.wificountry.austria.build.wificc=-DWIFICC=CYW43_COUNTRY_AUSTRIA
+generic.menu.wificountry.belgium=Belgium
+generic.menu.wificountry.belgium.build.wificc=-DWIFICC=CYW43_COUNTRY_BELGIUM
+generic.menu.wificountry.brazil=Brazil
+generic.menu.wificountry.brazil.build.wificc=-DWIFICC=CYW43_COUNTRY_BRAZIL
+generic.menu.wificountry.canada=Canada
+generic.menu.wificountry.canada.build.wificc=-DWIFICC=CYW43_COUNTRY_CANADA
+generic.menu.wificountry.chile=Chile
+generic.menu.wificountry.chile.build.wificc=-DWIFICC=CYW43_COUNTRY_CHILE
+generic.menu.wificountry.china=China
+generic.menu.wificountry.china.build.wificc=-DWIFICC=CYW43_COUNTRY_CHINA
+generic.menu.wificountry.colombia=Colombia
+generic.menu.wificountry.colombia.build.wificc=-DWIFICC=CYW43_COUNTRY_COLOMBIA
+generic.menu.wificountry.czech_republic=Czech Republic
+generic.menu.wificountry.czech_republic.build.wificc=-DWIFICC=CYW43_COUNTRY_CZECH_REPUBLIC
+generic.menu.wificountry.denmark=Denmark
+generic.menu.wificountry.denmark.build.wificc=-DWIFICC=CYW43_COUNTRY_DENMARK
+generic.menu.wificountry.estonia=Estonia
+generic.menu.wificountry.estonia.build.wificc=-DWIFICC=CYW43_COUNTRY_ESTONIA
+generic.menu.wificountry.finland=Finland
+generic.menu.wificountry.finland.build.wificc=-DWIFICC=CYW43_COUNTRY_FINLAND
+generic.menu.wificountry.france=France
+generic.menu.wificountry.france.build.wificc=-DWIFICC=CYW43_COUNTRY_FRANCE
+generic.menu.wificountry.germany=Germany
+generic.menu.wificountry.germany.build.wificc=-DWIFICC=CYW43_COUNTRY_GERMANY
+generic.menu.wificountry.greece=Greece
+generic.menu.wificountry.greece.build.wificc=-DWIFICC=CYW43_COUNTRY_GREECE
+generic.menu.wificountry.hong_kong=Hong Kong
+generic.menu.wificountry.hong_kong.build.wificc=-DWIFICC=CYW43_COUNTRY_HONG_KONG
+generic.menu.wificountry.hungary=Hungary
+generic.menu.wificountry.hungary.build.wificc=-DWIFICC=CYW43_COUNTRY_HUNGARY
+generic.menu.wificountry.iceland=Iceland
+generic.menu.wificountry.iceland.build.wificc=-DWIFICC=CYW43_COUNTRY_ICELAND
+generic.menu.wificountry.india=India
+generic.menu.wificountry.india.build.wificc=-DWIFICC=CYW43_COUNTRY_INDIA
+generic.menu.wificountry.israel=Israel
+generic.menu.wificountry.israel.build.wificc=-DWIFICC=CYW43_COUNTRY_ISRAEL
+generic.menu.wificountry.italy=Italy
+generic.menu.wificountry.italy.build.wificc=-DWIFICC=CYW43_COUNTRY_ITALY
+generic.menu.wificountry.japan=Japan
+generic.menu.wificountry.japan.build.wificc=-DWIFICC=CYW43_COUNTRY_JAPAN
+generic.menu.wificountry.kenya=Kenya
+generic.menu.wificountry.kenya.build.wificc=-DWIFICC=CYW43_COUNTRY_KENYA
+generic.menu.wificountry.latvia=Latvia
+generic.menu.wificountry.latvia.build.wificc=-DWIFICC=CYW43_COUNTRY_LATVIA
+generic.menu.wificountry.liechtenstein=Liechtenstein
+generic.menu.wificountry.liechtenstein.build.wificc=-DWIFICC=CYW43_COUNTRY_LIECHTENSTEIN
+generic.menu.wificountry.lithuania=Lithuania
+generic.menu.wificountry.lithuania.build.wificc=-DWIFICC=CYW43_COUNTRY_LITHUANIA
+generic.menu.wificountry.luxembourg=Luxembourg
+generic.menu.wificountry.luxembourg.build.wificc=-DWIFICC=CYW43_COUNTRY_LUXEMBOURG
+generic.menu.wificountry.malaysia=Malaysia
+generic.menu.wificountry.malaysia.build.wificc=-DWIFICC=CYW43_COUNTRY_MALAYSIA
+generic.menu.wificountry.malta=Malta
+generic.menu.wificountry.malta.build.wificc=-DWIFICC=CYW43_COUNTRY_MALTA
+generic.menu.wificountry.mexico=Mexico
+generic.menu.wificountry.mexico.build.wificc=-DWIFICC=CYW43_COUNTRY_MEXICO
+generic.menu.wificountry.netherlands=Netherlands
+generic.menu.wificountry.netherlands.build.wificc=-DWIFICC=CYW43_COUNTRY_NETHERLANDS
+generic.menu.wificountry.new_zealand=New Zealand
+generic.menu.wificountry.new_zealand.build.wificc=-DWIFICC=CYW43_COUNTRY_NEW_ZEALAND
+generic.menu.wificountry.nigeria=Nigeria
+generic.menu.wificountry.nigeria.build.wificc=-DWIFICC=CYW43_COUNTRY_NIGERIA
+generic.menu.wificountry.norway=Norway
+generic.menu.wificountry.norway.build.wificc=-DWIFICC=CYW43_COUNTRY_NORWAY
+generic.menu.wificountry.peru=Peru
+generic.menu.wificountry.peru.build.wificc=-DWIFICC=CYW43_COUNTRY_PERU
+generic.menu.wificountry.philippines=Philippines
+generic.menu.wificountry.philippines.build.wificc=-DWIFICC=CYW43_COUNTRY_PHILIPPINES
+generic.menu.wificountry.poland=Poland
+generic.menu.wificountry.poland.build.wificc=-DWIFICC=CYW43_COUNTRY_POLAND
+generic.menu.wificountry.portugal=Portugal
+generic.menu.wificountry.portugal.build.wificc=-DWIFICC=CYW43_COUNTRY_PORTUGAL
+generic.menu.wificountry.singapore=Singapore
+generic.menu.wificountry.singapore.build.wificc=-DWIFICC=CYW43_COUNTRY_SINGAPORE
+generic.menu.wificountry.slovakia=Slovakia
+generic.menu.wificountry.slovakia.build.wificc=-DWIFICC=CYW43_COUNTRY_SLOVAKIA
+generic.menu.wificountry.slovenia=Slovenia
+generic.menu.wificountry.slovenia.build.wificc=-DWIFICC=CYW43_COUNTRY_SLOVENIA
+generic.menu.wificountry.south_africa=South Africa
+generic.menu.wificountry.south_africa.build.wificc=-DWIFICC=CYW43_COUNTRY_SOUTH_AFRICA
+generic.menu.wificountry.south_korea=South Korea
+generic.menu.wificountry.south_korea.build.wificc=-DWIFICC=CYW43_COUNTRY_SOUTH_KOREA
+generic.menu.wificountry.spain=Spain
+generic.menu.wificountry.spain.build.wificc=-DWIFICC=CYW43_COUNTRY_SPAIN
+generic.menu.wificountry.sweden=Sweden
+generic.menu.wificountry.sweden.build.wificc=-DWIFICC=CYW43_COUNTRY_SWEDEN
+generic.menu.wificountry.switzerland=Switzerland
+generic.menu.wificountry.switzerland.build.wificc=-DWIFICC=CYW43_COUNTRY_SWITZERLAND
+generic.menu.wificountry.taiwan=Taiwan
+generic.menu.wificountry.taiwan.build.wificc=-DWIFICC=CYW43_COUNTRY_TAIWAN
+generic.menu.wificountry.thailand=Thailand
+generic.menu.wificountry.thailand.build.wificc=-DWIFICC=CYW43_COUNTRY_THAILAND
+generic.menu.wificountry.turkey=Turkey
+generic.menu.wificountry.turkey.build.wificc=-DWIFICC=CYW43_COUNTRY_TURKEY
+generic.menu.wificountry.uk=UK
+generic.menu.wificountry.uk.build.wificc=-DWIFICC=CYW43_COUNTRY_UK
+generic.menu.wificountry.usa=USA
+generic.menu.wificountry.usa.build.wificc=-DWIFICC=CYW43_COUNTRY_USA
 generic.menu.ipbtstack.ipv4only=IPv4 Only
 generic.menu.ipbtstack.ipv4only.build.libpicow=liblwip.a
 generic.menu.ipbtstack.ipv4only.build.libpicowdefs=-DLWIP_IPV6=0 -DLWIP_IPV4=1
@@ -46730,6 +47196,116 @@ generic_rp2350.menu.usbstack.tinyusb_host=Adafruit TinyUSB Host (native)
 generic_rp2350.menu.usbstack.tinyusb_host.build.usbstack_flags=-DUSE_TINYUSB -DUSE_TINYUSB_HOST "-I{runtime.platform.path}/libraries/Adafruit_TinyUSB_Arduino/src/arduino"
 generic_rp2350.menu.usbstack.nousb=No USB
 generic_rp2350.menu.usbstack.nousb.build.usbstack_flags="-DNO_USB -DDISABLE_USB_SERIAL -I{runtime.platform.path}/tools/libpico"
+generic_rp2350.menu.cyw43.disabled=Disabled
+generic_rp2350.menu.cyw43.disabled.build.cyw43option=
+generic_rp2350.menu.cyw43.enabled=Enabled, Default R.Pi Pinout
+generic_rp2350.menu.cyw43.enabled.build.cyw43option=-DPICO_CYW43_SUPPORTED=1 -DCYW43_PIN_WL_DYNAMIC=1
+generic_rp2350.menu.cyw43.custom=Enabled, Custom Pinout
+generic_rp2350.menu.cyw43.custom.build.cyw43option=-DPICO_CYW43_SUPPORTED=1 -DCYW43_PIN_WL_DYNAMIC=1 -DPICO_CYW43_NO_DEFAULT_INIT
+generic_rp2350.menu.wificountry.worldwide=Worldwide
+generic_rp2350.menu.wificountry.worldwide.build.wificc=-DWIFICC=CYW43_COUNTRY_WORLDWIDE
+generic_rp2350.menu.wificountry.australia=Australia
+generic_rp2350.menu.wificountry.australia.build.wificc=-DWIFICC=CYW43_COUNTRY_AUSTRALIA
+generic_rp2350.menu.wificountry.austria=Austria
+generic_rp2350.menu.wificountry.austria.build.wificc=-DWIFICC=CYW43_COUNTRY_AUSTRIA
+generic_rp2350.menu.wificountry.belgium=Belgium
+generic_rp2350.menu.wificountry.belgium.build.wificc=-DWIFICC=CYW43_COUNTRY_BELGIUM
+generic_rp2350.menu.wificountry.brazil=Brazil
+generic_rp2350.menu.wificountry.brazil.build.wificc=-DWIFICC=CYW43_COUNTRY_BRAZIL
+generic_rp2350.menu.wificountry.canada=Canada
+generic_rp2350.menu.wificountry.canada.build.wificc=-DWIFICC=CYW43_COUNTRY_CANADA
+generic_rp2350.menu.wificountry.chile=Chile
+generic_rp2350.menu.wificountry.chile.build.wificc=-DWIFICC=CYW43_COUNTRY_CHILE
+generic_rp2350.menu.wificountry.china=China
+generic_rp2350.menu.wificountry.china.build.wificc=-DWIFICC=CYW43_COUNTRY_CHINA
+generic_rp2350.menu.wificountry.colombia=Colombia
+generic_rp2350.menu.wificountry.colombia.build.wificc=-DWIFICC=CYW43_COUNTRY_COLOMBIA
+generic_rp2350.menu.wificountry.czech_republic=Czech Republic
+generic_rp2350.menu.wificountry.czech_republic.build.wificc=-DWIFICC=CYW43_COUNTRY_CZECH_REPUBLIC
+generic_rp2350.menu.wificountry.denmark=Denmark
+generic_rp2350.menu.wificountry.denmark.build.wificc=-DWIFICC=CYW43_COUNTRY_DENMARK
+generic_rp2350.menu.wificountry.estonia=Estonia
+generic_rp2350.menu.wificountry.estonia.build.wificc=-DWIFICC=CYW43_COUNTRY_ESTONIA
+generic_rp2350.menu.wificountry.finland=Finland
+generic_rp2350.menu.wificountry.finland.build.wificc=-DWIFICC=CYW43_COUNTRY_FINLAND
+generic_rp2350.menu.wificountry.france=France
+generic_rp2350.menu.wificountry.france.build.wificc=-DWIFICC=CYW43_COUNTRY_FRANCE
+generic_rp2350.menu.wificountry.germany=Germany
+generic_rp2350.menu.wificountry.germany.build.wificc=-DWIFICC=CYW43_COUNTRY_GERMANY
+generic_rp2350.menu.wificountry.greece=Greece
+generic_rp2350.menu.wificountry.greece.build.wificc=-DWIFICC=CYW43_COUNTRY_GREECE
+generic_rp2350.menu.wificountry.hong_kong=Hong Kong
+generic_rp2350.menu.wificountry.hong_kong.build.wificc=-DWIFICC=CYW43_COUNTRY_HONG_KONG
+generic_rp2350.menu.wificountry.hungary=Hungary
+generic_rp2350.menu.wificountry.hungary.build.wificc=-DWIFICC=CYW43_COUNTRY_HUNGARY
+generic_rp2350.menu.wificountry.iceland=Iceland
+generic_rp2350.menu.wificountry.iceland.build.wificc=-DWIFICC=CYW43_COUNTRY_ICELAND
+generic_rp2350.menu.wificountry.india=India
+generic_rp2350.menu.wificountry.india.build.wificc=-DWIFICC=CYW43_COUNTRY_INDIA
+generic_rp2350.menu.wificountry.israel=Israel
+generic_rp2350.menu.wificountry.israel.build.wificc=-DWIFICC=CYW43_COUNTRY_ISRAEL
+generic_rp2350.menu.wificountry.italy=Italy
+generic_rp2350.menu.wificountry.italy.build.wificc=-DWIFICC=CYW43_COUNTRY_ITALY
+generic_rp2350.menu.wificountry.japan=Japan
+generic_rp2350.menu.wificountry.japan.build.wificc=-DWIFICC=CYW43_COUNTRY_JAPAN
+generic_rp2350.menu.wificountry.kenya=Kenya
+generic_rp2350.menu.wificountry.kenya.build.wificc=-DWIFICC=CYW43_COUNTRY_KENYA
+generic_rp2350.menu.wificountry.latvia=Latvia
+generic_rp2350.menu.wificountry.latvia.build.wificc=-DWIFICC=CYW43_COUNTRY_LATVIA
+generic_rp2350.menu.wificountry.liechtenstein=Liechtenstein
+generic_rp2350.menu.wificountry.liechtenstein.build.wificc=-DWIFICC=CYW43_COUNTRY_LIECHTENSTEIN
+generic_rp2350.menu.wificountry.lithuania=Lithuania
+generic_rp2350.menu.wificountry.lithuania.build.wificc=-DWIFICC=CYW43_COUNTRY_LITHUANIA
+generic_rp2350.menu.wificountry.luxembourg=Luxembourg
+generic_rp2350.menu.wificountry.luxembourg.build.wificc=-DWIFICC=CYW43_COUNTRY_LUXEMBOURG
+generic_rp2350.menu.wificountry.malaysia=Malaysia
+generic_rp2350.menu.wificountry.malaysia.build.wificc=-DWIFICC=CYW43_COUNTRY_MALAYSIA
+generic_rp2350.menu.wificountry.malta=Malta
+generic_rp2350.menu.wificountry.malta.build.wificc=-DWIFICC=CYW43_COUNTRY_MALTA
+generic_rp2350.menu.wificountry.mexico=Mexico
+generic_rp2350.menu.wificountry.mexico.build.wificc=-DWIFICC=CYW43_COUNTRY_MEXICO
+generic_rp2350.menu.wificountry.netherlands=Netherlands
+generic_rp2350.menu.wificountry.netherlands.build.wificc=-DWIFICC=CYW43_COUNTRY_NETHERLANDS
+generic_rp2350.menu.wificountry.new_zealand=New Zealand
+generic_rp2350.menu.wificountry.new_zealand.build.wificc=-DWIFICC=CYW43_COUNTRY_NEW_ZEALAND
+generic_rp2350.menu.wificountry.nigeria=Nigeria
+generic_rp2350.menu.wificountry.nigeria.build.wificc=-DWIFICC=CYW43_COUNTRY_NIGERIA
+generic_rp2350.menu.wificountry.norway=Norway
+generic_rp2350.menu.wificountry.norway.build.wificc=-DWIFICC=CYW43_COUNTRY_NORWAY
+generic_rp2350.menu.wificountry.peru=Peru
+generic_rp2350.menu.wificountry.peru.build.wificc=-DWIFICC=CYW43_COUNTRY_PERU
+generic_rp2350.menu.wificountry.philippines=Philippines
+generic_rp2350.menu.wificountry.philippines.build.wificc=-DWIFICC=CYW43_COUNTRY_PHILIPPINES
+generic_rp2350.menu.wificountry.poland=Poland
+generic_rp2350.menu.wificountry.poland.build.wificc=-DWIFICC=CYW43_COUNTRY_POLAND
+generic_rp2350.menu.wificountry.portugal=Portugal
+generic_rp2350.menu.wificountry.portugal.build.wificc=-DWIFICC=CYW43_COUNTRY_PORTUGAL
+generic_rp2350.menu.wificountry.singapore=Singapore
+generic_rp2350.menu.wificountry.singapore.build.wificc=-DWIFICC=CYW43_COUNTRY_SINGAPORE
+generic_rp2350.menu.wificountry.slovakia=Slovakia
+generic_rp2350.menu.wificountry.slovakia.build.wificc=-DWIFICC=CYW43_COUNTRY_SLOVAKIA
+generic_rp2350.menu.wificountry.slovenia=Slovenia
+generic_rp2350.menu.wificountry.slovenia.build.wificc=-DWIFICC=CYW43_COUNTRY_SLOVENIA
+generic_rp2350.menu.wificountry.south_africa=South Africa
+generic_rp2350.menu.wificountry.south_africa.build.wificc=-DWIFICC=CYW43_COUNTRY_SOUTH_AFRICA
+generic_rp2350.menu.wificountry.south_korea=South Korea
+generic_rp2350.menu.wificountry.south_korea.build.wificc=-DWIFICC=CYW43_COUNTRY_SOUTH_KOREA
+generic_rp2350.menu.wificountry.spain=Spain
+generic_rp2350.menu.wificountry.spain.build.wificc=-DWIFICC=CYW43_COUNTRY_SPAIN
+generic_rp2350.menu.wificountry.sweden=Sweden
+generic_rp2350.menu.wificountry.sweden.build.wificc=-DWIFICC=CYW43_COUNTRY_SWEDEN
+generic_rp2350.menu.wificountry.switzerland=Switzerland
+generic_rp2350.menu.wificountry.switzerland.build.wificc=-DWIFICC=CYW43_COUNTRY_SWITZERLAND
+generic_rp2350.menu.wificountry.taiwan=Taiwan
+generic_rp2350.menu.wificountry.taiwan.build.wificc=-DWIFICC=CYW43_COUNTRY_TAIWAN
+generic_rp2350.menu.wificountry.thailand=Thailand
+generic_rp2350.menu.wificountry.thailand.build.wificc=-DWIFICC=CYW43_COUNTRY_THAILAND
+generic_rp2350.menu.wificountry.turkey=Turkey
+generic_rp2350.menu.wificountry.turkey.build.wificc=-DWIFICC=CYW43_COUNTRY_TURKEY
+generic_rp2350.menu.wificountry.uk=UK
+generic_rp2350.menu.wificountry.uk.build.wificc=-DWIFICC=CYW43_COUNTRY_UK
+generic_rp2350.menu.wificountry.usa=USA
+generic_rp2350.menu.wificountry.usa.build.wificc=-DWIFICC=CYW43_COUNTRY_USA
 generic_rp2350.menu.ipbtstack.ipv4only=IPv4 Only
 generic_rp2350.menu.ipbtstack.ipv4only.build.libpicow=liblwip.a
 generic_rp2350.menu.ipbtstack.ipv4only.build.libpicowdefs=-DLWIP_IPV6=0 -DLWIP_IPV4=1

@@ -94,6 +94,7 @@ extern "C" {
 #include "./lwip-wrappers/wrap_sntp_functions.inc"
 #include "./lwip-wrappers/wrap_ethernet_functions.inc"
 #include "./lwip-wrappers/wrap_timeouts_functions.inc"
+#include "./lwip-wrappers/wrap_lwiperf_functions.inc"
 
 
 #if defined(PICO_CYW43_SUPPORTED)
