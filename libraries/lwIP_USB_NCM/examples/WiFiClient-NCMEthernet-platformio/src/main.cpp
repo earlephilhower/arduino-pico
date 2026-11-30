@@ -16,11 +16,16 @@ IPAddress my_static_gateway(192, 168, 137, 1);
 IPAddress my_static_dns(192, 168, 137, 1);
 
 // #define USE_REAL_UART
+#define USE_LWIPERF
 
 #if defined(USE_REAL_UART)
 #define SER Serial1
 #else
 #define SER Serial
+#endif
+
+#ifdef USE_LWIPERF
+#include "lwip/apps/lwiperf.h"
 #endif
 
 void setup() {
@@ -56,6 +61,19 @@ void setup() {
     delay(5000);
 }
 
+#ifdef USE_LWIPERF
+static void lwiperf_report(void *arg, enum lwiperf_report_type report_type,
+  const ip_addr_t* local_addr, u16_t local_port, const ip_addr_t* remote_addr, u16_t remote_port,
+  u32_t bytes_transferred, u32_t ms_duration, u32_t bandwidth_kbitpsec) {
+  LWIP_UNUSED_ARG(arg);
+  LWIP_UNUSED_ARG(local_addr);
+  LWIP_UNUSED_ARG(local_port);
+
+  printf("IPERF report: type=%d, remote: %s:%d, total bytes: %" U32_F", duration in ms: %" U32_F", kbits/s: %" U32_F"\n",
+    (int)report_type, ipaddr_ntoa(remote_addr), (int)remote_port, bytes_transferred, ms_duration, bandwidth_kbitpsec);
+}
+#endif
+
 void loop() {
     static unsigned long next_msg = 0;
     static bool led_on = false;
@@ -74,6 +92,9 @@ void loop() {
         SER.println("");
         if (!connected) {
             SER.println("Ethernet connected");
+#ifdef USE_LWIPERF
+            lwiperf_start_tcp_server_default(lwiperf_report, NULL);
+#endif
         }
         SER.println("IP address: ");
         SER.println(eth.localIP());
