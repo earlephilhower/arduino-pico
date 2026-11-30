@@ -1,0 +1,16 @@
+-Wl,--undefined=runtime_init_install_ram_vector_table
+-Wl,--undefined=__pre_init_runtime_init_clocks
+-Wl,--undefined=__pre_init_runtime_init_bootrom_reset
+-Wl,--undefined=__pre_init_runtime_init_early_resets
+-Wl,--undefined=__pre_init_runtime_init_usb_power_down
+-Wl,--undefined=__pre_init_runtime_init_clocks
+-Wl,--undefined=__pre_init_runtime_init_post_clock_resets
+-Wl,--undefined=__pre_init_runtime_init_spin_locks_reset
+-Wl,--undefined=__pre_init_runtime_init_boot_locks_reset
+-Wl,--undefined=__pre_init_runtime_init_bootrom_locking_enable
+-Wl,--undefined=__pre_init_runtime_init_mutex
+-Wl,--undefined=__pre_init_runtime_init_default_alarm_pool
+-Wl,--undefined=__pre_init_first_per_core_initializer
+-Wl,--undefined=__pre_init_runtime_init_per_core_bootrom_reset
+-Wl,--undefined=__pre_init_runtime_init_per_core_h3_irq_registers
+-Wl,--undefined=__pre_init_runtime_init_per_core_irq_priorities
