@@ -1,0 +1,5 @@
+-Wl,--wrap=lwiperf_abort
+-Wl,--wrap=lwiperf_start_tcp_client
+-Wl,--wrap=lwiperf_start_tcp_client_default
+-Wl,--wrap=lwiperf_start_tcp_server
+-Wl,--wrap=lwiperf_start_tcp_server_default

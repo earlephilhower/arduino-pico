@@ -7,3 +7,4 @@ for i in mdns sntp; do
 done
 ../../../tools/makewrapper.py -s ../../../pico-sdk/lib/lwip/src/include/lwip/timeouts.h -p wrap_timeouts
 ../../../tools/makewrapper.py -s ../../../pico-sdk/lib/lwip/src/include/netif/ethernet.h -p wrap_ethernet
+../../../tools/makewrapper.py -s ../../../pico-sdk/lib/lwip/src/include/lwip/apps/lwiperf.h -p wrap_lwiperf
