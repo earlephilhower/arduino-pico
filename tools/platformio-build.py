@@ -188,7 +188,7 @@ env.Append(
         "-Wl,--gc-sections",
         "-Wl,--unresolved-symbols=report-all",
         "-Wl,--warn-common",
-        "@%s" % os.path.join(FRAMEWORK_DIR, "lib", "/platform_undefined.txt"),
+        "@%s" % os.path.join(FRAMEWORK_DIR, "lib", "platform_undefined.txt"),
     ] + toolopts,
 
     LIBSOURCE_DIRS=[os.path.join(FRAMEWORK_DIR, "libraries")],
