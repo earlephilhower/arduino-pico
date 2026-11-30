@@ -9,13 +9,15 @@ import sys
 import argparse
 import subprocess
 import re
+import os
 
 parser = argparse.ArgumentParser(description='Wrapper file generator')
 parser.add_argument('-s', '--source', action='store', required=True, help='source header file')
 parser.add_argument('-p', '--prefix', action='store', required=True, help='output file prefix')
 parser.add_argument('-m', '--mutex', action='store', required=False, default='LWIPMutex', help='mutex class for event handler')
-parser.add_argument('-t', '--threadcheck', action='store', required=False, default='__isLWIPThread', help='function returns is thread is worker thread')
+parser.add_argument('-t', '--threadcheck', action='store', required=False, default='__isLWIPThread', help='function returns if thread is worker thread')
 parser.add_argument('-q', '--messagequeue', action='store', required=False, default='__lwip', help='freertos message queue function')
+parser.add_argument('-u', '--updatecorewrap', action='store_true', default=False, required=False, help='rewrite core_wrap section')
 
 args = parser.parse_args()
 
@@ -221,3 +223,27 @@ with open(args.prefix + "_cases.inc", "w") as f:
 
 with open(args.prefix + "_wraps.inc", "w") as f:
     f.write("\n".join(links) + "\n")
+
+if args.updatecorewrap:
+    corewraps = ""
+    fn = os.path.abspath(os.path.dirname(__file__)) + "/../lib/core_wrap.txt"
+    with open(fn, "r") as f:
+        corewraps = f.readlines()
+    skip = False
+    found = False
+    with open(fn, "w") as f:
+        for i in range(len(corewraps)):
+            if corewraps[i].startswith("-Wl,--wrap=BEGIN_" + args.prefix):
+                skip = True
+                found = True
+                f.write(corewraps[i]);
+                f.write("\n".join(links) + "\n")
+            elif not skip:
+                f.write(corewraps[i])
+            elif corewraps[i].startswith("-Wl,--wrap=END_" + args.prefix):
+                f.write(corewraps[i]);
+                skip = False
+        if skip:
+            f.write("-Wl,--wrap=END_" + args.prefix)
+    if not found:
+        raise LookupError("section not found: " + "-Wl,--wrap=BEGIN_" + args.prefix)
