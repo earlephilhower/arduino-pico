@@ -55,6 +55,16 @@ void __initLWIPThreadMutex() {
     }
 }
 
+bool __isLWIPThreadStarted() {
+    bool ret = false;
+    xSemaphoreTake(__lwipInitMutex, portMAX_DELAY);
+    if (__lwipQueue) {
+        ret = true;
+    }
+    xSemaphoreGive(__lwipInitMutex);
+    return ret;
+}
+
 void __startLWIPThread() {
     static bool initted = false;
     // Also blocks the new LWIP task's re-entry from lwip_init() until creation is complete.

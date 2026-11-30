@@ -26,6 +26,9 @@
 // Create the startup mutex before the scheduler starts
 void __initLWIPThreadMutex();
 
+// Check if __startLWIPThread has been called already
+bool __isLWIPThreadStarted();
+
 // Create the thread and work queue
 void __startLWIPThread();
 

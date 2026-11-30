@@ -14,7 +14,8 @@ parser = argparse.ArgumentParser(description='Wrapper file generator')
 parser.add_argument('-s', '--source', action='store', required=True, help='source header file')
 parser.add_argument('-p', '--prefix', action='store', required=True, help='output file prefix')
 parser.add_argument('-m', '--mutex', action='store', required=False, default='LWIPMutex', help='mutex class for event handler')
-parser.add_argument('-t', '--threadcheck', action='store', required=False, default='__isLWIPThread', help='function returns is thread is worker thread')
+parser.add_argument('-t', '--threadcheck', action='store', required=False, default='__isLWIPThread', help='function returns if thread is worker thread')
+parser.add_argument('--threadstartedcheck', action='store', required=False, default='__isLWIPThreadStarted', help='function returns if worker thread is started already')
 parser.add_argument('-q', '--messagequeue', action='store', required=False, default='__lwip', help='freertos message queue function')
 
 args = parser.parse_args()
@@ -79,6 +80,9 @@ skips['TCP_PCB_COMMON'] = 1
 skipfirst = {}
 skipfirst['netif_add'] = 1
 
+threadstartedcheck = {}
+threadstartedcheck['dns_setserver'] = 1
+
 enumtypes = []
 externdefs = []
 structs = []
@@ -140,7 +144,11 @@ for line in ctags.stdout.readlines():
 
         funcdef = functype + " __wrap_" + func +  api['signature'] + " {\n"
         funcdef = funcdef + "#ifdef __FREERTOS\n"
-        funcdef = funcdef + "    if (!" + args.threadcheck + "()) {\n"
+        if func in threadstartedcheck:
+            started_check = " && " + args.threadstartedcheck + "()"
+        else:
+            started_check = ""
+        funcdef = funcdef + "    if (!" + args.threadcheck + "()" + started_check + ") {\n"
         if not functype == "void":
             funcdef = funcdef + "        " + functype + " ret;\n"
         funcdef = funcdef + "        __" + func + "_req req = { "
