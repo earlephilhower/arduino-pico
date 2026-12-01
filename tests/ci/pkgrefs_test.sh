@@ -2,14 +2,19 @@
 
 set -e
 
+mkdir -p ./pkgbin
+
 fail=0
 for i in $(cat ./package/package_pico_index.template.json | jq '.packages[0]."tools" | .[] | .systems[] | "\(.url) \(.checksum)"' | sort -u | sed 's/ /@/'); do
     url=$(echo $i | sed 's/@/ /' | cut -f2 -d\" | cut -f1 -d' ')
     sha=$(echo $i | sed 's/@/ /' | cut -f2 -d\" | cut -f2 -d' ' | cut -f2 -d:)
-    echo "INFO:  Checking $url"
-    rm -f file.bin
-    wget --quiet -O file.bin $url
-    calc=$(sha256sum file.bin | cut -f1 -d" ")
+    file=$(basename $url)
+    echo "INFO:  Checking $file from $url"
+    if [ ! -e ./pkgbin/$file ]; then
+        echo Downloading $file from $url
+        curl -Ss --output ./pkgbin/$file -L $url
+    fi
+    calc=$(sha256sum ./pkgbin/$file | cut -f1 -d" ")
     if [ "$sha" != "$calc" ]; then
         echo "ERROR:  Download failed or SHA mismatch for $url"
         echo "ERROR:  Expected $sha"
