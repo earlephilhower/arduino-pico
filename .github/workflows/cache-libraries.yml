@@ -1,0 +1,33 @@
+# Run whenever it is manually triggered
+
+name: Cache Arduino Libraries
+
+permissions:
+  contents: read
+  pull-requests: write
+
+on:
+  workflow_dispatch:
+
+jobs:
+  cache-libraries:
+    name: Download Arduino libraries and cache
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        submodules: false
+    - name: Cache Arduino Libraries
+      id: cache-libraries
+      uses: actions/cache@v6
+      with:
+        path: ./libzip
+        key: libzip-${{ hashFiles('tests/common.sh') }}
+        enableCrossOsArchive: true
+    - name: Download Arduino library ZIP files
+          run: |
+            source tests/common.sh
+            install_libraries
