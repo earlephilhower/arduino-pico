@@ -73,7 +73,7 @@ jobs:
       uses: actions/cache@v6
       with:
         path: ./libzip
-        key: ${{ hashFiles('tests/common.sh') }}
+        key: libzip-${{ hashFiles('tests/common.sh') }}
         enableCrossOsArchive: true
     - name: Build Sketches
       env:
@@ -111,7 +111,7 @@ jobs:
       uses: actions/cache@v6
       with:
         path: ./libzip
-        key: ${{ hashFiles('tests/common.sh') }}
+        key: libzip-${{ hashFiles('tests/common.sh') }}
         enableCrossOsArchive: true
     - name: Build Sketches
       env:
@@ -149,7 +149,7 @@ jobs:
       uses: actions/cache@v6
       with:
         path: ./libzip
-        key: ${{ hashFiles('tests/common.sh') }}
+        key: libzip-${{ hashFiles('tests/common.sh') }}
         enableCrossOsArchive: true
     - name: Build Sketches
       env:
@@ -184,7 +184,7 @@ jobs:
       uses: actions/cache@v6
       with:
         path: ./libzip
-        key: ${{ hashFiles('tests/common.sh') }}
+        key: libzip-${{ hashFiles('tests/common.sh') }}
         enableCrossOsArchive: true
     - name: Build Sketches
       env:
@@ -217,7 +217,7 @@ jobs:
       uses: actions/cache@v6
       with:
         path: ./libzip
-        key: ${{ hashFiles('tests/common.sh') }}
+        key: libzip-${{ hashFiles('tests/common.sh') }}
         enableCrossOsArchive: true
     - name: Build Sketch
       env:
@@ -260,7 +260,7 @@ jobs:
       uses: actions/cache@v6
       with:
         path: ./libzip
-        key: ${{ hashFiles('tests/common.sh') }}
+        key: libzip-${{ hashFiles('tests/common.sh') }}
         enableCrossOsArchive: true
     - name: Build Sketch
       env:
