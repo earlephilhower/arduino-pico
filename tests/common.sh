@@ -193,7 +193,11 @@ function install_libraries()
         Arduino_MIDI_Library-5.0.2.zip@https://github.com/FortySevenEffects/arduino_midi_library/archive/refs/tags/5.0.2.zip ; do
             zipfile=$(echo $i | cut -f1 -d@)
             url=$(echo $i | cut -f2- -d@)
-            { test -r ./libzip/$zipfile || echo Downloading $zipfile || curl --verbose --output ./libzip/$zipfile -L $url; } && unzip -d $HOME/Arduino/libraries -qo ./libzip/$zipfile
+            if [ ! -e ./libzip/$zipfile ]; then
+                echo Downloading $zipfile from $url
+                curl --verbose --output ./libzip/$zipfile -L $url
+            fi
+            unzip -d $HOME/Arduino/libraries -qo ./libzip/$zipfile
     done
 }
 
