@@ -45,20 +45,12 @@ typedef struct {
 static void lwipThread(void *params);
 static TaskHandle_t __lwipTask;
 static QueueHandle_t __lwipQueue;
-static SemaphoreHandle_t __lwipInitMutex;
 
-void __initLWIPThreadMutex() {
-    // Create before the scheduler starts so the mutex itself cannot be initialized twice.
-    __lwipInitMutex = xSemaphoreCreateMutex();
-    if (!__lwipInitMutex) {
-        panic("Unable to allocate LWIP init mutex");
-    }
-}
 
+// Called from a global Ethernet constructor at C runtime init, so on core 0 and serialized.
 void __startLWIPThread() {
     static bool initted = false;
     // Also blocks the new LWIP task's re-entry from lwip_init() until creation is complete.
-    xSemaphoreTake(__lwipInitMutex, portMAX_DELAY);
     if (!initted) {
         __lwipQueue = xQueueCreate(LWIP_WORK_ENTRIES, sizeof(LWIPWork));
         if (!__lwipQueue) {
@@ -70,7 +62,6 @@ void __startLWIPThread() {
         vTaskCoreAffinitySet(__lwipTask, 1 << 0);
         initted = true;
     }
-    xSemaphoreGive(__lwipInitMutex);
 }
 
 extern "C" void __lwip(__lwip_op op, void *req, bool fromISR) {
