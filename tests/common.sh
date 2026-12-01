@@ -182,7 +182,7 @@ function build_sketches()
 
 function install_libraries()
 {
-    mkdir -p $HOME/Arduino/libraries
+    mkdir -p $HOME/Arduino/libraries ./libzip
     for i in \
         ArduinoJson-v6.11.0.zip@https://github.com/bblanchon/ArduinoJson/releases/download/v6.11.0/ArduinoJson-v6.11.0.zip \
         Adafruit_SPIFlash-3.4.1.zip@https://github.com/adafruit/Adafruit_SPIFlash/archive/refs/tags/3.4.1.zip \
