@@ -12,10 +12,7 @@ on:
 jobs:
   cache-libraries:
     name: Download Arduino libraries and cache
-    strategy:
-      matrix:
-        os: [windows-latest, ubuntu-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v7
       with:

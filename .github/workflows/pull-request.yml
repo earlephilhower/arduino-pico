@@ -68,6 +68,13 @@ jobs:
       with:
         path: ./tools/dist
         key: ${{ runner.os }}-${{ hashFiles('package/package_pico_index.template.json', 'tests/common.sh') }}
+    - name: Cache Arduino Libraries
+      id: cache-libraries
+      uses: actions/cache@v6
+      with:
+        path: ./libzip
+        key: libzip-${{ hashFiles('tests/common.sh') }}
+        enableCrossOsArchive: true
     - name: Build Sketches
       env:
         BUILD_PARITY: custom
@@ -99,6 +106,13 @@ jobs:
       with:
         path: ./tools/dist
         key: ${{ runner.os }}-${{ hashFiles('package/package_pico_index.template.json', 'tests/common.sh') }}
+    - name: Cache Arduino Libraries
+      id: cache-libraries
+      uses: actions/cache@v6
+      with:
+        path: ./libzip
+        key: libzip-${{ hashFiles('tests/common.sh') }}
+        enableCrossOsArchive: true
     - name: Build Sketches
       env:
         BUILD_PARITY: custom
@@ -130,6 +144,13 @@ jobs:
       with:
         path: ./tools/dist
         key: ${{ runner.os }}-${{ hashFiles('package/package_pico_index.template.json', 'tests/common.sh') }}
+    - name: Cache Arduino Libraries
+      id: cache-libraries
+      uses: actions/cache@v6
+      with:
+        path: ./libzip
+        key: libzip-${{ hashFiles('tests/common.sh') }}
+        enableCrossOsArchive: true
     - name: Build Sketches
       env:
         BUILD_PARITY: custom
@@ -158,6 +179,13 @@ jobs:
       with:
         path: ./tools/dist
         key: ${{ runner.os }}-${{ hashFiles('package/package_pico_index.template.json', 'tests/common.sh') }}
+    - name: Cache Arduino Libraries
+      id: cache-libraries
+      uses: actions/cache@v6
+      with:
+        path: ./libzip
+        key: libzip-${{ hashFiles('tests/common.sh') }}
+        enableCrossOsArchive: true
     - name: Build Sketches
       env:
         BUILD_PARITY: custom
@@ -184,6 +212,13 @@ jobs:
       with:
         path: ./tools/dist
         key: ${{ runner.os }}-${{ hashFiles('package/package_pico_index.template.json', 'tests/common.sh') }}
+    - name: Cache Arduino Libraries
+      id: cache-libraries
+      uses: actions/cache@v6
+      with:
+        path: ./libzip
+        key: libzip-${{ hashFiles('tests/common.sh') }}
+        enableCrossOsArchive: true
     - name: Build Sketch
       env:
         WINDOWS: 1
@@ -220,6 +255,13 @@ jobs:
       with:
         path: ./tools/dist
         key: ${{ runner.os }}-${{ hashFiles('package/package_pico_index.template.json', 'tests/common.sh') }}
+    - name: Cache Arduino Libraries
+      id: cache-libraries
+      uses: actions/cache@v6
+      with:
+        path: ./libzip
+        key: libzip-${{ hashFiles('tests/common.sh') }}
+        enableCrossOsArchive: true
     - name: Build Sketch
       env:
         MACOSX: 1
