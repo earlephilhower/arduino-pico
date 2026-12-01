@@ -49,9 +49,13 @@ compiler.warning_flags.default=-Werror=return-type -Wno-psabi
 compiler.warning_flags.more=-Wall -Werror=return-type -Wno-ignored-qualifiers -Wno-psabi
 compiler.warning_flags.all=-Wall -Wextra -Werror=return-type -Wno-psabi -Wno-type-limits
 
+compiler.flashdefines=-DPICO_FLASH_SIZE_BYTES={build.flash_total} -DFS_START={build.fs_start} -DFS_END={build.fs_end}
 compiler.netdefines={build.libpicowdefs} -DLWIP_IGMP=1 -DLWIP_CHECKSUM_CTRL_PER_NETIF=1 {build.cyw43option}
 compiler.psramdefines={build.psram_cs} {build.psram_freq}
-compiler.defines={build.os} {build.led} {build.usbstack_flags} {build.usbpid} {build.usbvid} {build.usbpwr} {compiler.psramdefines} '-DUSB_MANUFACTURER={build.usb_manufacturer}' '-DUSB_PRODUCT={build.usb_product}' {compiler.netdefines} {build.sdfatdefines} {build.variantdefines} -DARDUINO_VARIANT="{build.variant}" -DPICO_FLASH_SIZE_BYTES={build.flash_total} -DFS_START={build.fs_start} -DFS_END={build.fs_end} "@{runtime.platform.path}/lib/platform_def.txt" "@{runtime.platform.path}/lib/{build.chip}/platform_def.txt"
+compiler.sdfatdefines=-DFILE_COPY_CONSTRUCTOR_SELECT=FILE_COPY_CONSTRUCTOR_PUBLIC -DUSE_UTF8_LONG_NAMES=1 -DDISABLE_FS_H_WARNING=1
+compiler.usbdefines={build.usbstack_flags} {build.usbpid} {build.usbvid} {build.usbpwr} '-DUSB_MANUFACTURER={build.usb_manufacturer}' '-DUSB_PRODUCT={build.usb_product}'
+compiler.defines={build.os} {build.led} {compiler.flashdefines} {compiler.netdefines} {compiler.psramdefines} {compiler.sdfatdefines} {compiler.usbdefines} {build.variantdefines} -DARDUINO_VARIANT="{build.variant}" "@{runtime.platform.path}/lib/platform_def.txt" "@{runtime.platform.path}/lib/{build.chip}/platform_def.txt"
+
 compiler.includes="-iprefix{runtime.platform.path}/" "@{runtime.platform.path}/lib/{build.chip}/platform_inc.txt" "@{runtime.platform.path}/lib/core_inc.txt" "-I{runtime.platform.path}/include"
 compiler.flags={build.toolchainopts} -ffunction-sections -fdata-sections {build.flags.exceptions} {build.flags.stackprotect} {build.picodebugflags}
 compiler.wrap="@{runtime.platform.path}/lib/{build.chip}/platform_wrap.txt" "@{runtime.platform.path}/lib/core_wrap.txt" "@{runtime.platform.path}/libraries/LittleFS/src/wrap_lfs_wraps.inc"
@@ -76,7 +80,6 @@ compiler.elf2hex.hex.flags=-O ihex -R .eeprom
 compiler.elf2hex.cmd={build.toolchain}-objcopy
 compiler.ldflags={compiler.wrap} -Wl,--cref -Wl,--check-sections -Wl,--gc-sections -Wl,--unresolved-symbols=report-all -Wl,--warn-common "@{runtime.platform.path}/lib/platform_undefined.txt"
 compiler.size.cmd={build.toolchain}-size
-compiler.define=-DARDUINO=
 compiler.readelf.cmd={build.toolchain}-readelf
 
 # this can be overridden in boards.txt
@@ -116,7 +119,6 @@ build.espwifitype=
 build.debugscript=picoprobe_cmsis_dap.tcl
 build.picodebugflags=
 build.variantdefines=
-build.sdfatdefines=-DFILE_COPY_CONSTRUCTOR_SELECT=FILE_COPY_CONSTRUCTOR_PUBLIC -DUSE_UTF8_LONG_NAMES=1 -DDISABLE_FS_H_WARNING=1
 build.cyw43option=
 
 # Allow Pico boards to be auto-discovered by the IDE
