@@ -76,6 +76,7 @@ enum EthernetLinkStatus {
 #endif
 
 #include <lwip_wrap.h>
+#include <freertos/freertos-lwip.h>
 
 template<class RawDev>
 class LwipIntfDev: public LwipIntf, public RawDev {
@@ -85,6 +86,8 @@ public:
         memset(&_netif, 0, sizeof(_netif));
 #ifdef __FREERTOS
         _hwMutex = xSemaphoreCreateMutex();
+        lwip_init();
+        __startLWIPThread();
 #endif
     }
 
