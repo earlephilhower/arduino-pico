@@ -30,6 +30,7 @@
 #include <lwip/raw.h>
 #include <lwip/timeouts.h>
 #include <lwip/apps/mdns.h>
+#include <lwip/apps/lwiperf.h>
 
 
 extern void ethernet_arch_lwip_begin() __attribute__((weak));
@@ -107,6 +108,7 @@ typedef enum {
 #include "./lwip-wrappers/wrap_sntp_enums.inc"
 #include "./lwip-wrappers/wrap_ethernet_enums.inc"
 #include "./lwip-wrappers/wrap_timeouts_enums.inc"
+#include "./lwip-wrappers/wrap_lwiperf_enums.inc"
 
 #if defined(PICO_CYW43_SUPPORTED)
     __cyw43_wifi_join,
@@ -137,6 +139,7 @@ extern void __real_lwip_init();
 #include "./lwip-wrappers/wrap_sntp_externs.inc"
 #include "./lwip-wrappers/wrap_ethernet_externs.inc"
 #include "./lwip-wrappers/wrap_timeouts_externs.inc"
+#include "./lwip-wrappers/wrap_lwiperf_externs.inc"
 
 extern int __real_cyw43_wifi_join(cyw43_t *self, size_t ssid_len, const uint8_t *ssid, size_t key_len, const uint8_t *key, uint32_t auth_type, const uint8_t *bssid, uint32_t channel);
 extern int __real_cyw43_wifi_leave(cyw43_t *self, int itf);
@@ -168,6 +171,7 @@ extern void __real_cyw43_arch_gpio_put(uint wl_gpio, bool value);
 #include "./lwip-wrappers/wrap_sntp_structs.inc"
 #include "./lwip-wrappers/wrap_ethernet_structs.inc"
 #include "./lwip-wrappers/wrap_timeouts_structs.inc"
+#include "./lwip-wrappers/wrap_lwiperf_structs.inc"
 
 
 #if defined(PICO_CYW43_SUPPORTED)

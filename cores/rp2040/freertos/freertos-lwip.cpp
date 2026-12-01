@@ -140,6 +140,7 @@ static void lwipThread(void *params) {
 #include "../lwip-wrappers/wrap_sntp_cases.inc"
 #include "../lwip-wrappers/wrap_ethernet_cases.inc"
 #include "../lwip-wrappers/wrap_timeouts_cases.inc"
+#include "../lwip-wrappers/wrap_lwiperf_cases.inc"
 
 #if defined(PICO_CYW43_SUPPORTED)
             case __cyw43_wifi_join: {
