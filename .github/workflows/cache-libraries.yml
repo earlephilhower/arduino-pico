@@ -28,6 +28,6 @@ jobs:
         key: libzip-${{ hashFiles('tests/common.sh') }}
         enableCrossOsArchive: true
     - name: Download Arduino library ZIP files
-          run: |
-            source tests/common.sh
-            install_libraries
+      run: |
+        source tests/common.sh
+        install_libraries
