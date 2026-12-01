@@ -40,6 +40,10 @@
 #define NCMETHERNET_XMIT_QUEUE_LENGTH 12
 #endif
 
+#ifndef NCMETHERNET_XMIT_TRY_PROCESS_QUEUE_MAX_TRIES
+#define NCMETHERNET_XMIT_TRY_PROCESS_QUEUE_MAX_TRIES 10
+#endif
+
 extern "C" {
     typedef struct _ncmethernet_packet_t {
         const uint8_t *src;

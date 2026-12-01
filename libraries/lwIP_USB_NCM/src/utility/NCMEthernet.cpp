@@ -187,7 +187,7 @@ void NCMEthernet::_try_process_xmit_queue() {
     }
 
     struct pbuf *p = nullptr;
-    while (true) {
+    for (int8_t i = 0; i < NCMETHERNET_XMIT_TRY_PROCESS_QUEUE_MAX_TRIES; i++) {
         if (!tud_ready()) {
             break;
         }
@@ -222,6 +222,7 @@ void NCMEthernet::_try_process_xmit_queue() {
             }
 #endif
             pbuf_free(p);
+            i = 0;
         }
         tud_task();
     }
