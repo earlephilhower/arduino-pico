@@ -76,10 +76,13 @@ enum EthernetLinkStatus {
 #endif
 
 #include <lwip_wrap.h>
+#include <freertos/freertos-lwip.h>
+
 #ifdef ESPHOST_BT
 // esphostedBtMutex(): shared BT/link lock adopted as _hwMutex below
 #include <esphosted_bt.h>
 #endif
+
 
 template<class RawDev>
 class LwipIntfDev: public LwipIntf, public RawDev {
@@ -96,6 +99,8 @@ public:
         _hwMutex = (SemaphoreHandle_t)esphostedBtMutex();
 #else
         _hwMutex = xSemaphoreCreateMutex();
+        lwip_init();
+        __startLWIPThread();
 #endif
 #endif
     }
