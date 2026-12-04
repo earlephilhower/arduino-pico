@@ -33,6 +33,7 @@ Read the [Contributing Guide](https://github.com/earlephilhower/arduino-pico/blo
 * Adafruit STEMMA Friend RP2040
 * Adafruit Trinkey RP2040 QT
 * Adafruit MacroPad RP2040
+* Adafruit Light Path Menorah
 * Adafruit KB2040
 * Adafruit Feather RP2350 Adalogger
 * Adafruit Feather RP2350 HSTX
