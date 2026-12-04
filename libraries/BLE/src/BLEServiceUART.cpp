@@ -52,7 +52,13 @@ BLEServiceUART::~BLEServiceUART() {
     delete _tx;
     delete _rxQueue;
     delete _txQueue;
+#ifdef ESPHOST_BT
+    if (_flushAlarm >= 0) {
+        btstack_run_loop_remove_timer(&_flushTimer);
+    }
+#else
     async_context_remove_at_time_worker(cyw43_arch_async_context(), &_flushwork);
+#endif
 }
 
 void BLEServiceUART::begin() {
@@ -119,9 +125,16 @@ size_t BLEServiceUART::write(uint8_t c) {
         // We can just buffer it up for now, but set reminder alarm
         BluetoothLock b;
         if ((_flushTimeout > 0) && (_flushAlarm < 0)) {
+#ifdef ESPHOST_BT
+            _flushTimer.context = this;
+            btstack_run_loop_set_timer_handler(&_flushTimer, _flushTimerCB);
+            btstack_run_loop_set_timer(&_flushTimer, _flushTimeout);
+            btstack_run_loop_add_timer(&_flushTimer);
+#else
             _flushwork.do_work = _flushWorkCB;
             _flushwork.user_data = (void *)this;
             async_context_add_at_time_worker_in_ms(cyw43_arch_async_context(), &_flushwork, _flushTimeout);
+#endif
             _flushAlarm = 1;
         }
         return 1;
@@ -132,7 +145,13 @@ size_t BLEServiceUART::write(uint8_t c) {
 }
 
 void BLEServiceUART::flush() {
+#ifdef ESPHOST_BT
+    if (_flushAlarm >= 0) {
+        btstack_run_loop_remove_timer(&_flushTimer);
+    }
+#else
     async_context_remove_at_time_worker(cyw43_arch_async_context(), &_flushwork);
+#endif
 
     _flushAlarm = -1;
     uint8_t b[_txSize];

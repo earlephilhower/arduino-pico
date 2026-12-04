@@ -103,6 +103,13 @@ int __addEthernetPacketHandler(std::function<void(void)> _packetHandler) {
 #ifdef __FREERTOS
     // Only create the task if we need to poll
     if (!_ethernetTask) {
+        // The poll task only schedules: its work runs via lwip_callback(),
+        // i.e. in the LWIP task, and its first sys_timeouts_sleeptime() is
+        // a wrapped lwIP call.  Both need the LWIP task's queue, so make
+        // sure it exists (idempotent; same early start as the cyw43 driver
+        // and ESPHostLwIP::begin perform).
+        extern void __startLWIPThread();
+        __startLWIPThread();
         xTaskCreate(ethernetTask, "EthPoll", 256, nullptr, 1, &_ethernetTask);
     }
 #endif
@@ -247,12 +254,24 @@ static void ethernetTask(void *param) {
 // This will only be called under the protection of the async context mutex, so no re-entrancy checks needed
 static void ethernet_timeout_reached(__unused async_context_t *context, __unused async_at_time_worker_t *worker) {
     assert(worker == &ethernet_timeout_worker);
+    // Announce lwIP/link activity just like the LWIPMutex does on the thread
+    // side, so the packet-reception GPIO interrupt (LwipIntfDev::_irq, which
+    // runs at a much higher priority than this background worker) defers
+    // instead of re-entering handlePackets()/sys_check_timeouts() here.
+    // Without this, a busy link (e.g. Bluetooth HCI on the same SPI bus)
+    // corrupts the lwIP timer lists and the driver's message queues.
+    __inLWIP = __inLWIP + 1;
     ethernet_arch_lwip_gpio_mask(); // Ensure non-polled devices won't interrupt us
     for (auto handlePacket : _handlePacketList) {
         handlePacket.second();
         sys_check_timeouts();
     }
     ethernet_arch_lwip_gpio_unmask();
+    __inLWIP = __inLWIP - 1;
+    if (__needsIRQEN && !__inLWIP) {
+        __needsIRQEN = false;
+        ethernet_arch_lwip_gpio_unmask();
+    }
 }
 
 // The when pending worker that's always pending and scheduling the actual ethernet_timeout_worker seems redundant

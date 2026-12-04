@@ -20891,7 +20891,7 @@ challenger_2350_wifi6_ble5.build.psram_length=0x800000
 challenger_2350_wifi6_ble5.menu.espwifitype.esp_at=ESP AT
 challenger_2350_wifi6_ble5.menu.espwifitype.esp_at.build.espwifitype=-DWIFIESPAT2
 challenger_2350_wifi6_ble5.menu.espwifitype.esp_hosted=ESP Hosted
-challenger_2350_wifi6_ble5.menu.espwifitype.esp_hosted.build.espwifitype=-DESPHOSTSPI=SPI1
+challenger_2350_wifi6_ble5.menu.espwifitype.esp_hosted.build.espwifitype=-DESPHOSTSPI=SPI1 -DESPHOST_BT
 challenger_2350_wifi6_ble5.menu.espwifitype.esp_now=ESP-NOW
 challenger_2350_wifi6_ble5.menu.espwifitype.esp_now.build.espwifitype=-DILABS_ESPNOW
 challenger_2350_wifi6_ble5.menu.espwifitype.matter_wifi=Hearth (Matter, WiFi)
