@@ -81,6 +81,8 @@ enum EthernetLinkStatus {
 template<class RawDev>
 class LwipIntfDev: public LwipIntf, public RawDev {
 public:
+    static void * operator new (size_t) = delete;
+
     LwipIntfDev(int8_t cs = SS, SPIClass& spi = SPI, int8_t intr = -1) :
         RawDev(cs, spi, intr), _spiUnit(spi), _mtu(DEFAULT_MTU), _intrPin(intr), _started(false), _default(false) {
         memset(&_netif, 0, sizeof(_netif));
