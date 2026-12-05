@@ -376,7 +376,12 @@ Alternatively, keep the default initialization and only pass the pins, in the sa
 
     build_flags = -DPICO_CYW43_SUPPORTED=1 -DCYW43_PIN_WL_DYNAMIC=1 -DPICO_CYW43_PINOUT=2,3,3,3,4,5
 
-The WiFi region defaults to worldwide. To set a specific one, add e.g. ``-DWIFICC=CYW43_COUNTRY_GERMANY``.
+The WiFi region defaults to worldwide. To set a specific one, see  `the list <https://github.com/earlephilhower/arduino-pico/blob/5ff4b2e400956e0b637116f1c35b0efdccb6ece1/tools/makeboards.py#L158-L163>`__).
+For example:
+
+.. code:: ini
+
+    build_flags = -DWIFICC=CYW43_COUNTRY_GERMANY
 
 IP Stack
 --------
