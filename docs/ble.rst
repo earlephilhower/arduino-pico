@@ -246,21 +246,21 @@ connect to.  This library allows for scanning for all servers, or only servers e
 service they care about (i.e. only discovering available thermostats or heart rate monitors).
 
 BLEScanReport \*scan(int timeoutSec = 5, bool active = true, int intervalms = 100, int windowms = 99)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+-----------------------------------------------------------------------------------------------------
 
 Listens to the BLE announcements for ``timeoutsec`` seconds and returns a ``BLEScanReport`` which is
 a ``std::list<BLEAddress>`` of all seen BLE servers available.  Enteires in this list can be
 used in a ``BLE.client()->connect()`` call to initiate a BLE client connection (see below).
 
 BLEScanReport \*scan(BLEUUID service, int timeoutSec = 5, bool active = true, int intervalms = 100, int windowms = 99)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------------------------------------------------------------------------------------------------------------------
 
 Like the prior call, except only returns servers who are advertising the service UUID specified.
 Most sketches will want to use this call to look for only the device types they want (i.e.
 ``auto cyclingInfoList = BLE.scan(BLEUUID(0x1816)); // Only look for cycling devices`` )
 
 BLE.clearScan()
-~~~~~~~~~~~~~~~
+---------------
 
 The information for each BLE device seen is stored in memory, taking around 100 bytes of memory per
 device.  If sketches are very memory constrained, call this method to free all the memory associated
