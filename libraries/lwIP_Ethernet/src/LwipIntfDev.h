@@ -86,9 +86,9 @@ public:
     LwipIntfDev(int8_t cs = SS, SPIClass& spi = SPI, int8_t intr = -1) :
         RawDev(cs, spi, intr), _spiUnit(spi), _mtu(DEFAULT_MTU), _intrPin(intr), _started(false), _default(false) {
         memset(&_netif, 0, sizeof(_netif));
+        lwip_init();
 #ifdef __FREERTOS
         _hwMutex = xSemaphoreCreateMutex();
-        lwip_init();
         __startLWIPThread();
 #endif
     }
@@ -357,7 +357,6 @@ bool LwipIntfDev<RawDev>::begin(const uint8_t* macAddress, const uint16_t mtu) {
         return false;
     }
 
-    lwip_init();
     __startEthernetContext();
 
     if (RawDev::needsSPI()) {
