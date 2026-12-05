@@ -185,6 +185,28 @@ To learn more about PSRAM usage, see: :doc:`RP2350 PSRAM Support <psram>`
     build_flags =
       -DRP2350_PSRAM_CS=47
 
+PSRAM frequency
+----------------------
+
+For RP2350 based boards, this controls the maximum frequency at which the PSRAM is accessed.
+
+Only set this for the "generic" type boards or boards that have a user-solderable PSRAM chip. Examples include the "Olimex RP2350-PICO2-BB48" or the "Waveshare Core2350B" boards.  
+
+Well-known boards with fixed PSRAM chips (e.g., "Sparkfun Thing Plus 2350") already set the correct PSRAM frequency in the their ``pins_arduino.h`` file and there is no need to configure this.
+
+If a board sets no PSRAM frequency, it defaults to 109 MHz. 
+
+To learn more about PSRAM usage, see: :doc:`RP2350 PSRAM Support <psram>` 
+
+.. code:: ini
+
+    ; PSRAM frequency: 109 MHz
+    build_flags = -DRP2350_PSRAM_MAX_SCK_HZ=109000000
+    ; PSRAM frequency: 104 MHz
+    build_flags = -DRP2350_PSRAM_MAX_SCK_HZ=104000000
+    ; PSRAM frequency: 133 MHz
+    build_flags = -DRP2350_PSRAM_MAX_SCK_HZ=133000000
+
 
 Boot2 Source
 ------------
