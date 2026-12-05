@@ -341,6 +341,43 @@ If you want to change the USB VID, PID, product or manufacturer name that the de
     board_build.arduino.earlephilhower.usb_vid = 0xABCD
     board_build.arduino.earlephilhower.usb_pid = 0x1337
 
+CYW43 Support
+-------------
+
+This enables support for an externally connected CYW43 WiFi / Bluetooth chip, e.g. the "Raspberry Pi Radio Module 2".
+
+Only set this for the "generic" type boards (``generic`` and ``generic_rp2350``). Boards with the chip already on them (e.g., "Raspberry Pi Pico W", "Raspberry Pi Pico 2 W") enable it automatically and there is no need to configure this.
+
+With the default Raspberry Pi pinout, the chip is connected like on the Pico W: GPIO23 (WL_ON), GPIO24 (data and host wake), GPIO25 (chip select) and GPIO29 (clock).
+
+.. code:: ini
+
+    ; CYW43 Support: Enabled, Default R.Pi Pinout
+    build_flags = -DPICO_CYW43_SUPPORTED=1 -DCYW43_PIN_WL_DYNAMIC=1
+    ; CYW43 Support: Enabled, Custom Pinout
+    build_flags = -DPICO_CYW43_SUPPORTED=1 -DCYW43_PIN_WL_DYNAMIC=1 -DPICO_CYW43_NO_DEFAULT_INIT
+
+With the custom pinout, the core does not initialize the chip. Set the pins and start it in your own ``initVariant()``:
+
+.. code:: cpp
+
+    #include <cyw43_wrappers.h>
+
+    void initVariant() {
+        // WL_REG_ON, WL_DATA_OUT, WL_DATA_IN, WL_HOST_WAKE, WL_CLOCK, WL_CS
+        static uint pins[CYW43_PIN_INDEX_WL_COUNT] = { 2, 3, 3, 3, 4, 5 };
+        cyw43_set_pins_wl(pins);
+        init_cyw43_wifi();
+    }
+
+Alternatively, keep the default initialization and only pass the pins, in the same order:
+
+.. code:: ini
+
+    build_flags = -DPICO_CYW43_SUPPORTED=1 -DCYW43_PIN_WL_DYNAMIC=1 -DPICO_CYW43_PINOUT=2,3,3,3,4,5
+
+The WiFi region defaults to worldwide. To set a specific one, add e.g. ``-DWIFICC=CYW43_COUNTRY_GERMANY``.
+
 IP Stack
 --------
 
