@@ -155,7 +155,11 @@ extern "C" void __applyCoreClockConfig() {
 #endif // over/underclock
 }
 
+bool __booted = false;
+
 extern "C" int main() {
+    __booted = true;
+
     __applyCoreClockConfig();
 
 #ifndef __FREERTOS

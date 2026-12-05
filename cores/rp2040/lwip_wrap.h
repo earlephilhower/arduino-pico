@@ -46,6 +46,10 @@ extern recursive_mutex_t __lwipMutex;
 extern volatile int __inLWIP;
 extern volatile bool __needsIRQEN;
 
+// Because we call lwip_init from Ethernet device constructor, we can't use the Ethernet mutex (and it's not needed anyway)
+// Flag to let us know if we've entered main() yet or still in runtime_init
+extern bool __booted;
+
 // LWIPMutex is a no-op under FreeRTOS because we wrap all calls and just send a request message to
 // the LWIP task.  No locking needed, many people can call LWIP in parallel but the messages will be
 // processed 1-threaded in order or reception
@@ -56,26 +60,30 @@ class LWIPMutex {
 public:
     LWIPMutex() {
 #if !defined(__FREERTOS)
-        __inLWIP = __inLWIP + 1;
-        if (ethernet_arch_lwip_begin) {
-            ethernet_arch_lwip_begin();
-        } else {
-            recursive_mutex_enter_blocking(&__lwipMutex);
+        if (__booted) {
+            __inLWIP = __inLWIP + 1;
+            if (ethernet_arch_lwip_begin) {
+                ethernet_arch_lwip_begin();
+            } else {
+                recursive_mutex_enter_blocking(&__lwipMutex);
+            }
         }
 #endif
     }
 
     ~LWIPMutex() {
 #if !defined(__FREERTOS)
-        if (ethernet_arch_lwip_end) {
-            ethernet_arch_lwip_end();
-        } else {
-            recursive_mutex_exit(&__lwipMutex);
-        }
-        __inLWIP = __inLWIP - 1;
-        if (__needsIRQEN && !__inLWIP) {
-            __needsIRQEN = false;
-            ethernet_arch_lwip_gpio_unmask();
+        if (__booted) {
+            if (ethernet_arch_lwip_end) {
+                ethernet_arch_lwip_end();
+            } else {
+                recursive_mutex_exit(&__lwipMutex);
+            }
+            __inLWIP = __inLWIP - 1;
+            if (__needsIRQEN && !__inLWIP) {
+                __needsIRQEN = false;
+                ethernet_arch_lwip_gpio_unmask();
+            }
         }
 #endif
     }

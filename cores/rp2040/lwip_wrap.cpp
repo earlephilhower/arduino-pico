@@ -56,7 +56,7 @@ extern "C" {
             panic("LWIP_ASSERT_CORE_LOCKED failed");
         }
 #else
-        if (__getEthernetContext) {
+        if (__booted && __getEthernetContext) {
             async_context_lock_check(__getEthernetContext());
         }
 #endif

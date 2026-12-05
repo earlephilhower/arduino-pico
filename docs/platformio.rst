@@ -185,6 +185,28 @@ To learn more about PSRAM usage, see: :doc:`RP2350 PSRAM Support <psram>`
     build_flags =
       -DRP2350_PSRAM_CS=47
 
+PSRAM frequency
+----------------------
+
+For RP2350 based boards, this controls the maximum frequency at which the PSRAM is accessed.
+
+Only set this for the "generic" type boards or boards that have a user-solderable PSRAM chip. Examples include the "Olimex RP2350-PICO2-BB48" or the "Waveshare Core2350B" boards.  
+
+Well-known boards with fixed PSRAM chips (e.g., "Sparkfun Thing Plus 2350") already set the correct PSRAM frequency in the their ``pins_arduino.h`` file and there is no need to configure this.
+
+If a board sets no PSRAM frequency, it defaults to 109 MHz. 
+
+To learn more about PSRAM usage, see: :doc:`RP2350 PSRAM Support <psram>` 
+
+.. code:: ini
+
+    ; PSRAM frequency: 109 MHz
+    build_flags = -DRP2350_PSRAM_MAX_SCK_HZ=109000000
+    ; PSRAM frequency: 104 MHz
+    build_flags = -DRP2350_PSRAM_MAX_SCK_HZ=104000000
+    ; PSRAM frequency: 133 MHz
+    build_flags = -DRP2350_PSRAM_MAX_SCK_HZ=133000000
+
 
 Boot2 Source
 ------------
@@ -318,6 +340,48 @@ If you want to change the USB VID, PID, product or manufacturer name that the de
     board_build.arduino.earlephilhower.usb_product = Ultra Cool Product
     board_build.arduino.earlephilhower.usb_vid = 0xABCD
     board_build.arduino.earlephilhower.usb_pid = 0x1337
+
+CYW43 Support
+-------------
+
+This enables support for an externally connected CYW43 WiFi / Bluetooth chip, e.g. the "Raspberry Pi Radio Module 2".
+
+Only set this for the "generic" type boards (``generic`` and ``generic_rp2350``). Boards with the chip already on them (e.g., "Raspberry Pi Pico W", "Raspberry Pi Pico 2 W") enable it automatically and there is no need to configure this.
+
+With the default Raspberry Pi pinout, the chip is connected like on the Pico W: GPIO23 (WL_ON), GPIO24 (data and host wake), GPIO25 (chip select) and GPIO29 (clock).
+
+.. code:: ini
+
+    ; CYW43 Support: Enabled, Default R.Pi Pinout
+    build_flags = -DPICO_CYW43_SUPPORTED=1 -DCYW43_PIN_WL_DYNAMIC=1
+    ; CYW43 Support: Enabled, Custom Pinout
+    build_flags = -DPICO_CYW43_SUPPORTED=1 -DCYW43_PIN_WL_DYNAMIC=1 -DPICO_CYW43_NO_DEFAULT_INIT
+
+With the custom pinout, the core does not initialize the chip. Set the pins and start it in your own ``initVariant()``:
+
+.. code:: cpp
+
+    #include <cyw43_wrappers.h>
+
+    void initVariant() {
+        // WL_REG_ON, WL_DATA_OUT, WL_DATA_IN, WL_HOST_WAKE, WL_CLOCK, WL_CS
+        static uint pins[CYW43_PIN_INDEX_WL_COUNT] = { 2, 3, 3, 3, 4, 5 };
+        cyw43_set_pins_wl(pins);
+        init_cyw43_wifi();
+    }
+
+Alternatively, keep the default initialization and only pass the pins, in the same order:
+
+.. code:: ini
+
+    build_flags = -DPICO_CYW43_SUPPORTED=1 -DCYW43_PIN_WL_DYNAMIC=1 -DPICO_CYW43_PINOUT=2,3,3,3,4,5
+
+The WiFi region defaults to worldwide. To set a specific one, see  `the list <https://github.com/earlephilhower/arduino-pico/blob/5ff4b2e400956e0b637116f1c35b0efdccb6ece1/tools/makeboards.py#L158-L163>`__).
+For example:
+
+.. code:: ini
+
+    build_flags = -DWIFICC=CYW43_COUNTRY_GERMANY
 
 IP Stack
 --------
