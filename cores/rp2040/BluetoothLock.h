@@ -24,8 +24,11 @@
 
 #include <_needsbt.h>
 #include <Arduino.h>
-#if defined(ESPHOST_BT) && !defined(__FREERTOS)
+#if defined(ESPHOST_BT)
+#include "esphosted_bt.h"
+#if !defined(__FREERTOS)
 #include "lwip_wrap.h"
+#endif
 #else
 #include <pico/cyw43_arch.h>
 #endif
@@ -46,6 +49,18 @@ public:
 
 private:
     LWIPMutex _lock;
+#elif defined(ESPHOST_BT)
+    // ESP-Hosted link under FreeRTOS: BTstack is serviced from the Arduino
+    // task (esphostedBtLoop) and from the LWIP task (the lwIP background
+    // pump), and the lwIP driver shares this lock with its packet handling
+    // -- the core's LWIPMutex is a no-op under FreeRTOS, so take the
+    // recursive BT/link mutex directly (see esphosted_bt.h).
+    BluetoothLock() {
+        esphostedBtLock();
+    }
+    ~BluetoothLock() {
+        esphostedBtUnlock();
+    }
 #elif defined(__FREERTOS)
     BluetoothLock() {
         cyw43_thread_enter();

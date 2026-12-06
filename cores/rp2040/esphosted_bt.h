@@ -84,6 +84,37 @@ void esphostedBtGlueInstall(void);
  */
 bool esphostedLinkBringUp(void);
 
+#ifdef __FREERTOS
+/**
+ * Recursive link lock, FreeRTOS builds.  The core's LWIPMutex is a no-op
+ * under FreeRTOS (lwIP is thread-confined to its own task there), but the
+ * ESP-Hosted SPI link and its message queues are entered from several
+ * tasks: the Arduino task (esphostedBtLoop, the public BLE API through
+ * BluetoothLock, link bring-up) and the LWIP task (the driver's
+ * handlePackets/linkoutput and the lwIP background pump when it services
+ * BTstack).  One recursive mutex covers them all: the LwipIntfDev
+ * constructor adopts it as its hardware mutex when ESPHOST_BT is defined,
+ * so a single lock serializes every driver pass.  Recursive because BTstack
+ * callbacks re-enter the transport (sendHci) and BluetoothLock while a
+ * servicing pass holds it.  (Task-owned recursion is essential here: the
+ * Arduino, LWIP and USB tasks are all pinned to core 0, so a pico
+ * recursive_mutex -- which tracks ownership per CORE -- would let two of
+ * them into the driver at once.)
+ *
+ * Constraint inherited from the Pico W background-context model: a BLE
+ * callback running inside the background pump must not call blocking WiFi
+ * APIs (they post work to the LWIP task, which is the task running the
+ * callback).
+ *
+ * esphostedBtMutex() returns the FreeRTOS SemaphoreHandle_t (created on
+ * first use; every first use is on the Arduino task before the LWIP task
+ * can reach the driver).  esphostedBtLock/Unlock are no-ops until then.
+ */
+void *esphostedBtMutex(void);
+void esphostedBtLock(void);
+void esphostedBtUnlock(void);
+#endif
+
 #if defined(ENABLE_BLE) || defined(ENABLE_CLASSIC)
 
 /**
