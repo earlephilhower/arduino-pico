@@ -98,6 +98,11 @@ public:
         return _running;
     }
 
+    void end() {
+        sntp_stop();
+        _running = false;
+    }
+
 private:
     bool _running = false;
 };
