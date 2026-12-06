@@ -136,6 +136,12 @@ bool esphostedBtInit(void);
 void esphostedBtLoop(void);
 
 /**
+    True once esphostedBtInit() has brought up the stack -- lets delay()
+    choose between a plain sleep and pump-sliced sleeps.
+*/
+bool esphostedBtActive(void);
+
+/**
     BTstack HCI transport vtable for the ESP-Hosted link (used internally by
     esphostedBtInit; exposed for tests).
 */
@@ -149,6 +155,9 @@ static inline bool esphostedBtInit(void) {
     return true;
 }
 static inline void esphostedBtLoop(void) {}
+static inline bool esphostedBtActive(void) {
+    return false;
+}
 
 #endif // ENABLE_BLE || ENABLE_CLASSIC
 
@@ -159,6 +168,9 @@ static inline bool esphostedBtInit(void) {
 }
 static inline void esphostedBtLoop(void) {}
 static inline void esphostedBtGlueInstall(void) {}
+static inline bool esphostedBtActive(void) {
+    return false;
+}
 
 #endif // ESPHOST_BT
 

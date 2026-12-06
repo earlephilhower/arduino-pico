@@ -26,6 +26,8 @@
 #include "Adafruit_TinyUSB_API.h"
 #endif
 
+#include "esphosted_bt.h"   // no-op entry points unless ESP-Hosted BT is built in
+
 extern "C" void delay(unsigned long ms) __attribute__((weak));
 extern "C" void yield() __attribute__((weak));
 
@@ -37,7 +39,22 @@ extern "C"
             return;
         }
 
-        sleep_ms(ms);
+        // With Bluetooth over an ESP-Hosted link live, slice the sleep so
+        // the SPI link and BTstack keep moving through user code that just
+        // sits in delay() (same lesson as ESP8266's WiFi-in-delay).  The
+        // pump is a no-op when the stack isn't up, and re-entrancy from a
+        // BTstack callback re-entering delay() is guarded inside it, so the
+        // common (no-BT) path stays a plain sleep_ms().
+        if (!esphostedBtActive()) {
+            sleep_ms(ms);
+            return;
+        }
+        while (ms) {
+            unsigned long slice = (ms > 1) ? 1 : ms;
+            sleep_ms(slice);
+            ms -= slice;
+            esphostedBtLoop();
+        }
     }
 
     void delayMicroseconds(unsigned int usec) {
@@ -52,6 +69,10 @@ extern "C"
         TinyUSB_Device_Task();
         TinyUSB_Device_FlushCDC();
 #endif
+        // Keep an ESP-Hosted Bluetooth link (and BTstack) progressing when
+        // user code blocks in a bare loop that only calls yield(); no-op
+        // otherwise (see delay() above for the same mechanism).
+        esphostedBtLoop();
     }
 
 

@@ -350,10 +350,35 @@ bool esphostedBtInit(void) {
 // FreeRTOS: the shared recursive BT/link mutex the lwIP driver adopts as
 // its hardware lock); it is recursive, so BTstack callbacks re-entering the
 // transport (sendHciPacket) or the public BLE API (BluetoothLock) are fine.
+// Same-task recursion detection for esphostedBtService().
+#ifdef __FREERTOS
+static TaskHandle_t s_serviceOwner = nullptr;
+static inline TaskHandle_t __btServiceOwnerHere(void) {
+    return xTaskGetCurrentTaskHandle();
+}
+#else
+static bool s_serviceOwner = false;
+static inline bool __btServiceOwnerHere(void) {
+    return true;
+}
+#endif
+
 static void esphostedBtService(void) {
     if (!s_ops) {
         return;
     }
+    // Re-entrancy guard for same-task recursion: BTstack packet handlers and
+    // run-loop callbacks may run user code that calls delay()/yield(), which
+    // also pump the link (see cores/rp2040/delay.cpp).  Servicing twice on
+    // one stack would re-enter BTstack mid-dispatch.  Cross-task concurrency
+    // (Arduino task vs the lwIP background pump) stays serialized by the
+    // recursive link lock, which the caller cannot be holding here anyway
+    // mid-service... it can: it is recursive.  So the owner check, not the
+    // mutex, is what stops this task.
+    if (s_serviceOwner == __btServiceOwnerHere()) {
+        return;
+    }
+    s_serviceOwner = __btServiceOwnerHere();
     EsphostedBtGuard g;
     // 1. SPI pump: flush queued HCI/control TX, store RX frames in queues.
     s_ops->pump();
@@ -377,6 +402,7 @@ static void esphostedBtService(void) {
     btstack_run_loop_base_poll_data_sources();
     btstack_run_loop_base_execute_callbacks();
     btstack_run_loop_base_process_timers(millis());
+    s_serviceOwner = static_cast<decltype(s_serviceOwner)>(0);  // release ownership
 }
 
 void esphostedBtLoop(void) {
@@ -384,6 +410,10 @@ void esphostedBtLoop(void) {
         return;
     }
     esphostedBtService();
+}
+
+bool esphostedBtActive(void) {
+    return s_btInited;
 }
 
 #endif // ESPHOST_BT && (ENABLE_BLE || ENABLE_CLASSIC)

@@ -76,10 +76,12 @@ To enable it, pick both options in the board's menus:
 The C6's HCI traffic is multiplexed over the ESP-Hosted SPI link next
 to the WiFi data, so WiFi and Bluetooth coexist and may be initialized
 in either order (``WiFi.begin()`` before ``BLE.begin()`` or the other
-way around).  Bluetooth is serviced from the main loop and, when WiFi
-is linked, from the lwIP background pump as well - BLE keeps running
-while user code blocks inside ``WiFiClient`` calls.  This works in both
-the non-OS and the FreeRTOS builds.
+way around).  Bluetooth is serviced from the main loop, from ``delay()``
+and ``yield()`` (so apps that spin in a bare ``while``/``for`` with a
+``delay()`` still make HCI progress), and - when WiFi is linked - from
+the lwIP background pump as well: BLE keeps running while user code
+blocks inside ``WiFiClient`` calls.  This works in both the non-OS and
+the FreeRTOS builds.
 
 What works: everything in the ``BLE`` library (peripheral and central
 role, GATT server/client, notifications, pairing/bonding during a

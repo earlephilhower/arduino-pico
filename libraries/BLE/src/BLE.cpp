@@ -111,13 +111,9 @@ void BLEClass::begin(String name) {
 
     hci_power_control(HCI_POWER_ON);
 
-    // Wait until we have an addr...
+    // Wait until we have an addr...  (delay() services the ESP-Hosted HCI
+    // link, so the HCI_Reset/read_BDA exchange completes during setup().)
     while (!_addr) {
-#ifdef ESPHOST_BT
-        // delay() does not pump the ESP-Hosted SPI link; do it here so the
-        // HCI_Reset/read_BDA exchange can complete during setup().
-        esphostedBtLoop();
-#endif
         delay(10);
     }
 }

@@ -100,14 +100,6 @@ void BluetoothHCI::install() {
 }
 
 
-// Pump the ESP-Hosted SPI link + BTstack while busy-waiting for HCI events.
-// Compiles away unless Bluetooth-over-ESP-Hosted is built in.
-#ifdef ESPHOST_BT
-#define ESPHOSTED_BT_PUMP() esphostedBtLoop()
-#else
-#define ESPHOSTED_BT_PUMP() do {} while (0)
-#endif
-
 void BluetoothHCI::begin() {
     // ESP-Hosted controller: pull the driver glue in and bring up the link +
     // BTstack transport before hci_power_control below (no-op on the
@@ -143,7 +135,6 @@ std::vector<BTDeviceInfo> BluetoothHCI::scan(uint32_t mask, int scanTimeSec, boo
     _scanning = true;
     while (!_hciRunning) {
         DEBUGBT("HCI::scan(): Waiting for HCI to come up");
-        ESPHOSTED_BT_PUMP();
         delay(10);
     }
     int inquiryTime = (scanTimeSec * 1000) / 1280; // divide by 1.280
@@ -164,7 +155,6 @@ std::vector<BTDeviceInfo> BluetoothHCI::scan(uint32_t mask, int scanTimeSec, boo
         if (idleFcn) {
             idleFcn(idleFcnData);
         }
-        ESPHOSTED_BT_PUMP();
         delay(10);
     }
     DEBUGBT("HCI::scan(): inquiry end, start name requests");
@@ -195,7 +185,6 @@ std::vector<BTDeviceInfo> BluetoothHCI::scanBLE(uint32_t uuid, int scanTimeSec, 
     _scanning = true;
     while (!_hciRunning) {
         DEBUGBT("HCI::scanBLE(): Waiting for HCI to come up");
-        ESPHOSTED_BT_PUMP();
         delay(10);
     }
     uint32_t inquiryTime = scanTimeSec * 1000;
@@ -215,7 +204,6 @@ std::vector<BTDeviceInfo> BluetoothHCI::scanBLE(uint32_t uuid, int scanTimeSec, 
         if (idleFcn) {
             idleFcn(idleFcnData);
         }
-        ESPHOSTED_BT_PUMP();
         delay(10);
     }
     DEBUGBT("HCI::scanBLE(): inquiry end");
