@@ -1,0 +1,44 @@
+diff --git a/libraries/LittleFS/src/wrap_lfs_functions.inc b/libraries/LittleFS/src/wrap_lfs_functions.inc
+index 0db7570..d0fee56 100644
+--- a/libraries/LittleFS/src/wrap_lfs_functions.inc
++++ b/libraries/LittleFS/src/wrap_lfs_functions.inc
+@@ -302,13 +302,13 @@ int __wrap_lfs_fs_traverse(lfs_t * lfs,int (* cb)(void *,lfs_block_t),void * dat
+ #ifdef __FREERTOS
+     if (!__isLFSThread()) {
+         int ret;
+-        __lfs_fs_traverse_req req = { lfs, cb, data, &ret };
++        __lfs_fs_traverse_req req = { lfs, lfs_block_t), data, &ret };
+         __lfs(__lfs_fs_traverse, &req);
+         return ret;
+     }
+ #endif
+     LFSMutex m;
+-    return __real_lfs_fs_traverse(lfs, cb, data);
++    return __real_lfs_fs_traverse(lfs, lfs_block_t), data);
+ }
+ 
+ lfs_ssize_t __wrap_lfs_getattr(lfs_t * lfs,const char * path,uint8_t type,void * buffer,lfs_size_t size) {
+@@ -337,8 +337,8 @@ int __wrap_lfs_migrate(lfs_t * lfs,const struct lfs_config * cfg) {
+     LFSMutex m;
+     return __real_lfs_migrate(lfs, cfg);
+ }
+-#endif
+ 
++#endif
+ int __wrap_lfs_mkdir(lfs_t * lfs,const char * path) {
+ #ifdef __FREERTOS
+     if (!__isLFSThread()) {
+diff --git a/libraries/LittleFS/src/wrap_lfs_structs.inc b/libraries/LittleFS/src/wrap_lfs_structs.inc
+index f7d6db7..4ad96e6 100644
+--- a/libraries/LittleFS/src/wrap_lfs_structs.inc
++++ b/libraries/LittleFS/src/wrap_lfs_structs.inc
+@@ -128,7 +128,8 @@ typedef struct {
+ } __lfs_fs_stat_req;
+ typedef struct {
+     lfs_t * lfs;
+-    int (* cb)(void *,lfs_block_t);
++    int (* cb)(void *;
++    lfs_block_t);
+     void * data;
+     int *ret;
+ } __lfs_fs_traverse_req;

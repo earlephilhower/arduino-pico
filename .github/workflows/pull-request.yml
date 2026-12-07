@@ -26,7 +26,7 @@ jobs:
     steps:
     - uses: actions/checkout@v7
       with:
-        submodules: false
+        submodules: true
     - name: Run codespell
       uses: codespell-project/actions-codespell@406322ec52dd7b488e48c1c4b82e2a8b3a1bf630 # v2.1
       with:
@@ -93,6 +93,12 @@ jobs:
         (cd ./tools && ./get.py)
         ./tools/makepio.py
         # If anything changed, GIT should return an error and fail the test
+        git diff -w --exit-code
+    - name: Check built wrappers
+      run: |
+        sudo apt update
+        sudo apt install universal-ctags
+        find libraries/ cores/ -name makewrappers.sh -exec bash \{\} \;
         git diff -w --exit-code
     - name: Cache packaged binaries
       id: cache-binaries
