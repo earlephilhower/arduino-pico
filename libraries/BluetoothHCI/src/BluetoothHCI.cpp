@@ -25,6 +25,12 @@
 
 #include "BluetoothHCI.h"
 #include "BluetoothLock.h"
+// Textual include on purpose (dependency scanner ignores #ifdef): a sketch
+// using BluetoothHCI over ESP-Hosted must link the ESPHost driver.  With
+// ESPHOST_BT undefined, esphosted_bt.h's entry points are no-ops and
+// CEspControl.h is not referenced, keeping the CYW43/Pico W build as before.
+#include <CEspControl.h>
+#include <esphosted_bt.h>
 
 #define CCALLBACKNAME _BTHCICB
 #include <ctocppcallback.h>
@@ -95,6 +101,14 @@ void BluetoothHCI::install() {
 
 
 void BluetoothHCI::begin() {
+    // ESP-Hosted controller: pull the driver glue in and bring up the link +
+    // BTstack transport before hci_power_control below (no-op on the
+    // CYW43/Pico W path).  Bail out if the link never came up: BTstack is
+    // uninitialized then.
+    esphostedBtGlueInstall();
+    if (!esphostedBtInit()) {
+        return;
+    }
     _running = true;
     hci_power_control(HCI_POWER_ON);
 }

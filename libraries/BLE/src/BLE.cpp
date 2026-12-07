@@ -20,6 +20,15 @@
 #include "BLE.h"
 #include <btstack.h>
 #include <BluetoothLock.h>
+#ifdef ESPHOST_BT
+// Textual include on purpose: the Arduino library dependency scanner ignores
+// #ifdef, so the ESPHost library is linked for any BLE build (on boards
+// without it the code is dropped by --gc-sections).  It is required because
+// the ESP-Hosted BT glue (EsphostedBtGlue.cpp, pulled in by
+// esphostedBtGlueInstall() in begin()) lives in that library.
+#include <CEspControl.h>
+#include <esphosted_bt.h>
+#endif
 
 #define CCALLBACKNAME _BLECB
 #include <ctocppcallback.h>
@@ -67,6 +76,17 @@ void BLEClass::setSecurity(BLESecurityMode m) {
 }
 
 void BLEClass::begin(String name) {
+#ifdef ESPHOST_BT
+    // ESP-Hosted controller: pull the driver glue in (registers the CEspControl
+    // hooks with the core), then bring up the link + BTstack transport before
+    // hci_power_control below (no-op on the CYW43/Pico W path).  If the
+    // link never came up, BTstack is uninitialized — bail out rather than
+    // fault in l2cap_init/hci_add_event_handler.
+    esphostedBtGlueInstall();
+    if (!esphostedBtInit()) {
+        return;
+    }
+#endif
 
     _advertising.setName(name.c_str());
 
@@ -91,7 +111,8 @@ void BLEClass::begin(String name) {
 
     hci_power_control(HCI_POWER_ON);
 
-    // Wait until we have an addr...
+    // Wait until we have an addr...  (delay() services the ESP-Hosted HCI
+    // link, so the HCI_Reset/read_BDA exchange completes during setup().)
     while (!_addr) {
         delay(10);
     }
