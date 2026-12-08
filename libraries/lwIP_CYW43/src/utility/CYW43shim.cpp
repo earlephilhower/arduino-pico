@@ -104,6 +104,10 @@ bool CYW43::begin(const uint8_t* address, netif* netif) {
                 cyw43_wifi_join(&cyw43_state, strlen(_ssid), (const uint8_t *)_ssid, strlen(_password), (const uint8_t *)_password, authmode, (_bssid[0] | _bssid[1] | _bssid[2] | _bssid[3] | _bssid[4] | _bssid[5]) ? _bssid : nullptr, CYW43_CHANNEL_NONE);
             } else if (cyw43_state.wifi_join_state == 1) {
                 // Link state can == 1 even if the negotiation is ongoing.  Check the internal negotiaion state.  When it hits 1 we are actually connected
+                // NOTE: cyw43_wifi_join() also sets wifi_join_state to 1 (ACTIVE) when it *starts* a join; the
+                // AUTH/LINK/KEYED bits then accumulate and collapse back to 1 when it completes.  So this normally
+                // returns while the join is still in progress.  The station link (and DHCP) only comes up once the
+                // join really completes, through cyw43_cb_tcpip_set_link_up().
                 return true;
             } else {
                 delay(50);
