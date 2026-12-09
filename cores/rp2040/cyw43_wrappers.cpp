@@ -20,6 +20,7 @@
 #if defined(PICO_CYW43_SUPPORTED)
 
 #include <lwip/netif.h>
+#include <lwip/timeouts.h>
 extern "C" {
 #include <cyw43.h>
 #include <cyw43_stats.h>
@@ -79,11 +80,31 @@ extern "C" void __wrap_cyw43_cb_process_ethernet(void *cb_data, int itf, size_t 
     }
 }
 
+// The CYW43 reports the station keyed right after the 4-way handshake, but frames sent in the
+// first few ms after that are mostly lost (measured on a home router: a DHCP DISCOVER sent 0-1 ms
+// after keyed was answered 3-5 times in 13, 5 ms after 11/13, 20 ms after 13/13). Bringing the
+// netif link up starts DHCP, so do it a little later. That also keeps lwIP from sending from
+// inside the CYW43 event handler, whose event data shares the driver's buffer with outgoing frames.
+static constexpr u32_t _staLinkUpDelayMs = 20;
+
+static void _staLinkUp(void *arg) {
+    // Skip it if the interface was ended or the join was lost in the meantime
+    struct netif *netif = __getCYW43NetifByItf(CYW43_ITF_STA);
+    if (netif && netif == arg && cyw43_wifi_link_status(&cyw43_state, CYW43_ITF_STA) == CYW43_LINK_JOIN) {
+        netif_set_link_up(netif);
+    }
+}
+
 extern "C" void __wrap_cyw43_cb_tcpip_set_link_up(cyw43_t *self, int itf) {
     (void) self;
     struct netif *netif = __getCYW43NetifByItf(itf);
     if (netif) {
-        netif_set_link_up(netif);
+        if (itf == CYW43_ITF_STA) {
+            sys_untimeout(_staLinkUp, netif);
+            sys_timeout(_staLinkUpDelayMs, _staLinkUp, netif);
+        } else {
+            netif_set_link_up(netif);
+        }
     }
 }
 
@@ -91,6 +112,7 @@ extern "C" void __wrap_cyw43_cb_tcpip_set_link_down(cyw43_t *self, int itf) {
     (void) self;
     struct netif *netif = __getCYW43NetifByItf(itf);
     if (netif) {
+        sys_untimeout(_staLinkUp, netif);
         netif_set_link_down(netif);
     }
     if (itf == 0) {
