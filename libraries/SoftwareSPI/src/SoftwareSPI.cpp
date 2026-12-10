@@ -216,6 +216,9 @@ bool SoftwareSPI::setMOSI(pin_size_t pin) {
 }
 
 void SoftwareSPI::begin(bool hwCS) {
+    if (_running) {
+        return;
+    }
     DEBUGSPI("SoftwareSPI::begin(%d), rx=%d, cs=%d, sck=%d, tx=%d", hwCS, _miso, _cs, _sck, _mosi);
     float divider = (float)rp2040.f_cpu() / (float)_spis.getClockFreq();
     DEBUGSPI("SoftwareSPI: divider=%f", divider);
@@ -243,6 +246,7 @@ void SoftwareSPI::begin(bool hwCS) {
     // Give a default config in case user doesn't use beginTransaction
     beginTransaction(_spis);
     endTransaction();
+    _running = true;
 }
 
 void SoftwareSPI::end() {
@@ -254,6 +258,7 @@ void SoftwareSPI::end() {
         // TODO - We don't have a good PIOProgram reclamation method so this will possibly leak an SM
     }
     _spis = SPISettings(0, LSBFIRST, SPI_MODE0);
+    _running = false;
 }
 
 void SoftwareSPI::setBitOrder(BitOrder order) {
