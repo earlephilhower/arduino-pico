@@ -17,7 +17,8 @@
 #include <pico/stdlib.h>
 #include "ff.h"
 #include "diskio.h"
-#include "spi.pio.h"
+#define __OTA__
+#include "../libraries/SoftwareSPI/src/spi.pio.h"
 
 extern int _MISO;
 extern int _MOSI;
