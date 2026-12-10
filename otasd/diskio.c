@@ -79,12 +79,12 @@ uint8_t allff[512];
 /*-----------------------------------------------------------------------*/
 /* When the target system does not support socket power control, there   */
 /* is nothing to do in these functions.                                  */
-bool spisetup = false;
+//bool spisetup = false;
 #include <hardware/uart.h>
 
 
 void spi_setup() {
-  spisetup=true;
+  //spisetup=true;
   uint offset = pio_add_program(pio0, &spi_cpha0_program);
   //float divider = (float)((150000000.0+133000000.0)/2.0) / 1000000.0f;
   pio_spi_init(pio0, 0, offset, 8, 35 /*divider / 4.0f*/, false, false, _SCK, _MOSI, _MISO);
@@ -95,10 +95,10 @@ void spi_setup() {
 static void power_on (void)
 {
 //  softSPI.begin(true);
-  if (!spisetup) {
+//  if (!spisetup) {
     spi_setup();
     memset(allff, 0xff, 512);
-  }
+//  }
 }
 
 static void power_off (void)
@@ -345,7 +345,7 @@ DSTATUS disk_initialize (
   BYTE pdrv   /* Physical drive nmuber (0) */
 )
 {
-  BYTE n, cmd, ty, ocr[4];
+  BYTE n, /*cmd,*/ ty, ocr[4];
 
 
   if (pdrv != 0) return STA_NOINIT; /* Supports only single drive */
@@ -361,7 +361,7 @@ DSTATUS disk_initialize (
   gpio_set_drive_strength(_CS, GPIO_DRIVE_STRENGTH_4MA);
   gpio_set_dir(_CS, true);
 
-  power_on();             /* Initialize memory card interface */
+  //power_on();             /* Initialize memory card interface */
   FCLK_SLOW();
   for (n = 10; n; n--) xchg_spi(0xFF);  /* 80 dummy clocks */
 
@@ -378,7 +378,9 @@ DSTATUS disk_initialize (
           ty = (ocr[0] & 0x40) ? CT_SD2 | CT_BLOCK : CT_SD2; /* SDv2+ */
         }
       }
-    } else {              /* SDv1 or MMCv3 */
+    } 
+#if 0
+    else {              /* SDv1 or MMCv3 */
       if (send_cmd(ACMD41, 0) <= 1)   {
         ty = CT_SD1; cmd = ACMD41;  /* SDv1 */
       } else {
@@ -387,6 +389,7 @@ DSTATUS disk_initialize (
       while ((time_us_32() - start < 1000*1000) && send_cmd(cmd, 0));   /* Wait for leaving idle state */
       if (!(time_us_32() - start < 1000*1000) || send_cmd(CMD16, 512) != 0) ty = 0; /* Set read/write block length to 512 */
     }
+#endif
   }
   CardType = ty;
   deselect();
@@ -497,7 +500,7 @@ DRESULT disk_ioctl (
 )
 {
   DRESULT res;
-  BYTE n, csd[16], *ptr = (BYTE *)buff;
+  BYTE n, csd[16];// ,*ptr = (BYTE *)buff;
   DWORD csz;
 
 
@@ -515,11 +518,14 @@ DRESULT disk_ioctl (
         if ((csd[0] >> 6) == 1) { /* SDv2? */
           csz = csd[9] + ((WORD)csd[8] << 8) + ((DWORD)(csd[7] & 63) << 16) + 1;
           *(LBA_t*)buff = csz << 10;
-        } else {          /* SDv1 or MMCv3 */
+        } 
+#if 0
+        else {          /* SDv1 or MMCv3 */
           n = (csd[5] & 15) + ((csd[10] & 128) >> 7) + ((csd[9] & 3) << 1) + 2;
           csz = (csd[8] >> 6) + ((WORD)csd[7] << 2) + ((WORD)(csd[6] & 3) << 10) + 1;
           *(LBA_t*)buff = csz << (n - 9);
         }
+#endif
         res = RES_OK;
       }
       break;
@@ -534,7 +540,9 @@ DRESULT disk_ioctl (
             res = RES_OK;
           }
         }
-      } else {          /* SDv1 or MMCv3 */
+      }
+#if 0
+      else {          /* SDv1 or MMCv3 */
         if ((send_cmd(CMD9, 0) == 0) && rcvr_datablock(csd, 16)) {  /* Read CSD */
           if (CardType & CT_SD1) {  /* SDv1 */
             *(DWORD*)buff = (((csd[10] & 63) << 1) + ((WORD)(csd[11] & 128) >> 7) + 1) << ((csd[13] >> 6) - 1);
@@ -544,8 +552,9 @@ DRESULT disk_ioctl (
           res = RES_OK;
         }
       }
+#endif
       break;
-
+#if 0
     case MMC_GET_TYPE :   /* Get card type flags (1 byte) */
       *ptr = CardType;
       res = RES_OK;
@@ -577,7 +586,7 @@ DRESULT disk_ioctl (
         if (rcvr_datablock((BYTE *)buff, 64)) res = RES_OK;
       }
       break;
-
+#endif
     //  case CTRL_POWER_OFF : /* Power off */
     //power_off();
     //    Stat |= STA_NOINIT;

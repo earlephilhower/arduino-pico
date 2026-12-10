@@ -178,3 +178,24 @@ void __wrap_panic_unsupported() {
 void __wrap_hard_assertion_failure() {
     while (1) continue;
 }
+
+#ifndef PICO_RP2040
+#undef memset
+void *my_memset(void *s, int c, size_t n) {
+    uint8_t *p = (uint8_t *)s;
+    for (size_t i = 0; i < n; i++) {
+        p[i] = c;
+    }
+    return s;
+}
+
+#undef memcpy
+void *my_memcpy(void *dest, const void *src, size_t n) {
+    uint8_t *s = (uint8_t *)src;
+    uint8_t *d = (uint8_t *)dest;
+    for (size_t i = 0; i < n; i++) {
+        d[i] = s[i];
+    }
+    return dest;;
+}
+#endif

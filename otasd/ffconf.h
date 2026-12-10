@@ -308,6 +308,14 @@
 /  The FF_FS_TIMEOUT defines timeout period in unit of O/S time tick.
 */
 
+#ifndef PICO_RP2040
+// RP2350 doesn't have these in ROM, so use absolute minimalist implementations
+#include <stddef.h>
+void *my_memset(void *s, int c, size_t n);
+#define memset(a,b,c) my_memset(a,b,c)
 
+void *my_memcpy(void *dest, const void *src, size_t n);
+#define memcpy(a,b,c) my_memcpy(a,b,c)
+#endif
 
 /*--- End of configuration options ---*/
