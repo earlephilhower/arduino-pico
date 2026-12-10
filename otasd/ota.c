@@ -70,7 +70,36 @@ void do_ota() {
         uart_puts(uart0, "\nnonewfw\n");
         return;
     }
+
+    // Check it's for this chip, skip 1st 2 pages and check 3rd.  Don't call seek to avoid linking in add'l code
     UINT br = 0;
+    if (f_read(&fil, page, 4096, &br)) {
+        return;
+    }
+    if (f_read(&fil, page, 4096, &br)) {
+        return;
+    }
+    if (f_read(&fil, page, 4096, &br)) {
+        return;
+    }
+#ifdef PICO_RP2040
+    const int chipid = 2040;
+#else
+    const int chipid = 2350;
+#endif
+    if (*((uint16_t *)(page + 0xfe0)) != chipid) {
+        uart_puts(uart0, "\nwrongarch\n");
+        return;
+    }
+    f_close(&fil);
+
+    // Reopen file to reset pointer and flash it...
+    if (f_open(&fil, "firmware.bin", FA_READ)) {
+        uart_puts(uart0, "\nnonewfw\n");
+        return;
+    }
+
+    br = 0;
     uint32_t toWrite = XIP_BASE;
     do {
         FRESULT r;
