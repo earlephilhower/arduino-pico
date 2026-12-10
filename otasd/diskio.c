@@ -11,20 +11,24 @@
   /
   /-------------------------------------------------------------------------*/
 
-//#include <SPI.h>
-//#include <SoftwareSPI.h>
-static const int _MISO = 12;  // AKA SPI RX
-static const int _MOSI = 11;  // AKA SPI TX
-static const int _CS = 13;
-static const int _SCK = 10;
-//extern SoftwareSPI softSPI; //(_SCK, _MISO, _MOSI); //, _CS);
-//#define softSPI SPI1
+// Hacked unceremoniously for the Arduino-Pico OTA by <earlephilhower@yahoo.com>
 
+#include <string.h>
 #include <pico/stdlib.h>
-
 #include "ff.h"
 #include "diskio.h"
+#include "spi.pio.h"
 
+extern int _MISO;
+extern int _MOSI;
+extern int _CS;
+extern int _SCK;
+
+
+static volatile DSTATUS Stat = STA_NOINIT;  /* Disk status */
+static UINT CardType;
+
+uint8_t allff[512]; // We want to send 0xFF not 0s for reads, will be set in disk_init
 
 /* MMC/SDC socket controls  (Platform dependent) */
 #define CS_LOW()    gpio_put(_CS, 0); //digitalWrite(_CS, LOW); //_LATB15 = 0 /* MMC CS = L */
@@ -65,45 +69,26 @@ static const int _SCK = 10;
 #define CMD58  (58)     /* READ_OCR */
 
 
-static volatile DSTATUS Stat = STA_NOINIT;  /* Disk status */
 
-//static volatile UINT Timer1, Timer2;    /* 1000Hz decrement timer */
-
-static UINT CardType;
-
-uint8_t allff[512];
-
-#include "spi.pio.h"
 /*-----------------------------------------------------------------------*/
 /* Interface Controls (Platform dependent)                               */
 /*-----------------------------------------------------------------------*/
 /* When the target system does not support socket power control, there   */
 /* is nothing to do in these functions.                                  */
-//bool spisetup = false;
-#include <hardware/uart.h>
 
 
 void spi_setup() {
-  //spisetup=true;
-  uint offset = pio_add_program(pio0, &spi_cpha0_program);
-  //float divider = (float)((150000000.0+133000000.0)/2.0) / 1000000.0f;
-  pio_spi_init(pio0, 0, offset, 8, 35 /*divider / 4.0f*/, false, false, _SCK, _MOSI, _MISO);
-  // _MISO needs a pullup...in case there's none on the board
-  gpio_pull_up(_MISO);
-}
-#include <string.h>
-static void power_on (void)
-{
-//  softSPI.begin(true);
-//  if (!spisetup) {
-    spi_setup();
-    memset(allff, 0xff, 512);
-//  }
+    // Set up as a default /35 which gives 3.5MHz for 125MHz (RP2040), 4.3MHz for 150MHz (RP2350)
+    uint offset = pio_add_program(pio0, &spi_cpha0_program);
+    pio_spi_init(pio0, 0, offset, 8, 35, false, false, _SCK, _MOSI, _MISO);
+    // _MISO needs a pullup...in case there's none on the board
+    gpio_pull_up(_MISO);
 }
 
-static void power_off (void)
+static void power_on (void)
 {
-  //softSPI.end();
+    spi_setup();
+    memset(allff, 0xff, 512);
 }
 
 
@@ -143,7 +128,6 @@ static BYTE xchg_spi (BYTE dat)
   uint8_t ret;
   spi_write_read((uint8_t*)&dat, &ret, 1);
   return ret;
-  //return softSPI.transfer(dat);
 }
 
 
@@ -153,7 +137,6 @@ static void xmit_spi_multi (
   UINT cnt      /* Number of bytes to send */
 )
 {
-  //softSPI.transfer(buff, nullptr, cnt);
   spi_write_read((uint8_t*)buff, NULL, cnt);
 }
 
@@ -164,7 +147,6 @@ static void rcvr_spi_multi (
   UINT cnt    /* Number of bytes to receive */
 )
 {
-  //softSPI.transfer(allff, buff, cnt);
   spi_write_read((uint8_t*)allff, (uint8_t*)buff, cnt);
 }
 
@@ -351,17 +333,13 @@ DSTATUS disk_initialize (
   if (pdrv != 0) return STA_NOINIT; /* Supports only single drive */
   if (Stat & STA_NODISK) return Stat; /* No card in the socket */
 
-  power_on(); //softSPI.begin(false);
+  power_on();
   
-  //digitalWrite(_CS,HIGH);
   gpio_put(_CS, 1);
-
-  //pinMode(_CS, OUTPUT);
   gpio_set_function(_CS, GPIO_FUNC_SIO);
   gpio_set_drive_strength(_CS, GPIO_DRIVE_STRENGTH_4MA);
   gpio_set_dir(_CS, true);
 
-  //power_on();             /* Initialize memory card interface */
   FCLK_SLOW();
   for (n = 10; n; n--) xchg_spi(0xFF);  /* 80 dummy clocks */
 
@@ -399,7 +377,6 @@ DSTATUS disk_initialize (
     FCLK_FAST();
   } else {    /* Function failed */
     Stat |= STA_NOINIT;
-    power_off();  /* Deinitialize interface */
   }
 
   return Stat;
@@ -586,12 +563,12 @@ DRESULT disk_ioctl (
         if (rcvr_datablock((BYTE *)buff, 64)) res = RES_OK;
       }
       break;
+      case CTRL_POWER_OFF : /* Power off */
+        power_off();
+        Stat |= STA_NOINIT;
+        res = RES_OK;
+    break;
 #endif
-    //  case CTRL_POWER_OFF : /* Power off */
-    //power_off();
-    //    Stat |= STA_NOINIT;
-    //    res = RES_OK;
-    //break;
 
     default:
       res = RES_PARERR;

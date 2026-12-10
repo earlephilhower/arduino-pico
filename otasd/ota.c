@@ -37,8 +37,12 @@
 #define uart_puts(a, b)
 #endif
 
-uint8_t **__FS_START__ = (uint8_t **)(XIP_BASE + 0x3000 - 0x10 + 0x0);
-uint8_t **__FS_END__   = (uint8_t **)(XIP_BASE + 0x3000 - 0x10 + 0x4);
+uint8_t *__SDPINOUT__ = (uint8_t *)(XIP_BASE + 0x3000 - 0x10 - 0x4);
+int _MISO;  // AKA SPI RX  sdpinout[0]
+int _MOSI;  // AKA SPI TX  sdpinout[1]
+int _CS;    //             sdpinout[2]
+int _SCK;   //             sdpinout[3]
+
 
 void dumphex(uint32_t x) {
 #ifndef DEBUG
@@ -58,12 +62,12 @@ uint8_t page[4096]; // Temp read page
 void do_ota() {
     FATFS fs;
     if (f_mount(&fs, "", 1)) {
-        uart_puts(uart0, "\nsd not mounted\n");
+        uart_puts(uart0, "\nsdnomount\n");
         return;
     }
     FIL fil;
     if (f_open(&fil, "firmware.bin", FA_READ)) {
-        uart_puts(uart0, "\nno new fw\n");
+        uart_puts(uart0, "\nnonewfw\n");
         return;
     }
     UINT br = 0;
@@ -78,13 +82,13 @@ void do_ota() {
         }
         // Only write pages which differ (i.e. preserve OTA pages unless the OTA shim changes)
         if (memcmp(page, (void*)toWrite, 4096)) {
-//            uart_puts(uart0, "writing\n");
+            uart_puts(uart0, "\nwriting\n");
             int save = save_and_disable_interrupts();
             flash_range_erase((intptr_t)toWrite - XIP_BASE, 4096);
             flash_range_program((intptr_t)toWrite - XIP_BASE, (const uint8_t *)page, 4096);
             restore_interrupts(save);
         } else {
-//            uart_puts(uart0, "identical to flash, skipping\n");
+            uart_puts(uart0, "\nskipping\n");
         }
         toWrite += 4096;
     } while (br);
@@ -103,6 +107,7 @@ void do_ota() {
 
 #pragma GCC push_options
 #pragma GCC optimize("O0")
+
 __attribute__((noreturn))
 void boot_normal() {
 #ifdef __riscv
@@ -129,16 +134,28 @@ int main(int a, char **b) {
     (void) b;
 
 #ifdef DEBUG
-    uart_init(uart0, 9600);
+    uart_init(uart0, 115200);
     gpio_set_function(16, GPIO_FUNC_UART);
     gpio_set_function(1, GPIO_FUNC_UART);
     uart_set_hw_flow(uart0, false, false);
     uart_set_format(uart0, 8, 1, UART_PARITY_NONE);
 #endif
 
+    // Read out the encoded SPI pinout anc check if it's set/sane
+    _MISO = __SDPINOUT__[0];
+    _MOSI = __SDPINOUT__[1];
+    _CS   = __SDPINOUT__[2];
+    _SCK  = __SDPINOUT__[3];
+
+    if ((_MISO == _MOSI) || (_MISO == _CS) || (_MISO == _SCK) || (_MOSI == _CS) || (_MOSI == _SCK) || (_CS == _SCK)) {
+        // Any identical it's not right (this will be the case when all are 0 on initial upload bood, too)
+        boot_normal();
+        __builtin_unreachable();
+    }
+
     // if we arrive here, it looks like we have an OTA command in the LittleFS
     do_ota();
-    for (volatile int i=0; i<10000000; i++) {/*noop*/ };
+
     // We use PIO0, clear it all
     reset_block_num(RESET_PIO0);
     // We also use GPIOs
@@ -151,6 +168,7 @@ int main(int a, char **b) {
 
     // fallback to normal boot if do_ota() failed, e.g. due to CRC failure or corruption
     boot_normal();
+    __builtin_unreachable();
 }
 #pragma GCC pop_options
 

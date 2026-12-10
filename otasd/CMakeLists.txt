@@ -44,6 +44,8 @@ set(PICO_COPY_TO_RAM 1)
 # Initialize the SDK
 pico_sdk_init()
 
+
+
 add_executable(otasd
         ota.c
         ota_clocks.c
