@@ -419,6 +419,18 @@ FreeRTOS support can be activated by adding
 
 to the ``platformio.ini``.
 
+OTA using SD Card
+-----------------
+
+OTA-over-SD can be activated by adding
+
+.. code:: ini
+
+        ; Enable SD OTA, be sure to add picoOTA.setPinout to app
+        build_flags = -DPIO_FRAMEWORK_ARDUINO_OTA_SD
+
+to the ``platformio.ini``.
+
 
 Selecting a different core version
 ----------------------------------

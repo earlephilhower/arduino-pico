@@ -51,7 +51,7 @@ application needs to tell the OTA bootloader which pins to use before it can be 
 adding the ``PicoOTA`` include to your application and calling the ``picoOTA.setPinout`` method
 at the beginning of ``setup``.
 
-.. code :: cpp
+.. code:: cpp
 
     #include <PicoOTA.h>
     ...
@@ -78,9 +78,10 @@ updated sketch and upload using traditional methods.
 
 For Platform.IO add the following code to your INI file 
 
-.. code :: ini
+.. code:: ini
 
-        TBD
+        ; Enable SD OTA, be sure to add picoOTA.setPinout to app
+        build_flags = -DPIO_FRAMEWORK_ARDUINO_OTA_SD
 
 Updating from SD Card
 ~~~~~~~~~~~~~~~~~~~~~

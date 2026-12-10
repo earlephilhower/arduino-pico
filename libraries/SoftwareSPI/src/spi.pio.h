@@ -83,15 +83,13 @@ static inline pio_sm_config spi_cpha1_program_get_default_config(uint offset) {
 }
 
 #include "hardware/gpio.h"
-
 #ifdef __OTA__
 #define __clkdivtype__ int
 #define __clkdivcall__() sm_config_set_clkdiv_int_frac8(&c, clkdiv, 0)
 #else
 #define __clkdivtype__ float
-#define __clkdivcall__ sm_config_set_clkdiv(&c, clkdiv)
+#define __clkdivcall__() sm_config_set_clkdiv(&c, clkdiv)
 #endif
-
 static inline void pio_spi_init(PIO pio, uint sm, uint prog_offs, uint n_bits,
                                 __clkdivtype__ clkdiv, bool cpha, bool cpol, uint pin_sck, uint pin_mosi, uint pin_miso) {
     pio_sm_config c = cpha ? spi_cpha1_program_get_default_config(prog_offs) : spi_cpha0_program_get_default_config(prog_offs);
@@ -116,7 +114,6 @@ static inline void pio_spi_init(PIO pio, uint sm, uint prog_offs, uint n_bits,
     pio_sm_init(pio, sm, prog_offs, &c);
     pio_sm_set_enabled(pio, sm, true);
 }
-
 #undef __clkdivtype__
 #undef __clkdivcall__
 
