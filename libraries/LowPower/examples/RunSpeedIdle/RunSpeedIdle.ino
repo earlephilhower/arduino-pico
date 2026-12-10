@@ -6,7 +6,9 @@
 void onSpeed(LowPowerClass::RunSpeed speed) {
   // Re-initialise here what the library cannot re-time itself (PIO programs, SerialPIO, Servo, I2S, a PWM frequency set with analogWriteFreq()).
   // Called after setRunSpeed() and after every sleep that restored a slow run speed.
-  (void)speed;
+  // The library has already re-timed Serial1 when this runs, so the line comes out right at the new speed.
+  const char *name = speed == LowPowerClass::RUN_6M ? "6 MHz" : speed == LowPowerClass::RUN_12M ? "12 MHz" : speed == LowPowerClass::RUN_48M ? "48 MHz" : "full speed";
+  Serial1.printf("run speed callback: now %s\n", name);
 }
 
 void setup() {
