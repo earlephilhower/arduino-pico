@@ -77,6 +77,7 @@ For the latest version, always check https://github.com/earlephilhower/arduino-p
    HTTP/HTTPS Client <httpclient>
 
    Over-the-Air (OTA) Updates <ota>
+   SD Card Updates (OTASD) <otasd>
 
    Ported/Optimized Libraries <libraries>
    Using Pico-SDK <sdk>
