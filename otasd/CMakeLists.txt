@@ -14,18 +14,18 @@ if (${cpu} MATCHES "rp2040")
     set(WRAP -Wl,--wrap=clocks_init)
     set(TUPLE arm-none-eabi)
 elseif(${cpu} MATCHES "rp2350$")
-    set(PICO_BOARD pico2)
+    set(PICO_BOARD solderparty_rp2350_stamp_xl)  # Pico2 sets to RP2350A which disables all code for RP2350B
     set(PICO_PLATFORM rp2350)
     set(PICO_CYW43_SUPPORTED 0)
     set(OBJARCH armv8-m)
     set(WRAP )
     set(TUPLE arm-none-eabi)
 elseif(${cpu} MATCHES "rp2350-riscv$")
-    set(PICO_BOARD pico2)
+    set(PICO_BOARD solderparty_rp2350_stamp_xl)  # Pico2 sets to RP2350A which disables all code for RP2350B
     set(PICO_PLATFORM rp2350-riscv)
     set(PICO_CYW43_SUPPORTED 0)
     set(OBJARCH rv32imac_zicsr_zifencei_zba_zbb_zbs_zbkb)
-    set(WRAP )
+    set(WRAP -Wl,--wrap=memcpy -Wl,--wrap=memset -Wl,--wrap=strchr -Wl,--wrap=memcmp)
     set(TUPLE riscv32-unknown-elf)
 else()
     message(FATAL_ERROR "Unknown CPU, '${cpu}'")
@@ -82,6 +82,7 @@ target_compile_options(otasd PUBLIC
         -Werror
 	$<$<COMPILE_LANGUAGE:CXX>:-fno-rtti>
 )
+
 
 target_link_options(otasd PUBLIC
         ${WRAP}

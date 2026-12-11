@@ -176,7 +176,9 @@ int main(int a, char **b) {
     _CS   = __SDPINOUT__[2];
     _SCK  = __SDPINOUT__[3];
 
-    if ((_MISO == _MOSI) || (_MISO == _CS) || (_MISO == _SCK) || (_MOSI == _CS) || (_MOSI == _SCK) || (_CS == _SCK)) {
+    // Identical pins or pins over 47 are not legal
+    if ((_MISO == _MOSI) || (_MISO == _CS) || (_MISO == _SCK) || (_MOSI == _CS) || (_MOSI == _SCK) || (_CS == _SCK) || //over64) {
+        (_MISO > 47) || (_MOSI > 47) || (_CS > 47) || (_SCK > 47)) {
         // Any identical it's not right (this will be the case when all are 0 on initial upload bood, too)
         boot_normal();
         __builtin_unreachable();
@@ -226,9 +228,9 @@ void __wrap_hard_assertion_failure() {
     while (1) continue;
 }
 
-#ifndef PICO_RP2040
-#undef memset
-void *my_memset(void *s, int c, size_t n) {
+#ifndef __arm__
+// The RISC-V code is enormous, so we provide minimalistic versions to fit in 12K
+void *__wrap_memset(void *s, int c, size_t n) {
     uint8_t *p = (uint8_t *)s;
     for (size_t i = 0; i < n; i++) {
         p[i] = c;
@@ -236,13 +238,29 @@ void *my_memset(void *s, int c, size_t n) {
     return s;
 }
 
-#undef memcpy
-void *my_memcpy(void *dest, const void *src, size_t n) {
+void *__wrap_memcpy(void *dest, const void *src, size_t n) {
     uint8_t *s = (uint8_t *)src;
     uint8_t *d = (uint8_t *)dest;
     for (size_t i = 0; i < n; i++) {
         d[i] = s[i];
     }
     return dest;;
+}
+
+char *__wrap_strchr(const char *s, int c) {
+    do {
+        if (*s == (char)c)
+            return (char *)s;
+    } while (*s++);
+    return 0; // or NULL
+}
+
+int __wrap_memcmp(const void *s1, const void *s2, size_t n) {
+    const unsigned char *p1 = s1, *p2 = s2;
+    while (n--) {
+        if (*p1 != *p2) return *p1 - *p2;
+        p1++; p2++;
+    }
+    return 0;
 }
 #endif
