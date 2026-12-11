@@ -51,6 +51,15 @@ SECTIONS
         *ota.o
     } > FLASH
 
+    .extendedpartition : {
+        . = __flash_binary_start + 0x2fe0;
+        SHORT(2350) /* Chip ID at fixed spot in .BIN */
+        SHORT(0) /* UNUSED */
+        LONG(0) /* UNUSED */
+        LONG(0) /* UNUSED */
+        LONG(0) /* SD Card Pinout */
+    } > FLASH
+
     .partition : {
         . = __flash_binary_start + 0x2ff0;
         LONG(__FS_START__)

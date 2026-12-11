@@ -83,8 +83,15 @@ static inline pio_sm_config spi_cpha1_program_get_default_config(uint offset) {
 }
 
 #include "hardware/gpio.h"
+#ifdef __OTA__
+#define __clkdivtype__ int
+#define __clkdivcall__() sm_config_set_clkdiv_int_frac8(&c, clkdiv, 0)
+#else
+#define __clkdivtype__ float
+#define __clkdivcall__() sm_config_set_clkdiv(&c, clkdiv)
+#endif
 static inline void pio_spi_init(PIO pio, uint sm, uint prog_offs, uint n_bits,
-                                float clkdiv, bool cpha, bool cpol, uint pin_sck, uint pin_mosi, uint pin_miso) {
+                                __clkdivtype__ clkdiv, bool cpha, bool cpol, uint pin_sck, uint pin_mosi, uint pin_miso) {
     pio_sm_config c = cpha ? spi_cpha1_program_get_default_config(prog_offs) : spi_cpha0_program_get_default_config(prog_offs);
     sm_config_set_out_pins(&c, pin_mosi, 1);
     sm_config_set_in_pins(&c, pin_miso);
@@ -92,7 +99,7 @@ static inline void pio_spi_init(PIO pio, uint sm, uint prog_offs, uint n_bits,
     // Only support MSB-first in this example code (shift to left, auto push/pull, threshold=nbits)
     sm_config_set_out_shift(&c, false, true, n_bits);
     sm_config_set_in_shift(&c, false, true, n_bits);
-    sm_config_set_clkdiv(&c, clkdiv);
+    __clkdivcall__();
     // MOSI, SCK output are low, MISO is input
     pio_sm_set_pins_with_mask(pio, sm, 0, (1u << pin_sck) | (1u << pin_mosi));
     pio_sm_set_pindirs_with_mask(pio, sm, (1u << pin_sck) | (1u << pin_mosi), (1u << pin_sck) | (1u << pin_mosi) | (1u << pin_miso));
@@ -107,6 +114,8 @@ static inline void pio_spi_init(PIO pio, uint sm, uint prog_offs, uint n_bits,
     pio_sm_init(pio, sm, prog_offs, &c);
     pio_sm_set_enabled(pio, sm, true);
 }
+#undef __clkdivtype__
+#undef __clkdivcall__
 
 #endif
 

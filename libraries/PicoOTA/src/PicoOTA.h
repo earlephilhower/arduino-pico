@@ -21,6 +21,7 @@
 
 #include <LittleFS.h>
 #include <pico_base/pico/ota_command.h>
+#include <hardware/flash.h>
 #include <hardware/resets.h>
 
 extern uint8_t _FS_start;
@@ -64,6 +65,36 @@ class PicoOTA {
 public:
     PicoOTA() { }
     ~PicoOTA() { }
+
+    void setPinout(pin_size_t sck, pin_size_t mosi, pin_size_t miso, pin_size_t cs) {
+        uint8_t *page = (uint8_t *)malloc(4096);
+        if (!page) {
+            // OOM, fail
+            return;
+        }
+        memcpy(page, ((uint8_t *)XIP_BASE) + 2 * 4096, 4096);
+        if ((miso == page[4096 - 16 - 4]) && (mosi == page[4096 - 16 - 3]) && (cs == page[4096 - 16 - 2]) && (sck == page[4096 - 16 - 1])) {
+            free(page);
+            return; // Already set
+        }
+        // Update the page image with the pinout
+        page[4096 - 16 - 4] = miso;
+        page[4096 - 16 - 3] = mosi;
+        page[4096 - 16 - 2] = cs;
+        page[4096 - 16 - 1] = sck;
+        // And rewrite it
+#ifndef __FREERTOS
+        noInterrupts();
+#endif
+        rp2040.idleOtherCore();
+        flash_range_erase(4096 * 2, 4096);
+        flash_range_program(4096 * 2, page, 4096);
+        rp2040.resumeOtherCore();
+#ifndef __FREERTOS
+        interrupts();
+#endif
+        free(page);
+    }
 
     void begin() {
         if (_page) {

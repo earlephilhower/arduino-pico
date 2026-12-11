@@ -228,6 +228,7 @@ SECTIONS {
     .flash_end : {
         __flash_binary_end = .;
     } > FLASH
+    ASSERT ((__flash_binary_end < ORIGIN(FLASH) + 0x2fe0), "OTA flash overflowed")
 
     /* stack limit is poorly named, but historically is maximum heap ptr */
     __StackLimit = ORIGIN(RAM) + LENGTH(RAM);

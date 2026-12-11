@@ -128,6 +128,12 @@ def BuildExceptions(name):
     print("%s.menu.exceptions.Enabled.build.flags.exceptions=-fexceptions" % (name))
     print("%s.menu.exceptions.Enabled.build.flags.libstdcpp=-lstdc++-exc" % (name))
 
+def BuildOTALocation(name):
+    print("%s.menu.otalocation.littlefs=Default (LittleFS)" % (name))
+    print("%s.menu.otalocation.littlefs.build.otaobj=ota.o" % (name))
+    print("%s.menu.otalocation.sdcard=SD Card (See Docs)" % (name))
+    print("%s.menu.otalocation.sdcard.build.otaobj=otasd.o" % (name))
+
 def BuildBoot(name):
     for l in [ ("Generic SPI /2", "boot2_generic_03h_2_padded_checksum"),  ("Generic SPI /4", "boot2_generic_03h_4_padded_checksum"),
             ("IS25LP080 QSPI /2", "boot2_is25lp080_2_padded_checksum"), ("IS25LP080 QSPI /4", "boot2_is25lp080_4_padded_checksum"),
@@ -324,6 +330,7 @@ def BuildGlobalMenuList():
     print("menu.usbstack=USB Stack")
     print("menu.espwifitype=ESP Wifi Type")
     print("menu.ipbtstack=IP/Bluetooth Stack")
+    print("menu.otalocation=OTA Location")
     print("menu.uploadmethod=Upload Method")
 
 def BuildWifiType(name, hosted = False, matter = False, hosted_bt = False):
@@ -448,6 +455,7 @@ def MakeBoard(name, chip, vendor_name, product_name, vid, pid, pwr, boarddefine,
         BuildBoot(name)
     elif name.startswith("adafruit") and "w25q080" in boot2:
         BuildBootW25Q(name)
+    BuildOTALocation(name)
     if chip == "rp2040":
         BuildUploadMethodMenu(name, 256)
     else:

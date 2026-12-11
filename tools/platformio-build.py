@@ -103,6 +103,9 @@ if "PIO_FRAMEWORK_ARDUINO_ENABLE_FREERTOS" in flatten_cppdefines:
         ]
     )
 
+otaobj = File(os.path.join(FRAMEWORK_DIR, "lib", chip, "ota.o"))
+if "PIO_FRAMEWORK_ARDUINO_OTA_SD" in flatten_cppdefines:
+    otaobj = File(os.path.join(FRAMEWORK_DIR, "lib", chip, "otasd.o"))
 
 env.Append(
     ASFLAGS=env.get("CCFLAGS", [])[:],
@@ -201,7 +204,7 @@ env.Append(
 
     # link lib/libpico.a by full path, ignore libstdc++
     LIBS=[
-        File(os.path.join(FRAMEWORK_DIR, "lib", chip, "ota.o")),
+        otaobj,
         libpico,
         libpicow,
         File(os.path.join(FRAMEWORK_DIR, "lib", chip, "libbearssl.a")),

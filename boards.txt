@@ -24,6 +24,7 @@ menu.wificountry=WiFi Region
 menu.usbstack=USB Stack
 menu.espwifitype=ESP Wifi Type
 menu.ipbtstack=IP/Bluetooth Stack
+menu.otalocation=OTA Location
 menu.uploadmethod=Upload Method
 
 # -----------------------------------
@@ -251,6 +252,10 @@ rpipico.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 -DLWIP_IPV
 rpipico.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 rpipico.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 rpipico.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+rpipico.menu.otalocation.littlefs=Default (LittleFS)
+rpipico.menu.otalocation.littlefs.build.otaobj=ota.o
+rpipico.menu.otalocation.sdcard=SD Card (See Docs)
+rpipico.menu.otalocation.sdcard.build.otaobj=otasd.o
 rpipico.menu.uploadmethod.default=Default (UF2)
 rpipico.menu.uploadmethod.default.build.ram_length=256k
 rpipico.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -580,6 +585,10 @@ rpipicow.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 -DLWIP_IP
 rpipicow.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 rpipicow.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 rpipicow.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+rpipicow.menu.otalocation.littlefs=Default (LittleFS)
+rpipicow.menu.otalocation.littlefs.build.otaobj=ota.o
+rpipicow.menu.otalocation.sdcard=SD Card (See Docs)
+rpipicow.menu.otalocation.sdcard.build.otaobj=otasd.o
 rpipicow.menu.uploadmethod.default=Default (UF2)
 rpipicow.menu.uploadmethod.default.build.ram_length=256k
 rpipicow.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -851,6 +860,10 @@ rpipico2.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 -DLWIP_IP
 rpipico2.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 rpipico2.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 rpipico2.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+rpipico2.menu.otalocation.littlefs=Default (LittleFS)
+rpipico2.menu.otalocation.littlefs.build.otaobj=ota.o
+rpipico2.menu.otalocation.sdcard=SD Card (See Docs)
+rpipico2.menu.otalocation.sdcard.build.otaobj=otasd.o
 rpipico2.menu.uploadmethod.default=Default (UF2)
 rpipico2.menu.uploadmethod.default.build.ram_length=512k
 rpipico2.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -1203,6 +1216,10 @@ rpipico2w.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 -DLWIP_I
 rpipico2w.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 rpipico2w.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 rpipico2w.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+rpipico2w.menu.otalocation.littlefs=Default (LittleFS)
+rpipico2w.menu.otalocation.littlefs.build.otaobj=ota.o
+rpipico2w.menu.otalocation.sdcard=SD Card (See Docs)
+rpipico2w.menu.otalocation.sdcard.build.otaobj=otasd.o
 rpipico2w.menu.uploadmethod.default=Default (UF2)
 rpipico2w.menu.uploadmethod.default.build.ram_length=512k
 rpipico2w.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -1521,6 +1538,10 @@ rpipico2w.menu.uploadmethod.picoprobe_cmsis_dap.upload.tool.default=picoprobe_cm
 0xcb_helios.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 0xcb_helios.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 0xcb_helios.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+0xcb_helios.menu.otalocation.littlefs=Default (LittleFS)
+0xcb_helios.menu.otalocation.littlefs.build.otaobj=ota.o
+0xcb_helios.menu.otalocation.sdcard=SD Card (See Docs)
+0xcb_helios.menu.otalocation.sdcard.build.otaobj=otasd.o
 0xcb_helios.menu.uploadmethod.default=Default (UF2)
 0xcb_helios.menu.uploadmethod.default.build.ram_length=256k
 0xcb_helios.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -1795,6 +1816,10 @@ adafruit_feather.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 -
 adafruit_feather.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 adafruit_feather.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 adafruit_feather.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+adafruit_feather.menu.otalocation.littlefs=Default (LittleFS)
+adafruit_feather.menu.otalocation.littlefs.build.otaobj=ota.o
+adafruit_feather.menu.otalocation.sdcard=SD Card (See Docs)
+adafruit_feather.menu.otalocation.sdcard.build.otaobj=otasd.o
 adafruit_feather.menu.uploadmethod.default=Default (UF2)
 adafruit_feather.menu.uploadmethod.default.build.ram_length=256k
 adafruit_feather.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -2065,6 +2090,10 @@ adafruit_feather_scorpio.menu.boot2.boot2_w25q080_2_padded_checksum=W25Q080 QSPI
 adafruit_feather_scorpio.menu.boot2.boot2_w25q080_2_padded_checksum.build.boot2=boot2_w25q080_2_padded_checksum
 adafruit_feather_scorpio.menu.boot2.boot2_w25q080_4_padded_checksum=W25Q080 QSPI /4
 adafruit_feather_scorpio.menu.boot2.boot2_w25q080_4_padded_checksum.build.boot2=boot2_w25q080_4_padded_checksum
+adafruit_feather_scorpio.menu.otalocation.littlefs=Default (LittleFS)
+adafruit_feather_scorpio.menu.otalocation.littlefs.build.otaobj=ota.o
+adafruit_feather_scorpio.menu.otalocation.sdcard=SD Card (See Docs)
+adafruit_feather_scorpio.menu.otalocation.sdcard.build.otaobj=otasd.o
 adafruit_feather_scorpio.menu.uploadmethod.default=Default (UF2)
 adafruit_feather_scorpio.menu.uploadmethod.default.build.ram_length=256k
 adafruit_feather_scorpio.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -2335,6 +2364,10 @@ adafruit_feather_dvi.menu.boot2.boot2_w25q080_2_padded_checksum=W25Q080 QSPI /2
 adafruit_feather_dvi.menu.boot2.boot2_w25q080_2_padded_checksum.build.boot2=boot2_w25q080_2_padded_checksum
 adafruit_feather_dvi.menu.boot2.boot2_w25q080_4_padded_checksum=W25Q080 QSPI /4
 adafruit_feather_dvi.menu.boot2.boot2_w25q080_4_padded_checksum.build.boot2=boot2_w25q080_4_padded_checksum
+adafruit_feather_dvi.menu.otalocation.littlefs=Default (LittleFS)
+adafruit_feather_dvi.menu.otalocation.littlefs.build.otaobj=ota.o
+adafruit_feather_dvi.menu.otalocation.sdcard=SD Card (See Docs)
+adafruit_feather_dvi.menu.otalocation.sdcard.build.otaobj=otasd.o
 adafruit_feather_dvi.menu.uploadmethod.default=Default (UF2)
 adafruit_feather_dvi.menu.uploadmethod.default.build.ram_length=256k
 adafruit_feather_dvi.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -2605,6 +2638,10 @@ adafruit_feather_adalogger.menu.boot2.boot2_w25q080_2_padded_checksum=W25Q080 QS
 adafruit_feather_adalogger.menu.boot2.boot2_w25q080_2_padded_checksum.build.boot2=boot2_w25q080_2_padded_checksum
 adafruit_feather_adalogger.menu.boot2.boot2_w25q080_4_padded_checksum=W25Q080 QSPI /4
 adafruit_feather_adalogger.menu.boot2.boot2_w25q080_4_padded_checksum.build.boot2=boot2_w25q080_4_padded_checksum
+adafruit_feather_adalogger.menu.otalocation.littlefs=Default (LittleFS)
+adafruit_feather_adalogger.menu.otalocation.littlefs.build.otaobj=ota.o
+adafruit_feather_adalogger.menu.otalocation.sdcard=SD Card (See Docs)
+adafruit_feather_adalogger.menu.otalocation.sdcard.build.otaobj=otasd.o
 adafruit_feather_adalogger.menu.uploadmethod.default=Default (UF2)
 adafruit_feather_adalogger.menu.uploadmethod.default.build.ram_length=256k
 adafruit_feather_adalogger.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -2875,6 +2912,10 @@ adafruit_feather_rfm.menu.boot2.boot2_w25q080_2_padded_checksum=W25Q080 QSPI /2
 adafruit_feather_rfm.menu.boot2.boot2_w25q080_2_padded_checksum.build.boot2=boot2_w25q080_2_padded_checksum
 adafruit_feather_rfm.menu.boot2.boot2_w25q080_4_padded_checksum=W25Q080 QSPI /4
 adafruit_feather_rfm.menu.boot2.boot2_w25q080_4_padded_checksum.build.boot2=boot2_w25q080_4_padded_checksum
+adafruit_feather_rfm.menu.otalocation.littlefs=Default (LittleFS)
+adafruit_feather_rfm.menu.otalocation.littlefs.build.otaobj=ota.o
+adafruit_feather_rfm.menu.otalocation.sdcard=SD Card (See Docs)
+adafruit_feather_rfm.menu.otalocation.sdcard.build.otaobj=otasd.o
 adafruit_feather_rfm.menu.uploadmethod.default=Default (UF2)
 adafruit_feather_rfm.menu.uploadmethod.default.build.ram_length=256k
 adafruit_feather_rfm.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -3145,6 +3186,10 @@ adafruit_feather_thinkink.menu.boot2.boot2_w25q080_2_padded_checksum=W25Q080 QSP
 adafruit_feather_thinkink.menu.boot2.boot2_w25q080_2_padded_checksum.build.boot2=boot2_w25q080_2_padded_checksum
 adafruit_feather_thinkink.menu.boot2.boot2_w25q080_4_padded_checksum=W25Q080 QSPI /4
 adafruit_feather_thinkink.menu.boot2.boot2_w25q080_4_padded_checksum.build.boot2=boot2_w25q080_4_padded_checksum
+adafruit_feather_thinkink.menu.otalocation.littlefs=Default (LittleFS)
+adafruit_feather_thinkink.menu.otalocation.littlefs.build.otaobj=ota.o
+adafruit_feather_thinkink.menu.otalocation.sdcard=SD Card (See Docs)
+adafruit_feather_thinkink.menu.otalocation.sdcard.build.otaobj=otasd.o
 adafruit_feather_thinkink.menu.uploadmethod.default=Default (UF2)
 adafruit_feather_thinkink.menu.uploadmethod.default.build.ram_length=256k
 adafruit_feather_thinkink.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -3415,6 +3460,10 @@ adafruit_feather_usb_host.menu.boot2.boot2_w25q080_2_padded_checksum=W25Q080 QSP
 adafruit_feather_usb_host.menu.boot2.boot2_w25q080_2_padded_checksum.build.boot2=boot2_w25q080_2_padded_checksum
 adafruit_feather_usb_host.menu.boot2.boot2_w25q080_4_padded_checksum=W25Q080 QSPI /4
 adafruit_feather_usb_host.menu.boot2.boot2_w25q080_4_padded_checksum.build.boot2=boot2_w25q080_4_padded_checksum
+adafruit_feather_usb_host.menu.otalocation.littlefs=Default (LittleFS)
+adafruit_feather_usb_host.menu.otalocation.littlefs.build.otaobj=ota.o
+adafruit_feather_usb_host.menu.otalocation.sdcard=SD Card (See Docs)
+adafruit_feather_usb_host.menu.otalocation.sdcard.build.otaobj=otasd.o
 adafruit_feather_usb_host.menu.uploadmethod.default=Default (UF2)
 adafruit_feather_usb_host.menu.uploadmethod.default.build.ram_length=256k
 adafruit_feather_usb_host.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -3685,6 +3734,10 @@ adafruit_feather_can.menu.boot2.boot2_w25q080_2_padded_checksum=W25Q080 QSPI /2
 adafruit_feather_can.menu.boot2.boot2_w25q080_2_padded_checksum.build.boot2=boot2_w25q080_2_padded_checksum
 adafruit_feather_can.menu.boot2.boot2_w25q080_4_padded_checksum=W25Q080 QSPI /4
 adafruit_feather_can.menu.boot2.boot2_w25q080_4_padded_checksum.build.boot2=boot2_w25q080_4_padded_checksum
+adafruit_feather_can.menu.otalocation.littlefs=Default (LittleFS)
+adafruit_feather_can.menu.otalocation.littlefs.build.otaobj=ota.o
+adafruit_feather_can.menu.otalocation.sdcard=SD Card (See Docs)
+adafruit_feather_can.menu.otalocation.sdcard.build.otaobj=otasd.o
 adafruit_feather_can.menu.uploadmethod.default=Default (UF2)
 adafruit_feather_can.menu.uploadmethod.default.build.ram_length=256k
 adafruit_feather_can.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -3955,6 +4008,10 @@ adafruit_feather_prop_maker.menu.boot2.boot2_w25q080_2_padded_checksum=W25Q080 Q
 adafruit_feather_prop_maker.menu.boot2.boot2_w25q080_2_padded_checksum.build.boot2=boot2_w25q080_2_padded_checksum
 adafruit_feather_prop_maker.menu.boot2.boot2_w25q080_4_padded_checksum=W25Q080 QSPI /4
 adafruit_feather_prop_maker.menu.boot2.boot2_w25q080_4_padded_checksum.build.boot2=boot2_w25q080_4_padded_checksum
+adafruit_feather_prop_maker.menu.otalocation.littlefs=Default (LittleFS)
+adafruit_feather_prop_maker.menu.otalocation.littlefs.build.otaobj=ota.o
+adafruit_feather_prop_maker.menu.otalocation.sdcard=SD Card (See Docs)
+adafruit_feather_prop_maker.menu.otalocation.sdcard.build.otaobj=otasd.o
 adafruit_feather_prop_maker.menu.uploadmethod.default=Default (UF2)
 adafruit_feather_prop_maker.menu.uploadmethod.default.build.ram_length=256k
 adafruit_feather_prop_maker.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -4233,6 +4290,10 @@ adafruit_itsybitsy.menu.boot2.boot2_w25q080_2_padded_checksum=W25Q080 QSPI /2
 adafruit_itsybitsy.menu.boot2.boot2_w25q080_2_padded_checksum.build.boot2=boot2_w25q080_2_padded_checksum
 adafruit_itsybitsy.menu.boot2.boot2_w25q080_4_padded_checksum=W25Q080 QSPI /4
 adafruit_itsybitsy.menu.boot2.boot2_w25q080_4_padded_checksum.build.boot2=boot2_w25q080_4_padded_checksum
+adafruit_itsybitsy.menu.otalocation.littlefs=Default (LittleFS)
+adafruit_itsybitsy.menu.otalocation.littlefs.build.otaobj=ota.o
+adafruit_itsybitsy.menu.otalocation.sdcard=SD Card (See Docs)
+adafruit_itsybitsy.menu.otalocation.sdcard.build.otaobj=otasd.o
 adafruit_itsybitsy.menu.uploadmethod.default=Default (UF2)
 adafruit_itsybitsy.menu.uploadmethod.default.build.ram_length=256k
 adafruit_itsybitsy.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -4559,6 +4620,10 @@ adafruit_metro.menu.boot2.boot2_w25q080_2_padded_checksum=W25Q080 QSPI /2
 adafruit_metro.menu.boot2.boot2_w25q080_2_padded_checksum.build.boot2=boot2_w25q080_2_padded_checksum
 adafruit_metro.menu.boot2.boot2_w25q080_4_padded_checksum=W25Q080 QSPI /4
 adafruit_metro.menu.boot2.boot2_w25q080_4_padded_checksum.build.boot2=boot2_w25q080_4_padded_checksum
+adafruit_metro.menu.otalocation.littlefs=Default (LittleFS)
+adafruit_metro.menu.otalocation.littlefs.build.otaobj=ota.o
+adafruit_metro.menu.otalocation.sdcard=SD Card (See Docs)
+adafruit_metro.menu.otalocation.sdcard.build.otaobj=otasd.o
 adafruit_metro.menu.uploadmethod.default=Default (UF2)
 adafruit_metro.menu.uploadmethod.default.build.ram_length=256k
 adafruit_metro.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -4837,6 +4902,10 @@ adafruit_qtpy.menu.boot2.boot2_w25q080_2_padded_checksum=W25Q080 QSPI /2
 adafruit_qtpy.menu.boot2.boot2_w25q080_2_padded_checksum.build.boot2=boot2_w25q080_2_padded_checksum
 adafruit_qtpy.menu.boot2.boot2_w25q080_4_padded_checksum=W25Q080 QSPI /4
 adafruit_qtpy.menu.boot2.boot2_w25q080_4_padded_checksum.build.boot2=boot2_w25q080_4_padded_checksum
+adafruit_qtpy.menu.otalocation.littlefs=Default (LittleFS)
+adafruit_qtpy.menu.otalocation.littlefs.build.otaobj=ota.o
+adafruit_qtpy.menu.otalocation.sdcard=SD Card (See Docs)
+adafruit_qtpy.menu.otalocation.sdcard.build.otaobj=otasd.o
 adafruit_qtpy.menu.uploadmethod.default=Default (UF2)
 adafruit_qtpy.menu.uploadmethod.default.build.ram_length=256k
 adafruit_qtpy.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -5115,6 +5184,10 @@ adafruit_stemmafriend.menu.boot2.boot2_w25q080_2_padded_checksum=W25Q080 QSPI /2
 adafruit_stemmafriend.menu.boot2.boot2_w25q080_2_padded_checksum.build.boot2=boot2_w25q080_2_padded_checksum
 adafruit_stemmafriend.menu.boot2.boot2_w25q080_4_padded_checksum=W25Q080 QSPI /4
 adafruit_stemmafriend.menu.boot2.boot2_w25q080_4_padded_checksum.build.boot2=boot2_w25q080_4_padded_checksum
+adafruit_stemmafriend.menu.otalocation.littlefs=Default (LittleFS)
+adafruit_stemmafriend.menu.otalocation.littlefs.build.otaobj=ota.o
+adafruit_stemmafriend.menu.otalocation.sdcard=SD Card (See Docs)
+adafruit_stemmafriend.menu.otalocation.sdcard.build.otaobj=otasd.o
 adafruit_stemmafriend.menu.uploadmethod.default=Default (UF2)
 adafruit_stemmafriend.menu.uploadmethod.default.build.ram_length=256k
 adafruit_stemmafriend.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -5385,6 +5458,10 @@ adafruit_trinkeyrp2040qt.menu.boot2.boot2_w25q080_2_padded_checksum=W25Q080 QSPI
 adafruit_trinkeyrp2040qt.menu.boot2.boot2_w25q080_2_padded_checksum.build.boot2=boot2_w25q080_2_padded_checksum
 adafruit_trinkeyrp2040qt.menu.boot2.boot2_w25q080_4_padded_checksum=W25Q080 QSPI /4
 adafruit_trinkeyrp2040qt.menu.boot2.boot2_w25q080_4_padded_checksum.build.boot2=boot2_w25q080_4_padded_checksum
+adafruit_trinkeyrp2040qt.menu.otalocation.littlefs=Default (LittleFS)
+adafruit_trinkeyrp2040qt.menu.otalocation.littlefs.build.otaobj=ota.o
+adafruit_trinkeyrp2040qt.menu.otalocation.sdcard=SD Card (See Docs)
+adafruit_trinkeyrp2040qt.menu.otalocation.sdcard.build.otaobj=otasd.o
 adafruit_trinkeyrp2040qt.menu.uploadmethod.default=Default (UF2)
 adafruit_trinkeyrp2040qt.menu.uploadmethod.default.build.ram_length=256k
 adafruit_trinkeyrp2040qt.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -5655,6 +5732,10 @@ adafruit_macropad2040.menu.boot2.boot2_w25q080_2_padded_checksum=W25Q080 QSPI /2
 adafruit_macropad2040.menu.boot2.boot2_w25q080_2_padded_checksum.build.boot2=boot2_w25q080_2_padded_checksum
 adafruit_macropad2040.menu.boot2.boot2_w25q080_4_padded_checksum=W25Q080 QSPI /4
 adafruit_macropad2040.menu.boot2.boot2_w25q080_4_padded_checksum.build.boot2=boot2_w25q080_4_padded_checksum
+adafruit_macropad2040.menu.otalocation.littlefs=Default (LittleFS)
+adafruit_macropad2040.menu.otalocation.littlefs.build.otaobj=ota.o
+adafruit_macropad2040.menu.otalocation.sdcard=SD Card (See Docs)
+adafruit_macropad2040.menu.otalocation.sdcard.build.otaobj=otasd.o
 adafruit_macropad2040.menu.uploadmethod.default=Default (UF2)
 adafruit_macropad2040.menu.uploadmethod.default.build.ram_length=256k
 adafruit_macropad2040.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -5897,6 +5978,10 @@ adafruit_light_path_menorah.menu.boot2.boot2_w25q080_2_padded_checksum=W25Q080 Q
 adafruit_light_path_menorah.menu.boot2.boot2_w25q080_2_padded_checksum.build.boot2=boot2_w25q080_2_padded_checksum
 adafruit_light_path_menorah.menu.boot2.boot2_w25q080_4_padded_checksum=W25Q080 QSPI /4
 adafruit_light_path_menorah.menu.boot2.boot2_w25q080_4_padded_checksum.build.boot2=boot2_w25q080_4_padded_checksum
+adafruit_light_path_menorah.menu.otalocation.littlefs=Default (LittleFS)
+adafruit_light_path_menorah.menu.otalocation.littlefs.build.otaobj=ota.o
+adafruit_light_path_menorah.menu.otalocation.sdcard=SD Card (See Docs)
+adafruit_light_path_menorah.menu.otalocation.sdcard.build.otaobj=otasd.o
 adafruit_light_path_menorah.menu.uploadmethod.default=Default (UF2)
 adafruit_light_path_menorah.menu.uploadmethod.default.build.ram_length=256k
 adafruit_light_path_menorah.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -6167,6 +6252,10 @@ adafruit_kb2040.menu.boot2.boot2_w25q080_2_padded_checksum=W25Q080 QSPI /2
 adafruit_kb2040.menu.boot2.boot2_w25q080_2_padded_checksum.build.boot2=boot2_w25q080_2_padded_checksum
 adafruit_kb2040.menu.boot2.boot2_w25q080_4_padded_checksum=W25Q080 QSPI /4
 adafruit_kb2040.menu.boot2.boot2_w25q080_4_padded_checksum.build.boot2=boot2_w25q080_4_padded_checksum
+adafruit_kb2040.menu.otalocation.littlefs=Default (LittleFS)
+adafruit_kb2040.menu.otalocation.littlefs.build.otaobj=ota.o
+adafruit_kb2040.menu.otalocation.sdcard=SD Card (See Docs)
+adafruit_kb2040.menu.otalocation.sdcard.build.otaobj=otasd.o
 adafruit_kb2040.menu.uploadmethod.default=Default (UF2)
 adafruit_kb2040.menu.uploadmethod.default.build.ram_length=256k
 adafruit_kb2040.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -6442,6 +6531,10 @@ adafruit_feather_rp2350_adalogger.menu.ipbtstack.ipv4btcblebig.build.libpicowdef
 adafruit_feather_rp2350_adalogger.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 adafruit_feather_rp2350_adalogger.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 adafruit_feather_rp2350_adalogger.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+adafruit_feather_rp2350_adalogger.menu.otalocation.littlefs=Default (LittleFS)
+adafruit_feather_rp2350_adalogger.menu.otalocation.littlefs.build.otaobj=ota.o
+adafruit_feather_rp2350_adalogger.menu.otalocation.sdcard=SD Card (See Docs)
+adafruit_feather_rp2350_adalogger.menu.otalocation.sdcard.build.otaobj=otasd.o
 adafruit_feather_rp2350_adalogger.menu.uploadmethod.default=Default (UF2)
 adafruit_feather_rp2350_adalogger.menu.uploadmethod.default.build.ram_length=512k
 adafruit_feather_rp2350_adalogger.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -6727,6 +6820,10 @@ adafruit_feather_rp2350_hstx.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DL
 adafruit_feather_rp2350_hstx.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 adafruit_feather_rp2350_hstx.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 adafruit_feather_rp2350_hstx.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+adafruit_feather_rp2350_hstx.menu.otalocation.littlefs=Default (LittleFS)
+adafruit_feather_rp2350_hstx.menu.otalocation.littlefs.build.otaobj=ota.o
+adafruit_feather_rp2350_hstx.menu.otalocation.sdcard=SD Card (See Docs)
+adafruit_feather_rp2350_hstx.menu.otalocation.sdcard.build.otaobj=otasd.o
 adafruit_feather_rp2350_hstx.menu.uploadmethod.default=Default (UF2)
 adafruit_feather_rp2350_hstx.menu.uploadmethod.default.build.ram_length=512k
 adafruit_feather_rp2350_hstx.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -7053,6 +7150,10 @@ adafruit_floppsy.menu.boot2.boot2_w25q080_2_padded_checksum=W25Q080 QSPI /2
 adafruit_floppsy.menu.boot2.boot2_w25q080_2_padded_checksum.build.boot2=boot2_w25q080_2_padded_checksum
 adafruit_floppsy.menu.boot2.boot2_w25q080_4_padded_checksum=W25Q080 QSPI /4
 adafruit_floppsy.menu.boot2.boot2_w25q080_4_padded_checksum.build.boot2=boot2_w25q080_4_padded_checksum
+adafruit_floppsy.menu.otalocation.littlefs=Default (LittleFS)
+adafruit_floppsy.menu.otalocation.littlefs.build.otaobj=ota.o
+adafruit_floppsy.menu.otalocation.sdcard=SD Card (See Docs)
+adafruit_floppsy.menu.otalocation.sdcard.build.otaobj=otasd.o
 adafruit_floppsy.menu.uploadmethod.default=Default (UF2)
 adafruit_floppsy.menu.uploadmethod.default.build.ram_length=256k
 adafruit_floppsy.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -7394,6 +7495,10 @@ adafruit_metro_rp2350.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV
 adafruit_metro_rp2350.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 adafruit_metro_rp2350.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 adafruit_metro_rp2350.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+adafruit_metro_rp2350.menu.otalocation.littlefs=Default (LittleFS)
+adafruit_metro_rp2350.menu.otalocation.littlefs.build.otaobj=ota.o
+adafruit_metro_rp2350.menu.otalocation.sdcard=SD Card (See Docs)
+adafruit_metro_rp2350.menu.otalocation.sdcard.build.otaobj=otasd.o
 adafruit_metro_rp2350.menu.uploadmethod.default=Default (UF2)
 adafruit_metro_rp2350.menu.uploadmethod.default.build.ram_length=512k
 adafruit_metro_rp2350.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -7725,6 +7830,10 @@ adafruit_fruitjam.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 
 adafruit_fruitjam.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 adafruit_fruitjam.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 adafruit_fruitjam.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+adafruit_fruitjam.menu.otalocation.littlefs=Default (LittleFS)
+adafruit_fruitjam.menu.otalocation.littlefs.build.otaobj=ota.o
+adafruit_fruitjam.menu.otalocation.sdcard=SD Card (See Docs)
+adafruit_fruitjam.menu.otalocation.sdcard.build.otaobj=otasd.o
 adafruit_fruitjam.menu.uploadmethod.default=Default (UF2)
 adafruit_fruitjam.menu.uploadmethod.default.build.ram_length=512k
 adafruit_fruitjam.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -8828,6 +8937,10 @@ amken_bunny.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 -DLWIP
 amken_bunny.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 amken_bunny.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 amken_bunny.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+amken_bunny.menu.otalocation.littlefs=Default (LittleFS)
+amken_bunny.menu.otalocation.littlefs.build.otaobj=ota.o
+amken_bunny.menu.otalocation.sdcard=SD Card (See Docs)
+amken_bunny.menu.otalocation.sdcard.build.otaobj=otasd.o
 amken_bunny.menu.uploadmethod.default=Default (UF2)
 amken_bunny.menu.uploadmethod.default.build.ram_length=256k
 amken_bunny.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -9259,6 +9372,10 @@ amken_revelop.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 -DLW
 amken_revelop.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 amken_revelop.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 amken_revelop.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+amken_revelop.menu.otalocation.littlefs=Default (LittleFS)
+amken_revelop.menu.otalocation.littlefs.build.otaobj=ota.o
+amken_revelop.menu.otalocation.sdcard=SD Card (See Docs)
+amken_revelop.menu.otalocation.sdcard.build.otaobj=otasd.o
 amken_revelop.menu.uploadmethod.default=Default (UF2)
 amken_revelop.menu.uploadmethod.default.build.ram_length=256k
 amken_revelop.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -9690,6 +9807,10 @@ amken_revelop_plus.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0
 amken_revelop_plus.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 amken_revelop_plus.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 amken_revelop_plus.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+amken_revelop_plus.menu.otalocation.littlefs=Default (LittleFS)
+amken_revelop_plus.menu.otalocation.littlefs.build.otaobj=ota.o
+amken_revelop_plus.menu.otalocation.sdcard=SD Card (See Docs)
+amken_revelop_plus.menu.otalocation.sdcard.build.otaobj=otasd.o
 amken_revelop_plus.menu.uploadmethod.default=Default (UF2)
 amken_revelop_plus.menu.uploadmethod.default.build.ram_length=256k
 amken_revelop_plus.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -10009,6 +10130,10 @@ amken_revelop_es.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 -
 amken_revelop_es.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 amken_revelop_es.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 amken_revelop_es.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+amken_revelop_es.menu.otalocation.littlefs=Default (LittleFS)
+amken_revelop_es.menu.otalocation.littlefs.build.otaobj=ota.o
+amken_revelop_es.menu.otalocation.sdcard=SD Card (See Docs)
+amken_revelop_es.menu.otalocation.sdcard.build.otaobj=otasd.o
 amken_revelop_es.menu.uploadmethod.default=Default (UF2)
 amken_revelop_es.menu.uploadmethod.default.build.ram_length=256k
 amken_revelop_es.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -10340,6 +10465,10 @@ jumperless_v1.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 -DLW
 jumperless_v1.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 jumperless_v1.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 jumperless_v1.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+jumperless_v1.menu.otalocation.littlefs=Default (LittleFS)
+jumperless_v1.menu.otalocation.littlefs.build.otaobj=ota.o
+jumperless_v1.menu.otalocation.sdcard=SD Card (See Docs)
+jumperless_v1.menu.otalocation.sdcard.build.otaobj=otasd.o
 jumperless_v1.menu.uploadmethod.default=Default (UF2)
 jumperless_v1.menu.uploadmethod.default.build.ram_length=256k
 jumperless_v1.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -10680,6 +10809,10 @@ jumperless_v5.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 -DLW
 jumperless_v5.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 jumperless_v5.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 jumperless_v5.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+jumperless_v5.menu.otalocation.littlefs=Default (LittleFS)
+jumperless_v5.menu.otalocation.littlefs.build.otaobj=ota.o
+jumperless_v5.menu.otalocation.sdcard=SD Card (See Docs)
+jumperless_v5.menu.otalocation.sdcard.build.otaobj=otasd.o
 jumperless_v5.menu.uploadmethod.default=Default (UF2)
 jumperless_v5.menu.uploadmethod.default.build.ram_length=512k
 jumperless_v5.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -11010,6 +11143,10 @@ arduino_nano_connect.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6
 arduino_nano_connect.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 arduino_nano_connect.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 arduino_nano_connect.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+arduino_nano_connect.menu.otalocation.littlefs=Default (LittleFS)
+arduino_nano_connect.menu.otalocation.littlefs.build.otaobj=ota.o
+arduino_nano_connect.menu.otalocation.sdcard=SD Card (See Docs)
+arduino_nano_connect.menu.otalocation.sdcard.build.otaobj=otasd.o
 arduino_nano_connect.menu.uploadmethod.default=Default (UF2)
 arduino_nano_connect.menu.uploadmethod.default.build.ram_length=256k
 arduino_nano_connect.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -11258,6 +11395,10 @@ artronshop_rp2_nano.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=
 artronshop_rp2_nano.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 artronshop_rp2_nano.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 artronshop_rp2_nano.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+artronshop_rp2_nano.menu.otalocation.littlefs=Default (LittleFS)
+artronshop_rp2_nano.menu.otalocation.littlefs.build.otaobj=ota.o
+artronshop_rp2_nano.menu.otalocation.sdcard=SD Card (See Docs)
+artronshop_rp2_nano.menu.otalocation.sdcard.build.otaobj=otasd.o
 artronshop_rp2_nano.menu.uploadmethod.default=Default (UF2)
 artronshop_rp2_nano.menu.uploadmethod.default.build.ram_length=256k
 artronshop_rp2_nano.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -11482,6 +11623,10 @@ bigtreetech_SKR_Pico.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6
 bigtreetech_SKR_Pico.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 bigtreetech_SKR_Pico.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 bigtreetech_SKR_Pico.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+bigtreetech_SKR_Pico.menu.otalocation.littlefs=Default (LittleFS)
+bigtreetech_SKR_Pico.menu.otalocation.littlefs.build.otaobj=ota.o
+bigtreetech_SKR_Pico.menu.otalocation.sdcard=SD Card (See Docs)
+bigtreetech_SKR_Pico.menu.otalocation.sdcard.build.otaobj=otasd.o
 bigtreetech_SKR_Pico.menu.uploadmethod.default=Default (UF2)
 bigtreetech_SKR_Pico.menu.uploadmethod.default.build.ram_length=256k
 bigtreetech_SKR_Pico.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -11828,6 +11973,10 @@ breadstick_raspberry.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6
 breadstick_raspberry.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 breadstick_raspberry.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 breadstick_raspberry.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+breadstick_raspberry.menu.otalocation.littlefs=Default (LittleFS)
+breadstick_raspberry.menu.otalocation.littlefs.build.otaobj=ota.o
+breadstick_raspberry.menu.otalocation.sdcard=SD Card (See Docs)
+breadstick_raspberry.menu.otalocation.sdcard.build.otaobj=otasd.o
 breadstick_raspberry.menu.uploadmethod.default=Default (UF2)
 breadstick_raspberry.menu.uploadmethod.default.build.ram_length=256k
 breadstick_raspberry.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -12119,6 +12268,10 @@ bridgetek_idm2040_7a.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6
 bridgetek_idm2040_7a.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 bridgetek_idm2040_7a.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 bridgetek_idm2040_7a.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+bridgetek_idm2040_7a.menu.otalocation.littlefs=Default (LittleFS)
+bridgetek_idm2040_7a.menu.otalocation.littlefs.build.otaobj=ota.o
+bridgetek_idm2040_7a.menu.otalocation.sdcard=SD Card (See Docs)
+bridgetek_idm2040_7a.menu.otalocation.sdcard.build.otaobj=otasd.o
 bridgetek_idm2040_7a.menu.uploadmethod.default=Default (UF2)
 bridgetek_idm2040_7a.menu.uploadmethod.default.build.ram_length=256k
 bridgetek_idm2040_7a.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -12386,6 +12539,10 @@ bridgetek_idm2040_43a.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV
 bridgetek_idm2040_43a.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 bridgetek_idm2040_43a.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 bridgetek_idm2040_43a.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+bridgetek_idm2040_43a.menu.otalocation.littlefs=Default (LittleFS)
+bridgetek_idm2040_43a.menu.otalocation.littlefs.build.otaobj=ota.o
+bridgetek_idm2040_43a.menu.otalocation.sdcard=SD Card (See Docs)
+bridgetek_idm2040_43a.menu.otalocation.sdcard.build.otaobj=otasd.o
 bridgetek_idm2040_43a.menu.uploadmethod.default=Default (UF2)
 bridgetek_idm2040_43a.menu.uploadmethod.default.build.ram_length=256k
 bridgetek_idm2040_43a.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -12741,6 +12898,10 @@ chirp_audio_trigger.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=
 chirp_audio_trigger.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 chirp_audio_trigger.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 chirp_audio_trigger.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+chirp_audio_trigger.menu.otalocation.littlefs=Default (LittleFS)
+chirp_audio_trigger.menu.otalocation.littlefs.build.otaobj=ota.o
+chirp_audio_trigger.menu.otalocation.sdcard=SD Card (See Docs)
+chirp_audio_trigger.menu.otalocation.sdcard.build.otaobj=otasd.o
 chirp_audio_trigger.menu.uploadmethod.default=Default (UF2)
 chirp_audio_trigger.menu.uploadmethod.default.build.ram_length=512k
 chirp_audio_trigger.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -12998,6 +13159,10 @@ cytron_iriv_io_controller.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP
 cytron_iriv_io_controller.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 cytron_iriv_io_controller.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 cytron_iriv_io_controller.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+cytron_iriv_io_controller.menu.otalocation.littlefs=Default (LittleFS)
+cytron_iriv_io_controller.menu.otalocation.littlefs.build.otaobj=ota.o
+cytron_iriv_io_controller.menu.otalocation.sdcard=SD Card (See Docs)
+cytron_iriv_io_controller.menu.otalocation.sdcard.build.otaobj=otasd.o
 cytron_iriv_io_controller.menu.uploadmethod.default=Default (UF2)
 cytron_iriv_io_controller.menu.uploadmethod.default.build.ram_length=512k
 cytron_iriv_io_controller.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -13246,6 +13411,10 @@ cytron_maker_nano_rp2040.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_
 cytron_maker_nano_rp2040.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 cytron_maker_nano_rp2040.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 cytron_maker_nano_rp2040.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+cytron_maker_nano_rp2040.menu.otalocation.littlefs=Default (LittleFS)
+cytron_maker_nano_rp2040.menu.otalocation.littlefs.build.otaobj=ota.o
+cytron_maker_nano_rp2040.menu.otalocation.sdcard=SD Card (See Docs)
+cytron_maker_nano_rp2040.menu.otalocation.sdcard.build.otaobj=otasd.o
 cytron_maker_nano_rp2040.menu.uploadmethod.default=Default (UF2)
 cytron_maker_nano_rp2040.menu.uploadmethod.default.build.ram_length=256k
 cytron_maker_nano_rp2040.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -13494,6 +13663,10 @@ cytron_maker_pi_rp2040.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IP
 cytron_maker_pi_rp2040.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 cytron_maker_pi_rp2040.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 cytron_maker_pi_rp2040.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+cytron_maker_pi_rp2040.menu.otalocation.littlefs=Default (LittleFS)
+cytron_maker_pi_rp2040.menu.otalocation.littlefs.build.otaobj=ota.o
+cytron_maker_pi_rp2040.menu.otalocation.sdcard=SD Card (See Docs)
+cytron_maker_pi_rp2040.menu.otalocation.sdcard.build.otaobj=otasd.o
 cytron_maker_pi_rp2040.menu.uploadmethod.default=Default (UF2)
 cytron_maker_pi_rp2040.menu.uploadmethod.default.build.ram_length=256k
 cytron_maker_pi_rp2040.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -13742,6 +13915,10 @@ cytron_maker_uno_rp2040.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_I
 cytron_maker_uno_rp2040.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 cytron_maker_uno_rp2040.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 cytron_maker_uno_rp2040.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+cytron_maker_uno_rp2040.menu.otalocation.littlefs=Default (LittleFS)
+cytron_maker_uno_rp2040.menu.otalocation.littlefs.build.otaobj=ota.o
+cytron_maker_uno_rp2040.menu.otalocation.sdcard=SD Card (See Docs)
+cytron_maker_uno_rp2040.menu.otalocation.sdcard.build.otaobj=otasd.o
 cytron_maker_uno_rp2040.menu.uploadmethod.default=Default (UF2)
 cytron_maker_uno_rp2040.menu.uploadmethod.default.build.ram_length=256k
 cytron_maker_uno_rp2040.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -13999,6 +14176,10 @@ cytron_motion_2350_pro.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IP
 cytron_motion_2350_pro.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 cytron_motion_2350_pro.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 cytron_motion_2350_pro.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+cytron_motion_2350_pro.menu.otalocation.littlefs=Default (LittleFS)
+cytron_motion_2350_pro.menu.otalocation.littlefs.build.otaobj=ota.o
+cytron_motion_2350_pro.menu.otalocation.sdcard=SD Card (See Docs)
+cytron_motion_2350_pro.menu.otalocation.sdcard.build.otaobj=otasd.o
 cytron_motion_2350_pro.menu.uploadmethod.default=Default (UF2)
 cytron_motion_2350_pro.menu.uploadmethod.default.build.ram_length=512k
 cytron_motion_2350_pro.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -14240,6 +14421,10 @@ cytron_maker_sumo_rp2350.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_
 cytron_maker_sumo_rp2350.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 cytron_maker_sumo_rp2350.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 cytron_maker_sumo_rp2350.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+cytron_maker_sumo_rp2350.menu.otalocation.littlefs=Default (LittleFS)
+cytron_maker_sumo_rp2350.menu.otalocation.littlefs.build.otaobj=ota.o
+cytron_maker_sumo_rp2350.menu.otalocation.sdcard=SD Card (See Docs)
+cytron_maker_sumo_rp2350.menu.otalocation.sdcard.build.otaobj=otasd.o
 cytron_maker_sumo_rp2350.menu.uploadmethod.default=Default (UF2)
 cytron_maker_sumo_rp2350.menu.uploadmethod.default.build.ram_length=512k
 cytron_maker_sumo_rp2350.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -14488,6 +14673,10 @@ datanoisetv_picoadk.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=
 datanoisetv_picoadk.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 datanoisetv_picoadk.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 datanoisetv_picoadk.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+datanoisetv_picoadk.menu.otalocation.littlefs=Default (LittleFS)
+datanoisetv_picoadk.menu.otalocation.littlefs.build.otaobj=ota.o
+datanoisetv_picoadk.menu.otalocation.sdcard=SD Card (See Docs)
+datanoisetv_picoadk.menu.otalocation.sdcard.build.otaobj=otasd.o
 datanoisetv_picoadk.menu.uploadmethod.default=Default (UF2)
 datanoisetv_picoadk.menu.uploadmethod.default.build.ram_length=256k
 datanoisetv_picoadk.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -14775,6 +14964,10 @@ datanoisetv_picoadk_v2.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IP
 datanoisetv_picoadk_v2.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 datanoisetv_picoadk_v2.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 datanoisetv_picoadk_v2.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+datanoisetv_picoadk_v2.menu.otalocation.littlefs=Default (LittleFS)
+datanoisetv_picoadk_v2.menu.otalocation.littlefs.build.otaobj=ota.o
+datanoisetv_picoadk_v2.menu.otalocation.sdcard=SD Card (See Docs)
+datanoisetv_picoadk_v2.menu.otalocation.sdcard.build.otaobj=otasd.o
 datanoisetv_picoadk_v2.menu.uploadmethod.default=Default (UF2)
 datanoisetv_picoadk_v2.menu.uploadmethod.default.build.ram_length=512k
 datanoisetv_picoadk_v2.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -15097,6 +15290,10 @@ degz_suibo.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 -DLWIP_
 degz_suibo.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 degz_suibo.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 degz_suibo.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+degz_suibo.menu.otalocation.littlefs=Default (LittleFS)
+degz_suibo.menu.otalocation.littlefs.build.otaobj=ota.o
+degz_suibo.menu.otalocation.sdcard=SD Card (See Docs)
+degz_suibo.menu.otalocation.sdcard.build.otaobj=otasd.o
 degz_suibo.menu.uploadmethod.default=Default (UF2)
 degz_suibo.menu.uploadmethod.default.build.ram_length=256k
 degz_suibo.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -15359,6 +15556,10 @@ flyboard2040_core.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 
 flyboard2040_core.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 flyboard2040_core.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 flyboard2040_core.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+flyboard2040_core.menu.otalocation.littlefs=Default (LittleFS)
+flyboard2040_core.menu.otalocation.littlefs.build.otaobj=ota.o
+flyboard2040_core.menu.otalocation.sdcard=SD Card (See Docs)
+flyboard2040_core.menu.otalocation.sdcard.build.otaobj=otasd.o
 flyboard2040_core.menu.uploadmethod.default=Default (UF2)
 flyboard2040_core.menu.uploadmethod.default.build.ram_length=256k
 flyboard2040_core.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -15591,6 +15792,10 @@ dfrobot_beetle_rp2040.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV
 dfrobot_beetle_rp2040.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 dfrobot_beetle_rp2040.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 dfrobot_beetle_rp2040.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+dfrobot_beetle_rp2040.menu.otalocation.littlefs=Default (LittleFS)
+dfrobot_beetle_rp2040.menu.otalocation.littlefs.build.otaobj=ota.o
+dfrobot_beetle_rp2040.menu.otalocation.sdcard=SD Card (See Docs)
+dfrobot_beetle_rp2040.menu.otalocation.sdcard.build.otaobj=otasd.o
 dfrobot_beetle_rp2040.menu.uploadmethod.default=Default (UF2)
 dfrobot_beetle_rp2040.menu.uploadmethod.default.build.ram_length=256k
 dfrobot_beetle_rp2040.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -15853,6 +16058,10 @@ DudesCab.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 -DLWIP_IP
 DudesCab.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 DudesCab.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 DudesCab.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+DudesCab.menu.otalocation.littlefs=Default (LittleFS)
+DudesCab.menu.otalocation.littlefs.build.otaobj=ota.o
+DudesCab.menu.otalocation.sdcard=SD Card (See Docs)
+DudesCab.menu.otalocation.sdcard.build.otaobj=otasd.o
 DudesCab.menu.uploadmethod.default=Default (UF2)
 DudesCab.menu.uploadmethod.default.build.ram_length=256k
 DudesCab.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -16101,6 +16310,10 @@ electroniccats_huntercat_nfc.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DL
 electroniccats_huntercat_nfc.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 electroniccats_huntercat_nfc.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 electroniccats_huntercat_nfc.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+electroniccats_huntercat_nfc.menu.otalocation.littlefs=Default (LittleFS)
+electroniccats_huntercat_nfc.menu.otalocation.littlefs.build.otaobj=ota.o
+electroniccats_huntercat_nfc.menu.otalocation.sdcard=SD Card (See Docs)
+electroniccats_huntercat_nfc.menu.otalocation.sdcard.build.otaobj=otasd.o
 electroniccats_huntercat_nfc.menu.uploadmethod.default=Default (UF2)
 electroniccats_huntercat_nfc.menu.uploadmethod.default.build.ram_length=256k
 electroniccats_huntercat_nfc.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -16423,6 +16636,10 @@ evn_alpha.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 -DLWIP_I
 evn_alpha.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 evn_alpha.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 evn_alpha.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+evn_alpha.menu.otalocation.littlefs=Default (LittleFS)
+evn_alpha.menu.otalocation.littlefs.build.otaobj=ota.o
+evn_alpha.menu.otalocation.sdcard=SD Card (See Docs)
+evn_alpha.menu.otalocation.sdcard.build.otaobj=otasd.o
 evn_alpha.menu.uploadmethod.default=Default (UF2)
 evn_alpha.menu.uploadmethod.default.build.ram_length=256k
 evn_alpha.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -16647,6 +16864,10 @@ extelec_rc2040.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 -DL
 extelec_rc2040.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 extelec_rc2040.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 extelec_rc2040.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+extelec_rc2040.menu.otalocation.littlefs=Default (LittleFS)
+extelec_rc2040.menu.otalocation.littlefs.build.otaobj=ota.o
+extelec_rc2040.menu.otalocation.sdcard=SD Card (See Docs)
+extelec_rc2040.menu.otalocation.sdcard.build.otaobj=otasd.o
 extelec_rc2040.menu.uploadmethod.default=Default (UF2)
 extelec_rc2040.menu.uploadmethod.default.build.ram_length=256k
 extelec_rc2040.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -16909,6 +17130,10 @@ geeekpi_rp2040_plus.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=
 geeekpi_rp2040_plus.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 geeekpi_rp2040_plus.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 geeekpi_rp2040_plus.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+geeekpi_rp2040_plus.menu.otalocation.littlefs=Default (LittleFS)
+geeekpi_rp2040_plus.menu.otalocation.littlefs.build.otaobj=ota.o
+geeekpi_rp2040_plus.menu.otalocation.sdcard=SD Card (See Docs)
+geeekpi_rp2040_plus.menu.otalocation.sdcard.build.otaobj=otasd.o
 geeekpi_rp2040_plus.menu.uploadmethod.default=Default (UF2)
 geeekpi_rp2040_plus.menu.uploadmethod.default.build.ram_length=256k
 geeekpi_rp2040_plus.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -17199,6 +17424,10 @@ groundstudio_marble_pico.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_
 groundstudio_marble_pico.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 groundstudio_marble_pico.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 groundstudio_marble_pico.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+groundstudio_marble_pico.menu.otalocation.littlefs=Default (LittleFS)
+groundstudio_marble_pico.menu.otalocation.littlefs.build.otaobj=ota.o
+groundstudio_marble_pico.menu.otalocation.sdcard=SD Card (See Docs)
+groundstudio_marble_pico.menu.otalocation.sdcard.build.otaobj=otasd.o
 groundstudio_marble_pico.menu.uploadmethod.default=Default (UF2)
 groundstudio_marble_pico.menu.uploadmethod.default.build.ram_length=256k
 groundstudio_marble_pico.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -17489,6 +17718,10 @@ challenger_2040_lte.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=
 challenger_2040_lte.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 challenger_2040_lte.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 challenger_2040_lte.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+challenger_2040_lte.menu.otalocation.littlefs=Default (LittleFS)
+challenger_2040_lte.menu.otalocation.littlefs.build.otaobj=ota.o
+challenger_2040_lte.menu.otalocation.sdcard=SD Card (See Docs)
+challenger_2040_lte.menu.otalocation.sdcard.build.otaobj=otasd.o
 challenger_2040_lte.menu.uploadmethod.default=Default (UF2)
 challenger_2040_lte.menu.uploadmethod.default.build.ram_length=256k
 challenger_2040_lte.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -17779,6 +18012,10 @@ challenger_2040_lora.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6
 challenger_2040_lora.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 challenger_2040_lora.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 challenger_2040_lora.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+challenger_2040_lora.menu.otalocation.littlefs=Default (LittleFS)
+challenger_2040_lora.menu.otalocation.littlefs.build.otaobj=ota.o
+challenger_2040_lora.menu.otalocation.sdcard=SD Card (See Docs)
+challenger_2040_lora.menu.otalocation.sdcard.build.otaobj=otasd.o
 challenger_2040_lora.menu.uploadmethod.default=Default (UF2)
 challenger_2040_lora.menu.uploadmethod.default.build.ram_length=256k
 challenger_2040_lora.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -18069,6 +18306,10 @@ challenger_2040_subghz.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IP
 challenger_2040_subghz.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 challenger_2040_subghz.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 challenger_2040_subghz.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+challenger_2040_subghz.menu.otalocation.littlefs=Default (LittleFS)
+challenger_2040_subghz.menu.otalocation.littlefs.build.otaobj=ota.o
+challenger_2040_subghz.menu.otalocation.sdcard=SD Card (See Docs)
+challenger_2040_subghz.menu.otalocation.sdcard.build.otaobj=otasd.o
 challenger_2040_subghz.menu.uploadmethod.default=Default (UF2)
 challenger_2040_subghz.menu.uploadmethod.default.build.ram_length=256k
 challenger_2040_subghz.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -18363,6 +18604,10 @@ challenger_2040_wifi.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6
 challenger_2040_wifi.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 challenger_2040_wifi.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 challenger_2040_wifi.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+challenger_2040_wifi.menu.otalocation.littlefs=Default (LittleFS)
+challenger_2040_wifi.menu.otalocation.littlefs.build.otaobj=ota.o
+challenger_2040_wifi.menu.otalocation.sdcard=SD Card (See Docs)
+challenger_2040_wifi.menu.otalocation.sdcard.build.otaobj=otasd.o
 challenger_2040_wifi.menu.uploadmethod.default=Default (UF2)
 challenger_2040_wifi.menu.uploadmethod.default.build.ram_length=256k
 challenger_2040_wifi.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -18756,6 +19001,10 @@ challenger_2040_wifi_ble.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_
 challenger_2040_wifi_ble.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 challenger_2040_wifi_ble.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 challenger_2040_wifi_ble.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+challenger_2040_wifi_ble.menu.otalocation.littlefs=Default (LittleFS)
+challenger_2040_wifi_ble.menu.otalocation.littlefs.build.otaobj=ota.o
+challenger_2040_wifi_ble.menu.otalocation.sdcard=SD Card (See Docs)
+challenger_2040_wifi_ble.menu.otalocation.sdcard.build.otaobj=otasd.o
 challenger_2040_wifi_ble.menu.uploadmethod.default=Default (UF2)
 challenger_2040_wifi_ble.menu.uploadmethod.default.build.ram_length=256k
 challenger_2040_wifi_ble.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -19059,6 +19308,10 @@ challenger_2040_wifi6_ble.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP
 challenger_2040_wifi6_ble.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 challenger_2040_wifi6_ble.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 challenger_2040_wifi6_ble.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+challenger_2040_wifi6_ble.menu.otalocation.littlefs=Default (LittleFS)
+challenger_2040_wifi6_ble.menu.otalocation.littlefs.build.otaobj=ota.o
+challenger_2040_wifi6_ble.menu.otalocation.sdcard=SD Card (See Docs)
+challenger_2040_wifi6_ble.menu.otalocation.sdcard.build.otaobj=otasd.o
 challenger_2040_wifi6_ble.menu.uploadmethod.default=Default (UF2)
 challenger_2040_wifi6_ble.menu.uploadmethod.default.build.ram_length=256k
 challenger_2040_wifi6_ble.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -19353,6 +19606,10 @@ challenger_nb_2040_wifi.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_I
 challenger_nb_2040_wifi.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 challenger_nb_2040_wifi.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 challenger_nb_2040_wifi.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+challenger_nb_2040_wifi.menu.otalocation.littlefs=Default (LittleFS)
+challenger_nb_2040_wifi.menu.otalocation.littlefs.build.otaobj=ota.o
+challenger_nb_2040_wifi.menu.otalocation.sdcard=SD Card (See Docs)
+challenger_nb_2040_wifi.menu.otalocation.sdcard.build.otaobj=otasd.o
 challenger_nb_2040_wifi.menu.uploadmethod.default=Default (UF2)
 challenger_nb_2040_wifi.menu.uploadmethod.default.build.ram_length=256k
 challenger_nb_2040_wifi.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -19643,6 +19900,10 @@ challenger_2040_sdrtc.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV
 challenger_2040_sdrtc.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 challenger_2040_sdrtc.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 challenger_2040_sdrtc.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+challenger_2040_sdrtc.menu.otalocation.littlefs=Default (LittleFS)
+challenger_2040_sdrtc.menu.otalocation.littlefs.build.otaobj=ota.o
+challenger_2040_sdrtc.menu.otalocation.sdcard=SD Card (See Docs)
+challenger_2040_sdrtc.menu.otalocation.sdcard.build.otaobj=otasd.o
 challenger_2040_sdrtc.menu.uploadmethod.default=Default (UF2)
 challenger_2040_sdrtc.menu.uploadmethod.default.build.ram_length=256k
 challenger_2040_sdrtc.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -19933,6 +20194,10 @@ challenger_2040_nfc.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=
 challenger_2040_nfc.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 challenger_2040_nfc.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 challenger_2040_nfc.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+challenger_2040_nfc.menu.otalocation.littlefs=Default (LittleFS)
+challenger_2040_nfc.menu.otalocation.littlefs.build.otaobj=ota.o
+challenger_2040_nfc.menu.otalocation.sdcard=SD Card (See Docs)
+challenger_2040_nfc.menu.otalocation.sdcard.build.otaobj=otasd.o
 challenger_2040_nfc.menu.uploadmethod.default=Default (UF2)
 challenger_2040_nfc.menu.uploadmethod.default.build.ram_length=256k
 challenger_2040_nfc.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -20223,6 +20488,10 @@ challenger_2040_uwb.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=
 challenger_2040_uwb.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 challenger_2040_uwb.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 challenger_2040_uwb.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+challenger_2040_uwb.menu.otalocation.littlefs=Default (LittleFS)
+challenger_2040_uwb.menu.otalocation.littlefs.build.otaobj=ota.o
+challenger_2040_uwb.menu.otalocation.sdcard=SD Card (See Docs)
+challenger_2040_uwb.menu.otalocation.sdcard.build.otaobj=otasd.o
 challenger_2040_uwb.menu.uploadmethod.default=Default (UF2)
 challenger_2040_uwb.menu.uploadmethod.default.build.ram_length=256k
 challenger_2040_uwb.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -20517,6 +20786,10 @@ connectivity_2040_lte_wifi_ble.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-
 connectivity_2040_lte_wifi_ble.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 connectivity_2040_lte_wifi_ble.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 connectivity_2040_lte_wifi_ble.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+connectivity_2040_lte_wifi_ble.menu.otalocation.littlefs=Default (LittleFS)
+connectivity_2040_lte_wifi_ble.menu.otalocation.littlefs.build.otaobj=ota.o
+connectivity_2040_lte_wifi_ble.menu.otalocation.sdcard=SD Card (See Docs)
+connectivity_2040_lte_wifi_ble.menu.otalocation.sdcard.build.otaobj=otasd.o
 connectivity_2040_lte_wifi_ble.menu.uploadmethod.default=Default (UF2)
 connectivity_2040_lte_wifi_ble.menu.uploadmethod.default.build.ram_length=256k
 connectivity_2040_lte_wifi_ble.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -20811,6 +21084,10 @@ ilabs_rpico32.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 -DLW
 ilabs_rpico32.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 ilabs_rpico32.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 ilabs_rpico32.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+ilabs_rpico32.menu.otalocation.littlefs=Default (LittleFS)
+ilabs_rpico32.menu.otalocation.littlefs.build.otaobj=ota.o
+ilabs_rpico32.menu.otalocation.sdcard=SD Card (See Docs)
+ilabs_rpico32.menu.otalocation.sdcard.build.otaobj=otasd.o
 ilabs_rpico32.menu.uploadmethod.default=Default (UF2)
 ilabs_rpico32.menu.uploadmethod.default.build.ram_length=256k
 ilabs_rpico32.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -21222,6 +21499,10 @@ challenger_2350_wifi6_ble5.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWI
 challenger_2350_wifi6_ble5.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 challenger_2350_wifi6_ble5.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 challenger_2350_wifi6_ble5.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+challenger_2350_wifi6_ble5.menu.otalocation.littlefs=Default (LittleFS)
+challenger_2350_wifi6_ble5.menu.otalocation.littlefs.build.otaobj=ota.o
+challenger_2350_wifi6_ble5.menu.otalocation.sdcard=SD Card (See Docs)
+challenger_2350_wifi6_ble5.menu.otalocation.sdcard.build.otaobj=otasd.o
 challenger_2350_wifi6_ble5.menu.uploadmethod.default=Default (UF2)
 challenger_2350_wifi6_ble5.menu.uploadmethod.default.build.ram_length=512k
 challenger_2350_wifi6_ble5.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -21521,6 +21802,10 @@ challenger_2350_bconnect.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_
 challenger_2350_bconnect.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 challenger_2350_bconnect.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 challenger_2350_bconnect.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+challenger_2350_bconnect.menu.otalocation.littlefs=Default (LittleFS)
+challenger_2350_bconnect.menu.otalocation.littlefs.build.otaobj=ota.o
+challenger_2350_bconnect.menu.otalocation.sdcard=SD Card (See Docs)
+challenger_2350_bconnect.menu.otalocation.sdcard.build.otaobj=otasd.o
 challenger_2350_bconnect.menu.uploadmethod.default=Default (UF2)
 challenger_2350_bconnect.menu.uploadmethod.default.build.ram_length=512k
 challenger_2350_bconnect.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -21804,6 +22089,10 @@ challenger_2350_nbiot.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV
 challenger_2350_nbiot.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 challenger_2350_nbiot.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 challenger_2350_nbiot.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+challenger_2350_nbiot.menu.otalocation.littlefs=Default (LittleFS)
+challenger_2350_nbiot.menu.otalocation.littlefs.build.otaobj=ota.o
+challenger_2350_nbiot.menu.otalocation.sdcard=SD Card (See Docs)
+challenger_2350_nbiot.menu.otalocation.sdcard.build.otaobj=otasd.o
 challenger_2350_nbiot.menu.uploadmethod.default=Default (UF2)
 challenger_2350_nbiot.menu.uploadmethod.default.build.ram_length=512k
 challenger_2350_nbiot.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -22087,6 +22376,10 @@ challenger_zp_2350_lora.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_I
 challenger_zp_2350_lora.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 challenger_zp_2350_lora.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 challenger_zp_2350_lora.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+challenger_zp_2350_lora.menu.otalocation.littlefs=Default (LittleFS)
+challenger_zp_2350_lora.menu.otalocation.littlefs.build.otaobj=ota.o
+challenger_zp_2350_lora.menu.otalocation.sdcard=SD Card (See Docs)
+challenger_zp_2350_lora.menu.otalocation.sdcard.build.otaobj=otasd.o
 challenger_zp_2350_lora.menu.uploadmethod.default=Default (UF2)
 challenger_zp_2350_lora.menu.uploadmethod.default.build.ram_length=512k
 challenger_zp_2350_lora.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -22370,6 +22663,10 @@ ilabs_cpico_2350.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 -
 ilabs_cpico_2350.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 ilabs_cpico_2350.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 ilabs_cpico_2350.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+ilabs_cpico_2350.menu.otalocation.littlefs=Default (LittleFS)
+ilabs_cpico_2350.menu.otalocation.littlefs.build.otaobj=ota.o
+ilabs_cpico_2350.menu.otalocation.sdcard=SD Card (See Docs)
+ilabs_cpico_2350.menu.otalocation.sdcard.build.otaobj=otasd.o
 ilabs_cpico_2350.menu.uploadmethod.default=Default (UF2)
 ilabs_cpico_2350.menu.uploadmethod.default.build.ram_length=512k
 ilabs_cpico_2350.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -22611,6 +22908,10 @@ mksthr36.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 -DLWIP_IP
 mksthr36.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 mksthr36.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 mksthr36.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+mksthr36.menu.otalocation.littlefs=Default (LittleFS)
+mksthr36.menu.otalocation.littlefs.build.otaobj=ota.o
+mksthr36.menu.otalocation.sdcard=SD Card (See Docs)
+mksthr36.menu.otalocation.sdcard.build.otaobj=otasd.o
 mksthr36.menu.uploadmethod.default=Default (UF2)
 mksthr36.menu.uploadmethod.default.build.ram_length=256k
 mksthr36.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -22852,6 +23153,10 @@ mksthr42.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 -DLWIP_IP
 mksthr42.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 mksthr42.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 mksthr42.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+mksthr42.menu.otalocation.littlefs=Default (LittleFS)
+mksthr42.menu.otalocation.littlefs.build.otaobj=ota.o
+mksthr42.menu.otalocation.sdcard=SD Card (See Docs)
+mksthr42.menu.otalocation.sdcard.build.otaobj=otasd.o
 mksthr42.menu.uploadmethod.default=Default (UF2)
 mksthr42.menu.uploadmethod.default.build.ram_length=256k
 mksthr42.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -23142,6 +23447,10 @@ melopero_cookie_rp2040.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IP
 melopero_cookie_rp2040.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 melopero_cookie_rp2040.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 melopero_cookie_rp2040.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+melopero_cookie_rp2040.menu.otalocation.littlefs=Default (LittleFS)
+melopero_cookie_rp2040.menu.otalocation.littlefs.build.otaobj=ota.o
+melopero_cookie_rp2040.menu.otalocation.sdcard=SD Card (See Docs)
+melopero_cookie_rp2040.menu.otalocation.sdcard.build.otaobj=otasd.o
 melopero_cookie_rp2040.menu.uploadmethod.default=Default (UF2)
 melopero_cookie_rp2040.menu.uploadmethod.default.build.ram_length=256k
 melopero_cookie_rp2040.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -23488,6 +23797,10 @@ melopero_shake_rp2040.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV
 melopero_shake_rp2040.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 melopero_shake_rp2040.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 melopero_shake_rp2040.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+melopero_shake_rp2040.menu.otalocation.littlefs=Default (LittleFS)
+melopero_shake_rp2040.menu.otalocation.littlefs.build.otaobj=ota.o
+melopero_shake_rp2040.menu.otalocation.sdcard=SD Card (See Docs)
+melopero_shake_rp2040.menu.otalocation.sdcard.build.otaobj=otasd.o
 melopero_shake_rp2040.menu.uploadmethod.default=Default (UF2)
 melopero_shake_rp2040.menu.uploadmethod.default.build.ram_length=256k
 melopero_shake_rp2040.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -23813,6 +24126,10 @@ akana_r1.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 -DLWIP_IP
 akana_r1.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 akana_r1.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 akana_r1.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+akana_r1.menu.otalocation.littlefs=Default (LittleFS)
+akana_r1.menu.otalocation.littlefs.build.otaobj=ota.o
+akana_r1.menu.otalocation.sdcard=SD Card (See Docs)
+akana_r1.menu.otalocation.sdcard.build.otaobj=otasd.o
 akana_r1.menu.uploadmethod.default=Default (UF2)
 akana_r1.menu.uploadmethod.default.build.ram_length=256k
 akana_r1.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -24061,6 +24378,10 @@ MyRP_bot.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 -DLWIP_IP
 MyRP_bot.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 MyRP_bot.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 MyRP_bot.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+MyRP_bot.menu.otalocation.littlefs=Default (LittleFS)
+MyRP_bot.menu.otalocation.littlefs.build.otaobj=ota.o
+MyRP_bot.menu.otalocation.sdcard=SD Card (See Docs)
+MyRP_bot.menu.otalocation.sdcard.build.otaobj=otasd.o
 MyRP_bot.menu.uploadmethod.default=Default (UF2)
 MyRP_bot.menu.uploadmethod.default.build.ram_length=256k
 MyRP_bot.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -24332,6 +24653,10 @@ MyRP_2350B.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 -DLWIP_
 MyRP_2350B.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 MyRP_2350B.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 MyRP_2350B.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+MyRP_2350B.menu.otalocation.littlefs=Default (LittleFS)
+MyRP_2350B.menu.otalocation.littlefs.build.otaobj=ota.o
+MyRP_2350B.menu.otalocation.sdcard=SD Card (See Docs)
+MyRP_2350B.menu.otalocation.sdcard.build.otaobj=otasd.o
 MyRP_2350B.menu.uploadmethod.default=Default (UF2)
 MyRP_2350B.menu.uploadmethod.default.build.ram_length=512k
 MyRP_2350B.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -24594,6 +24919,10 @@ nekosystems_bl2040_mini.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_I
 nekosystems_bl2040_mini.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 nekosystems_bl2040_mini.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 nekosystems_bl2040_mini.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+nekosystems_bl2040_mini.menu.otalocation.littlefs=Default (LittleFS)
+nekosystems_bl2040_mini.menu.otalocation.littlefs.build.otaobj=ota.o
+nekosystems_bl2040_mini.menu.otalocation.sdcard=SD Card (See Docs)
+nekosystems_bl2040_mini.menu.otalocation.sdcard.build.otaobj=otasd.o
 nekosystems_bl2040_mini.menu.uploadmethod.default=Default (UF2)
 nekosystems_bl2040_mini.menu.uploadmethod.default.build.ram_length=256k
 nekosystems_bl2040_mini.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -24856,6 +25185,10 @@ newsan_archi.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 -DLWI
 newsan_archi.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 newsan_archi.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 newsan_archi.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+newsan_archi.menu.otalocation.littlefs=Default (LittleFS)
+newsan_archi.menu.otalocation.littlefs.build.otaobj=ota.o
+newsan_archi.menu.otalocation.sdcard=SD Card (See Docs)
+newsan_archi.menu.otalocation.sdcard.build.otaobj=otasd.o
 newsan_archi.menu.uploadmethod.default=Default (UF2)
 newsan_archi.menu.uploadmethod.default.build.ram_length=256k
 newsan_archi.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -25102,6 +25435,10 @@ nullbits_bit_c_pro.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0
 nullbits_bit_c_pro.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 nullbits_bit_c_pro.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 nullbits_bit_c_pro.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+nullbits_bit_c_pro.menu.otalocation.littlefs=Default (LittleFS)
+nullbits_bit_c_pro.menu.otalocation.littlefs.build.otaobj=ota.o
+nullbits_bit_c_pro.menu.otalocation.sdcard=SD Card (See Docs)
+nullbits_bit_c_pro.menu.otalocation.sdcard.build.otaobj=otasd.o
 nullbits_bit_c_pro.menu.uploadmethod.default=Default (UF2)
 nullbits_bit_c_pro.menu.uploadmethod.default.build.ram_length=256k
 nullbits_bit_c_pro.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -25473,6 +25810,10 @@ olimex_pico2bb48.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 -
 olimex_pico2bb48.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 olimex_pico2bb48.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 olimex_pico2bb48.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+olimex_pico2bb48.menu.otalocation.littlefs=Default (LittleFS)
+olimex_pico2bb48.menu.otalocation.littlefs.build.otaobj=ota.o
+olimex_pico2bb48.menu.otalocation.sdcard=SD Card (See Docs)
+olimex_pico2bb48.menu.otalocation.sdcard.build.otaobj=otasd.o
 olimex_pico2bb48.menu.uploadmethod.default=Default (UF2)
 olimex_pico2bb48.menu.uploadmethod.default.build.ram_length=512k
 olimex_pico2bb48.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -25730,6 +26071,10 @@ olimex_pico2xl.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 -DL
 olimex_pico2xl.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 olimex_pico2xl.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 olimex_pico2xl.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+olimex_pico2xl.menu.otalocation.littlefs=Default (LittleFS)
+olimex_pico2xl.menu.otalocation.littlefs.build.otaobj=ota.o
+olimex_pico2xl.menu.otalocation.sdcard=SD Card (See Docs)
+olimex_pico2xl.menu.otalocation.sdcard.build.otaobj=otasd.o
 olimex_pico2xl.menu.uploadmethod.default=Default (UF2)
 olimex_pico2xl.menu.uploadmethod.default.build.ram_length=512k
 olimex_pico2xl.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -26085,6 +26430,10 @@ olimex_pico2xxl.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 -D
 olimex_pico2xxl.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 olimex_pico2xxl.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 olimex_pico2xxl.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+olimex_pico2xxl.menu.otalocation.littlefs=Default (LittleFS)
+olimex_pico2xxl.menu.otalocation.littlefs.build.otaobj=ota.o
+olimex_pico2xxl.menu.otalocation.sdcard=SD Card (See Docs)
+olimex_pico2xxl.menu.otalocation.sdcard.build.otaobj=otasd.o
 olimex_pico2xxl.menu.uploadmethod.default=Default (UF2)
 olimex_pico2xxl.menu.uploadmethod.default.build.ram_length=512k
 olimex_pico2xxl.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -26382,6 +26731,10 @@ olimex_rp2040pico30.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=
 olimex_rp2040pico30.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 olimex_rp2040pico30.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 olimex_rp2040pico30.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+olimex_rp2040pico30.menu.otalocation.littlefs=Default (LittleFS)
+olimex_rp2040pico30.menu.otalocation.littlefs.build.otaobj=ota.o
+olimex_rp2040pico30.menu.otalocation.sdcard=SD Card (See Docs)
+olimex_rp2040pico30.menu.otalocation.sdcard.build.otaobj=otasd.o
 olimex_rp2040pico30.menu.uploadmethod.default=Default (UF2)
 olimex_rp2040pico30.menu.uploadmethod.default.build.ram_length=256k
 olimex_rp2040pico30.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -26656,6 +27009,10 @@ pcbcupid_glyph_2040.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=
 pcbcupid_glyph_2040.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 pcbcupid_glyph_2040.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 pcbcupid_glyph_2040.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+pcbcupid_glyph_2040.menu.otalocation.littlefs=Default (LittleFS)
+pcbcupid_glyph_2040.menu.otalocation.littlefs.build.otaobj=ota.o
+pcbcupid_glyph_2040.menu.otalocation.sdcard=SD Card (See Docs)
+pcbcupid_glyph_2040.menu.otalocation.sdcard.build.otaobj=otasd.o
 pcbcupid_glyph_2040.menu.uploadmethod.default=Default (UF2)
 pcbcupid_glyph_2040.menu.uploadmethod.default.build.ram_length=256k
 pcbcupid_glyph_2040.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -26930,6 +27287,10 @@ pcbcupid_glyph_mini_2040.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_
 pcbcupid_glyph_mini_2040.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 pcbcupid_glyph_mini_2040.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 pcbcupid_glyph_mini_2040.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+pcbcupid_glyph_mini_2040.menu.otalocation.littlefs=Default (LittleFS)
+pcbcupid_glyph_mini_2040.menu.otalocation.littlefs.build.otaobj=ota.o
+pcbcupid_glyph_mini_2040.menu.otalocation.sdcard=SD Card (See Docs)
+pcbcupid_glyph_mini_2040.menu.otalocation.sdcard.build.otaobj=otasd.o
 pcbcupid_glyph_mini_2040.menu.uploadmethod.default=Default (UF2)
 pcbcupid_glyph_mini_2040.menu.uploadmethod.default.build.ram_length=256k
 pcbcupid_glyph_mini_2040.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -27178,6 +27539,10 @@ picolume.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 -DLWIP_IP
 picolume.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 picolume.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 picolume.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+picolume.menu.otalocation.littlefs=Default (LittleFS)
+picolume.menu.otalocation.littlefs.build.otaobj=ota.o
+picolume.menu.otalocation.sdcard=SD Card (See Docs)
+picolume.menu.otalocation.sdcard.build.otaobj=otasd.o
 picolume.menu.uploadmethod.default=Default (UF2)
 picolume.menu.uploadmethod.default.build.ram_length=256k
 picolume.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -27468,6 +27833,10 @@ pimoroni_pga2040.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 -
 pimoroni_pga2040.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 pimoroni_pga2040.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 pimoroni_pga2040.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+pimoroni_pga2040.menu.otalocation.littlefs=Default (LittleFS)
+pimoroni_pga2040.menu.otalocation.littlefs.build.otaobj=ota.o
+pimoroni_pga2040.menu.otalocation.sdcard=SD Card (See Docs)
+pimoroni_pga2040.menu.otalocation.sdcard.build.otaobj=otasd.o
 pimoroni_pga2040.menu.uploadmethod.default=Default (UF2)
 pimoroni_pga2040.menu.uploadmethod.default.build.ram_length=256k
 pimoroni_pga2040.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -27823,6 +28192,10 @@ pimoroni_pga2350.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 -
 pimoroni_pga2350.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 pimoroni_pga2350.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 pimoroni_pga2350.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+pimoroni_pga2350.menu.otalocation.littlefs=Default (LittleFS)
+pimoroni_pga2350.menu.otalocation.littlefs.build.otaobj=ota.o
+pimoroni_pga2350.menu.otalocation.sdcard=SD Card (See Docs)
+pimoroni_pga2350.menu.otalocation.sdcard.build.otaobj=otasd.o
 pimoroni_pga2350.menu.uploadmethod.default=Default (UF2)
 pimoroni_pga2350.menu.uploadmethod.default.build.ram_length=512k
 pimoroni_pga2350.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -28178,6 +28551,10 @@ pimoroni_pico_plus_2.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6
 pimoroni_pico_plus_2.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 pimoroni_pico_plus_2.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 pimoroni_pico_plus_2.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+pimoroni_pico_plus_2.menu.otalocation.littlefs=Default (LittleFS)
+pimoroni_pico_plus_2.menu.otalocation.littlefs.build.otaobj=ota.o
+pimoroni_pico_plus_2.menu.otalocation.sdcard=SD Card (See Docs)
+pimoroni_pico_plus_2.menu.otalocation.sdcard.build.otaobj=otasd.o
 pimoroni_pico_plus_2.menu.uploadmethod.default=Default (UF2)
 pimoroni_pico_plus_2.menu.uploadmethod.default.build.ram_length=512k
 pimoroni_pico_plus_2.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -28638,6 +29015,10 @@ pimoroni_pico_plus_2w.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV
 pimoroni_pico_plus_2w.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 pimoroni_pico_plus_2w.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 pimoroni_pico_plus_2w.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+pimoroni_pico_plus_2w.menu.otalocation.littlefs=Default (LittleFS)
+pimoroni_pico_plus_2w.menu.otalocation.littlefs.build.otaobj=ota.o
+pimoroni_pico_plus_2w.menu.otalocation.sdcard=SD Card (See Docs)
+pimoroni_pico_plus_2w.menu.otalocation.sdcard.build.otaobj=otasd.o
 pimoroni_pico_plus_2w.menu.uploadmethod.default=Default (UF2)
 pimoroni_pico_plus_2w.menu.uploadmethod.default.build.ram_length=512k
 pimoroni_pico_plus_2w.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -28886,6 +29267,10 @@ pimoroni_plasma2040.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=
 pimoroni_plasma2040.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 pimoroni_plasma2040.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 pimoroni_plasma2040.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+pimoroni_plasma2040.menu.otalocation.littlefs=Default (LittleFS)
+pimoroni_plasma2040.menu.otalocation.littlefs.build.otaobj=ota.o
+pimoroni_plasma2040.menu.otalocation.sdcard=SD Card (See Docs)
+pimoroni_plasma2040.menu.otalocation.sdcard.build.otaobj=otasd.o
 pimoroni_plasma2040.menu.uploadmethod.default=Default (UF2)
 pimoroni_plasma2040.menu.uploadmethod.default.build.ram_length=256k
 pimoroni_plasma2040.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -29143,6 +29528,10 @@ pimoroni_plasma2350.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=
 pimoroni_plasma2350.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 pimoroni_plasma2350.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 pimoroni_plasma2350.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+pimoroni_plasma2350.menu.otalocation.littlefs=Default (LittleFS)
+pimoroni_plasma2350.menu.otalocation.littlefs.build.otaobj=ota.o
+pimoroni_plasma2350.menu.otalocation.sdcard=SD Card (See Docs)
+pimoroni_plasma2350.menu.otalocation.sdcard.build.otaobj=otasd.o
 pimoroni_plasma2350.menu.uploadmethod.default=Default (UF2)
 pimoroni_plasma2350.menu.uploadmethod.default.build.ram_length=512k
 pimoroni_plasma2350.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -29401,6 +29790,10 @@ pimoroni_plasma2350w.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6
 pimoroni_plasma2350w.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 pimoroni_plasma2350w.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 pimoroni_plasma2350w.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+pimoroni_plasma2350w.menu.otalocation.littlefs=Default (LittleFS)
+pimoroni_plasma2350w.menu.otalocation.littlefs.build.otaobj=ota.o
+pimoroni_plasma2350w.menu.otalocation.sdcard=SD Card (See Docs)
+pimoroni_plasma2350w.menu.otalocation.sdcard.build.otaobj=otasd.o
 pimoroni_plasma2350w.menu.uploadmethod.default=Default (UF2)
 pimoroni_plasma2350w.menu.uploadmethod.default.build.ram_length=512k
 pimoroni_plasma2350w.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -29649,6 +30042,10 @@ pimoroni_servo2040.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0
 pimoroni_servo2040.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 pimoroni_servo2040.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 pimoroni_servo2040.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+pimoroni_servo2040.menu.otalocation.littlefs=Default (LittleFS)
+pimoroni_servo2040.menu.otalocation.littlefs.build.otaobj=ota.o
+pimoroni_servo2040.menu.otalocation.sdcard=SD Card (See Docs)
+pimoroni_servo2040.menu.otalocation.sdcard.build.otaobj=otasd.o
 pimoroni_servo2040.menu.uploadmethod.default=Default (UF2)
 pimoroni_servo2040.menu.uploadmethod.default.build.ram_length=256k
 pimoroni_servo2040.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -29925,6 +30322,10 @@ pimoroni_tiny2040.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 
 pimoroni_tiny2040.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 pimoroni_tiny2040.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 pimoroni_tiny2040.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+pimoroni_tiny2040.menu.otalocation.littlefs=Default (LittleFS)
+pimoroni_tiny2040.menu.otalocation.littlefs.build.otaobj=ota.o
+pimoroni_tiny2040.menu.otalocation.sdcard=SD Card (See Docs)
+pimoroni_tiny2040.menu.otalocation.sdcard.build.otaobj=otasd.o
 pimoroni_tiny2040.menu.uploadmethod.default=Default (UF2)
 pimoroni_tiny2040.menu.uploadmethod.default.build.ram_length=256k
 pimoroni_tiny2040.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -30196,6 +30597,10 @@ pimoroni_tiny2350.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 
 pimoroni_tiny2350.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 pimoroni_tiny2350.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 pimoroni_tiny2350.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+pimoroni_tiny2350.menu.otalocation.littlefs=Default (LittleFS)
+pimoroni_tiny2350.menu.otalocation.littlefs.build.otaobj=ota.o
+pimoroni_tiny2350.menu.otalocation.sdcard=SD Card (See Docs)
+pimoroni_tiny2350.menu.otalocation.sdcard.build.otaobj=otasd.o
 pimoroni_tiny2350.menu.uploadmethod.default=Default (UF2)
 pimoroni_tiny2350.menu.uploadmethod.default.build.ram_length=512k
 pimoroni_tiny2350.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -30551,6 +30956,10 @@ pimoroni_explorer.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 
 pimoroni_explorer.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 pimoroni_explorer.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 pimoroni_explorer.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+pimoroni_explorer.menu.otalocation.littlefs=Default (LittleFS)
+pimoroni_explorer.menu.otalocation.littlefs.build.otaobj=ota.o
+pimoroni_explorer.menu.otalocation.sdcard=SD Card (See Docs)
+pimoroni_explorer.menu.otalocation.sdcard.build.otaobj=otasd.o
 pimoroni_explorer.menu.uploadmethod.default=Default (UF2)
 pimoroni_explorer.menu.uploadmethod.default.build.ram_length=512k
 pimoroni_explorer.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -30789,6 +31198,10 @@ pintronix_pinmax.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 -
 pintronix_pinmax.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 pintronix_pinmax.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 pintronix_pinmax.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+pintronix_pinmax.menu.otalocation.littlefs=Default (LittleFS)
+pintronix_pinmax.menu.otalocation.littlefs.build.otaobj=ota.o
+pintronix_pinmax.menu.otalocation.sdcard=SD Card (See Docs)
+pintronix_pinmax.menu.otalocation.sdcard.build.otaobj=otasd.o
 pintronix_pinmax.menu.uploadmethod.default=Default (UF2)
 pintronix_pinmax.menu.uploadmethod.default.build.ram_length=256k
 pintronix_pinmax.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -31037,6 +31450,10 @@ rakwireless_rak11300.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6
 rakwireless_rak11300.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 rakwireless_rak11300.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 rakwireless_rak11300.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+rakwireless_rak11300.menu.otalocation.littlefs=Default (LittleFS)
+rakwireless_rak11300.menu.otalocation.littlefs.build.otaobj=ota.o
+rakwireless_rak11300.menu.otalocation.sdcard=SD Card (See Docs)
+rakwireless_rak11300.menu.otalocation.sdcard.build.otaobj=otasd.o
 rakwireless_rak11300.menu.uploadmethod.default=Default (UF2)
 rakwireless_rak11300.menu.uploadmethod.default.build.ram_length=256k
 rakwireless_rak11300.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -31367,6 +31784,10 @@ redscorp_rp2040_eins.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6
 redscorp_rp2040_eins.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 redscorp_rp2040_eins.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 redscorp_rp2040_eins.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+redscorp_rp2040_eins.menu.otalocation.littlefs=Default (LittleFS)
+redscorp_rp2040_eins.menu.otalocation.littlefs.build.otaobj=ota.o
+redscorp_rp2040_eins.menu.otalocation.sdcard=SD Card (See Docs)
+redscorp_rp2040_eins.menu.otalocation.sdcard.build.otaobj=otasd.o
 redscorp_rp2040_eins.menu.uploadmethod.default=Default (UF2)
 redscorp_rp2040_eins.menu.uploadmethod.default.build.ram_length=256k
 redscorp_rp2040_eins.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -31697,6 +32118,10 @@ redscorp_rp2040_promini.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_I
 redscorp_rp2040_promini.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 redscorp_rp2040_promini.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 redscorp_rp2040_promini.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+redscorp_rp2040_promini.menu.otalocation.littlefs=Default (LittleFS)
+redscorp_rp2040_promini.menu.otalocation.littlefs.build.otaobj=ota.o
+redscorp_rp2040_promini.menu.otalocation.sdcard=SD Card (See Docs)
+redscorp_rp2040_promini.menu.otalocation.sdcard.build.otaobj=otasd.o
 redscorp_rp2040_promini.menu.uploadmethod.default=Default (UF2)
 redscorp_rp2040_promini.menu.uploadmethod.default.build.ram_length=256k
 redscorp_rp2040_promini.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -31963,6 +32388,10 @@ sea_picro.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 -DLWIP_I
 sea_picro.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 sea_picro.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 sea_picro.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+sea_picro.menu.otalocation.littlefs=Default (LittleFS)
+sea_picro.menu.otalocation.littlefs.build.otaobj=ota.o
+sea_picro.menu.otalocation.sdcard=SD Card (See Docs)
+sea_picro.menu.otalocation.sdcard.build.otaobj=otasd.o
 sea_picro.menu.uploadmethod.default=Default (UF2)
 sea_picro.menu.uploadmethod.default.build.ram_length=256k
 sea_picro.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -32197,6 +32626,10 @@ silicognition_rp2040_shim.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP
 silicognition_rp2040_shim.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 silicognition_rp2040_shim.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 silicognition_rp2040_shim.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+silicognition_rp2040_shim.menu.otalocation.littlefs=Default (LittleFS)
+silicognition_rp2040_shim.menu.otalocation.littlefs.build.otaobj=ota.o
+silicognition_rp2040_shim.menu.otalocation.sdcard=SD Card (See Docs)
+silicognition_rp2040_shim.menu.otalocation.sdcard.build.otaobj=otasd.o
 silicognition_rp2040_shim.menu.uploadmethod.default=Default (UF2)
 silicognition_rp2040_shim.menu.uploadmethod.default.build.ram_length=256k
 silicognition_rp2040_shim.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -32463,6 +32896,10 @@ solderparty_rp2040_stamp.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_
 solderparty_rp2040_stamp.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 solderparty_rp2040_stamp.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 solderparty_rp2040_stamp.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+solderparty_rp2040_stamp.menu.otalocation.littlefs=Default (LittleFS)
+solderparty_rp2040_stamp.menu.otalocation.littlefs.build.otaobj=ota.o
+solderparty_rp2040_stamp.menu.otalocation.sdcard=SD Card (See Docs)
+solderparty_rp2040_stamp.menu.otalocation.sdcard.build.otaobj=otasd.o
 solderparty_rp2040_stamp.menu.uploadmethod.default=Default (UF2)
 solderparty_rp2040_stamp.menu.uploadmethod.default.build.ram_length=256k
 solderparty_rp2040_stamp.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -32794,6 +33231,10 @@ solderparty_rp2350_stamp.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_
 solderparty_rp2350_stamp.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 solderparty_rp2350_stamp.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 solderparty_rp2350_stamp.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+solderparty_rp2350_stamp.menu.otalocation.littlefs=Default (LittleFS)
+solderparty_rp2350_stamp.menu.otalocation.littlefs.build.otaobj=ota.o
+solderparty_rp2350_stamp.menu.otalocation.sdcard=SD Card (See Docs)
+solderparty_rp2350_stamp.menu.otalocation.sdcard.build.otaobj=otasd.o
 solderparty_rp2350_stamp.menu.uploadmethod.default=Default (UF2)
 solderparty_rp2350_stamp.menu.uploadmethod.default.build.ram_length=512k
 solderparty_rp2350_stamp.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -33141,6 +33582,10 @@ solderparty_rp2350_stamp_xl.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLW
 solderparty_rp2350_stamp_xl.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 solderparty_rp2350_stamp_xl.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 solderparty_rp2350_stamp_xl.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+solderparty_rp2350_stamp_xl.menu.otalocation.littlefs=Default (LittleFS)
+solderparty_rp2350_stamp_xl.menu.otalocation.littlefs.build.otaobj=ota.o
+solderparty_rp2350_stamp_xl.menu.otalocation.sdcard=SD Card (See Docs)
+solderparty_rp2350_stamp_xl.menu.otalocation.sdcard.build.otaobj=otasd.o
 solderparty_rp2350_stamp_xl.menu.uploadmethod.default=Default (UF2)
 solderparty_rp2350_stamp_xl.menu.uploadmethod.default.build.ram_length=512k
 solderparty_rp2350_stamp_xl.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -33497,6 +33942,10 @@ soldered_nula_rp2350.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6
 soldered_nula_rp2350.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 soldered_nula_rp2350.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 soldered_nula_rp2350.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+soldered_nula_rp2350.menu.otalocation.littlefs=Default (LittleFS)
+soldered_nula_rp2350.menu.otalocation.littlefs.build.otaobj=ota.o
+soldered_nula_rp2350.menu.otalocation.sdcard=SD Card (See Docs)
+soldered_nula_rp2350.menu.otalocation.sdcard.build.otaobj=otasd.o
 soldered_nula_rp2350.menu.uploadmethod.default=Default (UF2)
 soldered_nula_rp2350.menu.uploadmethod.default.build.ram_length=512k
 soldered_nula_rp2350.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -33729,6 +34178,10 @@ soldered_nula_ethernet_w55rp20.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-
 soldered_nula_ethernet_w55rp20.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 soldered_nula_ethernet_w55rp20.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 soldered_nula_ethernet_w55rp20.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+soldered_nula_ethernet_w55rp20.menu.otalocation.littlefs=Default (LittleFS)
+soldered_nula_ethernet_w55rp20.menu.otalocation.littlefs.build.otaobj=ota.o
+soldered_nula_ethernet_w55rp20.menu.otalocation.sdcard=SD Card (See Docs)
+soldered_nula_ethernet_w55rp20.menu.otalocation.sdcard.build.otaobj=otasd.o
 soldered_nula_ethernet_w55rp20.menu.uploadmethod.default=Default (UF2)
 soldered_nula_ethernet_w55rp20.menu.uploadmethod.default.build.ram_length=256k
 soldered_nula_ethernet_w55rp20.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -34060,6 +34513,10 @@ soldered_nula_node_rp2040.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP
 soldered_nula_node_rp2040.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 soldered_nula_node_rp2040.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 soldered_nula_node_rp2040.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+soldered_nula_node_rp2040.menu.otalocation.littlefs=Default (LittleFS)
+soldered_nula_node_rp2040.menu.otalocation.littlefs.build.otaobj=ota.o
+soldered_nula_node_rp2040.menu.otalocation.sdcard=SD Card (See Docs)
+soldered_nula_node_rp2040.menu.otalocation.sdcard.build.otaobj=otasd.o
 soldered_nula_node_rp2040.menu.uploadmethod.default=Default (UF2)
 soldered_nula_node_rp2040.menu.uploadmethod.default.build.ram_length=256k
 soldered_nula_node_rp2040.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -34416,6 +34873,10 @@ sparkfun_iotredboard_rp2350.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLW
 sparkfun_iotredboard_rp2350.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 sparkfun_iotredboard_rp2350.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 sparkfun_iotredboard_rp2350.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+sparkfun_iotredboard_rp2350.menu.otalocation.littlefs=Default (LittleFS)
+sparkfun_iotredboard_rp2350.menu.otalocation.littlefs.build.otaobj=ota.o
+sparkfun_iotredboard_rp2350.menu.otalocation.sdcard=SD Card (See Docs)
+sparkfun_iotredboard_rp2350.menu.otalocation.sdcard.build.otaobj=otasd.o
 sparkfun_iotredboard_rp2350.menu.uploadmethod.default=Default (UF2)
 sparkfun_iotredboard_rp2350.menu.uploadmethod.default.build.ram_length=512k
 sparkfun_iotredboard_rp2350.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -34762,6 +35223,10 @@ sparkfun_micromodrp2040.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_I
 sparkfun_micromodrp2040.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 sparkfun_micromodrp2040.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 sparkfun_micromodrp2040.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+sparkfun_micromodrp2040.menu.otalocation.littlefs=Default (LittleFS)
+sparkfun_micromodrp2040.menu.otalocation.littlefs.build.otaobj=ota.o
+sparkfun_micromodrp2040.menu.otalocation.sdcard=SD Card (See Docs)
+sparkfun_micromodrp2040.menu.otalocation.sdcard.build.otaobj=otasd.o
 sparkfun_micromodrp2040.menu.uploadmethod.default=Default (UF2)
 sparkfun_micromodrp2040.menu.uploadmethod.default.build.ram_length=256k
 sparkfun_micromodrp2040.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -35108,6 +35573,10 @@ sparkfun_promicrorp2040.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_I
 sparkfun_promicrorp2040.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 sparkfun_promicrorp2040.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 sparkfun_promicrorp2040.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+sparkfun_promicrorp2040.menu.otalocation.littlefs=Default (LittleFS)
+sparkfun_promicrorp2040.menu.otalocation.littlefs.build.otaobj=ota.o
+sparkfun_promicrorp2040.menu.otalocation.sdcard=SD Card (See Docs)
+sparkfun_promicrorp2040.menu.otalocation.sdcard.build.otaobj=otasd.o
 sparkfun_promicrorp2040.menu.uploadmethod.default=Default (UF2)
 sparkfun_promicrorp2040.menu.uploadmethod.default.build.ram_length=256k
 sparkfun_promicrorp2040.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -35463,6 +35932,10 @@ sparkfun_promicrorp2350.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_I
 sparkfun_promicrorp2350.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 sparkfun_promicrorp2350.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 sparkfun_promicrorp2350.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+sparkfun_promicrorp2350.menu.otalocation.littlefs=Default (LittleFS)
+sparkfun_promicrorp2350.menu.otalocation.littlefs.build.otaobj=ota.o
+sparkfun_promicrorp2350.menu.otalocation.sdcard=SD Card (See Docs)
+sparkfun_promicrorp2350.menu.otalocation.sdcard.build.otaobj=otasd.o
 sparkfun_promicrorp2350.menu.uploadmethod.default=Default (UF2)
 sparkfun_promicrorp2350.menu.uploadmethod.default.build.ram_length=512k
 sparkfun_promicrorp2350.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -35809,6 +36282,10 @@ sparkfun_thingplusrp2040.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_
 sparkfun_thingplusrp2040.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 sparkfun_thingplusrp2040.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 sparkfun_thingplusrp2040.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+sparkfun_thingplusrp2040.menu.otalocation.littlefs=Default (LittleFS)
+sparkfun_thingplusrp2040.menu.otalocation.littlefs.build.otaobj=ota.o
+sparkfun_thingplusrp2040.menu.otalocation.sdcard=SD Card (See Docs)
+sparkfun_thingplusrp2040.menu.otalocation.sdcard.build.otaobj=otasd.o
 sparkfun_thingplusrp2040.menu.uploadmethod.default=Default (UF2)
 sparkfun_thingplusrp2040.menu.uploadmethod.default.build.ram_length=256k
 sparkfun_thingplusrp2040.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -36269,6 +36746,10 @@ sparkfun_thingplusrp2350.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_
 sparkfun_thingplusrp2350.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 sparkfun_thingplusrp2350.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 sparkfun_thingplusrp2350.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+sparkfun_thingplusrp2350.menu.otalocation.littlefs=Default (LittleFS)
+sparkfun_thingplusrp2350.menu.otalocation.littlefs.build.otaobj=ota.o
+sparkfun_thingplusrp2350.menu.otalocation.sdcard=SD Card (See Docs)
+sparkfun_thingplusrp2350.menu.otalocation.sdcard.build.otaobj=otasd.o
 sparkfun_thingplusrp2350.menu.uploadmethod.default=Default (UF2)
 sparkfun_thingplusrp2350.menu.uploadmethod.default.build.ram_length=512k
 sparkfun_thingplusrp2350.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -36624,6 +37105,10 @@ sparkfun_iotnode_lorawanrp2350.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-
 sparkfun_iotnode_lorawanrp2350.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 sparkfun_iotnode_lorawanrp2350.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 sparkfun_iotnode_lorawanrp2350.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+sparkfun_iotnode_lorawanrp2350.menu.otalocation.littlefs=Default (LittleFS)
+sparkfun_iotnode_lorawanrp2350.menu.otalocation.littlefs.build.otaobj=ota.o
+sparkfun_iotnode_lorawanrp2350.menu.otalocation.sdcard=SD Card (See Docs)
+sparkfun_iotnode_lorawanrp2350.menu.otalocation.sdcard.build.otaobj=otasd.o
 sparkfun_iotnode_lorawanrp2350.menu.uploadmethod.default=Default (UF2)
 sparkfun_iotnode_lorawanrp2350.menu.uploadmethod.default.build.ram_length=512k
 sparkfun_iotnode_lorawanrp2350.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -36873,6 +37358,10 @@ sparkfun_xrp_controller_beta.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DL
 sparkfun_xrp_controller_beta.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 sparkfun_xrp_controller_beta.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 sparkfun_xrp_controller_beta.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+sparkfun_xrp_controller_beta.menu.otalocation.littlefs=Default (LittleFS)
+sparkfun_xrp_controller_beta.menu.otalocation.littlefs.build.otaobj=ota.o
+sparkfun_xrp_controller_beta.menu.otalocation.sdcard=SD Card (See Docs)
+sparkfun_xrp_controller_beta.menu.otalocation.sdcard.build.otaobj=otasd.o
 sparkfun_xrp_controller_beta.menu.uploadmethod.default=Default (UF2)
 sparkfun_xrp_controller_beta.menu.uploadmethod.default.build.ram_length=256k
 sparkfun_xrp_controller_beta.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -37229,6 +37718,10 @@ sparkfun_xrp_controller.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_I
 sparkfun_xrp_controller.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 sparkfun_xrp_controller.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 sparkfun_xrp_controller.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+sparkfun_xrp_controller.menu.otalocation.littlefs=Default (LittleFS)
+sparkfun_xrp_controller.menu.otalocation.littlefs.build.otaobj=ota.o
+sparkfun_xrp_controller.menu.otalocation.sdcard=SD Card (See Docs)
+sparkfun_xrp_controller.menu.otalocation.sdcard.build.otaobj=otasd.o
 sparkfun_xrp_controller.menu.uploadmethod.default=Default (UF2)
 sparkfun_xrp_controller.menu.uploadmethod.default.build.ram_length=512k
 sparkfun_xrp_controller.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -37477,6 +37970,10 @@ seeed_indicator_rp2040.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IP
 seeed_indicator_rp2040.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 seeed_indicator_rp2040.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 seeed_indicator_rp2040.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+seeed_indicator_rp2040.menu.otalocation.littlefs=Default (LittleFS)
+seeed_indicator_rp2040.menu.otalocation.littlefs.build.otaobj=ota.o
+seeed_indicator_rp2040.menu.otalocation.sdcard=SD Card (See Docs)
+seeed_indicator_rp2040.menu.otalocation.sdcard.build.otaobj=otasd.o
 seeed_indicator_rp2040.menu.uploadmethod.default=Default (UF2)
 seeed_indicator_rp2040.menu.uploadmethod.default.build.ram_length=256k
 seeed_indicator_rp2040.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -37725,6 +38222,10 @@ seeed_xiao_rp2040.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 
 seeed_xiao_rp2040.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 seeed_xiao_rp2040.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 seeed_xiao_rp2040.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+seeed_xiao_rp2040.menu.otalocation.littlefs=Default (LittleFS)
+seeed_xiao_rp2040.menu.otalocation.littlefs.build.otaobj=ota.o
+seeed_xiao_rp2040.menu.otalocation.sdcard=SD Card (See Docs)
+seeed_xiao_rp2040.menu.otalocation.sdcard.build.otaobj=otasd.o
 seeed_xiao_rp2040.menu.uploadmethod.default=Default (UF2)
 seeed_xiao_rp2040.menu.uploadmethod.default.build.ram_length=256k
 seeed_xiao_rp2040.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -37973,6 +38474,10 @@ seeed_xiao_rp2040_plus.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IP
 seeed_xiao_rp2040_plus.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 seeed_xiao_rp2040_plus.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 seeed_xiao_rp2040_plus.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+seeed_xiao_rp2040_plus.menu.otalocation.littlefs=Default (LittleFS)
+seeed_xiao_rp2040_plus.menu.otalocation.littlefs.build.otaobj=ota.o
+seeed_xiao_rp2040_plus.menu.otalocation.sdcard=SD Card (See Docs)
+seeed_xiao_rp2040_plus.menu.otalocation.sdcard.build.otaobj=otasd.o
 seeed_xiao_rp2040_plus.menu.uploadmethod.default=Default (UF2)
 seeed_xiao_rp2040_plus.menu.uploadmethod.default.build.ram_length=256k
 seeed_xiao_rp2040_plus.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -38230,6 +38735,10 @@ seeed_xiao_rp2350.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 
 seeed_xiao_rp2350.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 seeed_xiao_rp2350.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 seeed_xiao_rp2350.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+seeed_xiao_rp2350.menu.otalocation.littlefs=Default (LittleFS)
+seeed_xiao_rp2350.menu.otalocation.littlefs.build.otaobj=ota.o
+seeed_xiao_rp2350.menu.otalocation.sdcard=SD Card (See Docs)
+seeed_xiao_rp2350.menu.otalocation.sdcard.build.otaobj=otasd.o
 seeed_xiao_rp2350.menu.uploadmethod.default=Default (UF2)
 seeed_xiao_rp2350.menu.uploadmethod.default.build.ram_length=512k
 seeed_xiao_rp2350.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -38569,6 +39078,10 @@ unit_pulsar_rp2350a.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=
 unit_pulsar_rp2350a.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 unit_pulsar_rp2350a.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 unit_pulsar_rp2350a.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+unit_pulsar_rp2350a.menu.otalocation.littlefs=Default (LittleFS)
+unit_pulsar_rp2350a.menu.otalocation.littlefs.build.otaobj=ota.o
+unit_pulsar_rp2350a.menu.otalocation.sdcard=SD Card (See Docs)
+unit_pulsar_rp2350a.menu.otalocation.sdcard.build.otaobj=otasd.o
 unit_pulsar_rp2350a.menu.uploadmethod.default=Default (UF2)
 unit_pulsar_rp2350a.menu.uploadmethod.default.build.ram_length=512k
 unit_pulsar_rp2350a.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -38817,6 +39330,10 @@ upesy_rp2040_devkit.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=
 upesy_rp2040_devkit.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 upesy_rp2040_devkit.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 upesy_rp2040_devkit.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+upesy_rp2040_devkit.menu.otalocation.littlefs=Default (LittleFS)
+upesy_rp2040_devkit.menu.otalocation.littlefs.build.otaobj=ota.o
+upesy_rp2040_devkit.menu.otalocation.sdcard=SD Card (See Docs)
+upesy_rp2040_devkit.menu.otalocation.sdcard.build.otaobj=otasd.o
 upesy_rp2040_devkit.menu.uploadmethod.default=Default (UF2)
 upesy_rp2040_devkit.menu.uploadmethod.default.build.ram_length=256k
 upesy_rp2040_devkit.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -39147,6 +39664,10 @@ vccgnd_yd_rp2040.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 -
 vccgnd_yd_rp2040.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 vccgnd_yd_rp2040.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 vccgnd_yd_rp2040.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+vccgnd_yd_rp2040.menu.otalocation.littlefs=Default (LittleFS)
+vccgnd_yd_rp2040.menu.otalocation.littlefs.build.otaobj=ota.o
+vccgnd_yd_rp2040.menu.otalocation.sdcard=SD Card (See Docs)
+vccgnd_yd_rp2040.menu.otalocation.sdcard.build.otaobj=otasd.o
 vccgnd_yd_rp2040.menu.uploadmethod.default=Default (UF2)
 vccgnd_yd_rp2040.menu.uploadmethod.default.build.ram_length=256k
 vccgnd_yd_rp2040.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -39385,6 +39906,10 @@ vicharak_shrike-lite.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6
 vicharak_shrike-lite.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 vicharak_shrike-lite.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 vicharak_shrike-lite.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+vicharak_shrike-lite.menu.otalocation.littlefs=Default (LittleFS)
+vicharak_shrike-lite.menu.otalocation.littlefs.build.otaobj=ota.o
+vicharak_shrike-lite.menu.otalocation.sdcard=SD Card (See Docs)
+vicharak_shrike-lite.menu.otalocation.sdcard.build.otaobj=otasd.o
 vicharak_shrike-lite.menu.uploadmethod.default=Default (UF2)
 vicharak_shrike-lite.menu.uploadmethod.default.build.ram_length=256k
 vicharak_shrike-lite.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -39675,6 +40200,10 @@ viyalab_mizu.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 -DLWI
 viyalab_mizu.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 viyalab_mizu.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 viyalab_mizu.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+viyalab_mizu.menu.otalocation.littlefs=Default (LittleFS)
+viyalab_mizu.menu.otalocation.littlefs.build.otaobj=ota.o
+viyalab_mizu.menu.otalocation.sdcard=SD Card (See Docs)
+viyalab_mizu.menu.otalocation.sdcard.build.otaobj=otasd.o
 viyalab_mizu.menu.uploadmethod.default=Default (UF2)
 viyalab_mizu.menu.uploadmethod.default.build.ram_length=256k
 viyalab_mizu.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -39923,6 +40452,10 @@ waveshare_rp2040_zero.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV
 waveshare_rp2040_zero.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 waveshare_rp2040_zero.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 waveshare_rp2040_zero.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+waveshare_rp2040_zero.menu.otalocation.littlefs=Default (LittleFS)
+waveshare_rp2040_zero.menu.otalocation.littlefs.build.otaobj=ota.o
+waveshare_rp2040_zero.menu.otalocation.sdcard=SD Card (See Docs)
+waveshare_rp2040_zero.menu.otalocation.sdcard.build.otaobj=otasd.o
 waveshare_rp2040_zero.menu.uploadmethod.default=Default (UF2)
 waveshare_rp2040_zero.menu.uploadmethod.default.build.ram_length=256k
 waveshare_rp2040_zero.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -40185,6 +40718,10 @@ waveshare_rp2040_one.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6
 waveshare_rp2040_one.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 waveshare_rp2040_one.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 waveshare_rp2040_one.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+waveshare_rp2040_one.menu.otalocation.littlefs=Default (LittleFS)
+waveshare_rp2040_one.menu.otalocation.littlefs.build.otaobj=ota.o
+waveshare_rp2040_one.menu.otalocation.sdcard=SD Card (See Docs)
+waveshare_rp2040_one.menu.otalocation.sdcard.build.otaobj=otasd.o
 waveshare_rp2040_one.menu.uploadmethod.default=Default (UF2)
 waveshare_rp2040_one.menu.uploadmethod.default.build.ram_length=256k
 waveshare_rp2040_one.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -40433,6 +40970,10 @@ waveshare_rp2040_lora.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV
 waveshare_rp2040_lora.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 waveshare_rp2040_lora.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 waveshare_rp2040_lora.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+waveshare_rp2040_lora.menu.otalocation.littlefs=Default (LittleFS)
+waveshare_rp2040_lora.menu.otalocation.littlefs.build.otaobj=ota.o
+waveshare_rp2040_lora.menu.otalocation.sdcard=SD Card (See Docs)
+waveshare_rp2040_lora.menu.otalocation.sdcard.build.otaobj=otasd.o
 waveshare_rp2040_lora.menu.uploadmethod.default=Default (UF2)
 waveshare_rp2040_lora.menu.uploadmethod.default.build.ram_length=256k
 waveshare_rp2040_lora.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -40681,6 +41222,10 @@ waveshare_rp2040_matrix.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_I
 waveshare_rp2040_matrix.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 waveshare_rp2040_matrix.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 waveshare_rp2040_matrix.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+waveshare_rp2040_matrix.menu.otalocation.littlefs=Default (LittleFS)
+waveshare_rp2040_matrix.menu.otalocation.littlefs.build.otaobj=ota.o
+waveshare_rp2040_matrix.menu.otalocation.sdcard=SD Card (See Docs)
+waveshare_rp2040_matrix.menu.otalocation.sdcard.build.otaobj=otasd.o
 waveshare_rp2040_matrix.menu.uploadmethod.default=Default (UF2)
 waveshare_rp2040_matrix.menu.uploadmethod.default.build.ram_length=256k
 waveshare_rp2040_matrix.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -41027,6 +41572,10 @@ waveshare_rp2040_pizero.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_I
 waveshare_rp2040_pizero.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 waveshare_rp2040_pizero.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 waveshare_rp2040_pizero.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+waveshare_rp2040_pizero.menu.otalocation.littlefs=Default (LittleFS)
+waveshare_rp2040_pizero.menu.otalocation.littlefs.build.otaobj=ota.o
+waveshare_rp2040_pizero.menu.otalocation.sdcard=SD Card (See Docs)
+waveshare_rp2040_pizero.menu.otalocation.sdcard.build.otaobj=otasd.o
 waveshare_rp2040_pizero.menu.uploadmethod.default=Default (UF2)
 waveshare_rp2040_pizero.menu.uploadmethod.default.build.ram_length=256k
 waveshare_rp2040_pizero.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -41338,6 +41887,10 @@ waveshare_rp2040_plus.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV
 waveshare_rp2040_plus.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 waveshare_rp2040_plus.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 waveshare_rp2040_plus.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+waveshare_rp2040_plus.menu.otalocation.littlefs=Default (LittleFS)
+waveshare_rp2040_plus.menu.otalocation.littlefs.build.otaobj=ota.o
+waveshare_rp2040_plus.menu.otalocation.sdcard=SD Card (See Docs)
+waveshare_rp2040_plus.menu.otalocation.sdcard.build.otaobj=otasd.o
 waveshare_rp2040_plus.menu.uploadmethod.default=Default (UF2)
 waveshare_rp2040_plus.menu.uploadmethod.default.build.ram_length=256k
 waveshare_rp2040_plus.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -41586,6 +42139,10 @@ waveshare_rp2040_lcd_0_96.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP
 waveshare_rp2040_lcd_0_96.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 waveshare_rp2040_lcd_0_96.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 waveshare_rp2040_lcd_0_96.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+waveshare_rp2040_lcd_0_96.menu.otalocation.littlefs=Default (LittleFS)
+waveshare_rp2040_lcd_0_96.menu.otalocation.littlefs.build.otaobj=ota.o
+waveshare_rp2040_lcd_0_96.menu.otalocation.sdcard=SD Card (See Docs)
+waveshare_rp2040_lcd_0_96.menu.otalocation.sdcard.build.otaobj=otasd.o
 waveshare_rp2040_lcd_0_96.menu.uploadmethod.default=Default (UF2)
 waveshare_rp2040_lcd_0_96.menu.uploadmethod.default.build.ram_length=256k
 waveshare_rp2040_lcd_0_96.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -41834,6 +42391,10 @@ waveshare_rp2040_lcd_1_28.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP
 waveshare_rp2040_lcd_1_28.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 waveshare_rp2040_lcd_1_28.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 waveshare_rp2040_lcd_1_28.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+waveshare_rp2040_lcd_1_28.menu.otalocation.littlefs=Default (LittleFS)
+waveshare_rp2040_lcd_1_28.menu.otalocation.littlefs.build.otaobj=ota.o
+waveshare_rp2040_lcd_1_28.menu.otalocation.sdcard=SD Card (See Docs)
+waveshare_rp2040_lcd_1_28.menu.otalocation.sdcard.build.otaobj=otasd.o
 waveshare_rp2040_lcd_1_28.menu.uploadmethod.default=Default (UF2)
 waveshare_rp2040_lcd_1_28.menu.uploadmethod.default.build.ram_length=256k
 waveshare_rp2040_lcd_1_28.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -42205,6 +42766,10 @@ waveshare_rp2350_core.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV
 waveshare_rp2350_core.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 waveshare_rp2350_core.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 waveshare_rp2350_core.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+waveshare_rp2350_core.menu.otalocation.littlefs=Default (LittleFS)
+waveshare_rp2350_core.menu.otalocation.littlefs.build.otaobj=ota.o
+waveshare_rp2350_core.menu.otalocation.sdcard=SD Card (See Docs)
+waveshare_rp2350_core.menu.otalocation.sdcard.build.otaobj=otasd.o
 waveshare_rp2350_core.menu.uploadmethod.default=Default (UF2)
 waveshare_rp2350_core.menu.uploadmethod.default.build.ram_length=512k
 waveshare_rp2350_core.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -42476,6 +43041,10 @@ waveshare_rp2350_zero.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV
 waveshare_rp2350_zero.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 waveshare_rp2350_zero.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 waveshare_rp2350_zero.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+waveshare_rp2350_zero.menu.otalocation.littlefs=Default (LittleFS)
+waveshare_rp2350_zero.menu.otalocation.littlefs.build.otaobj=ota.o
+waveshare_rp2350_zero.menu.otalocation.sdcard=SD Card (See Docs)
+waveshare_rp2350_zero.menu.otalocation.sdcard.build.otaobj=otasd.o
 waveshare_rp2350_zero.menu.uploadmethod.default=Default (UF2)
 waveshare_rp2350_zero.menu.uploadmethod.default.build.ram_length=512k
 waveshare_rp2350_zero.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -42847,6 +43416,10 @@ waveshare_rp2350_pizero.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_I
 waveshare_rp2350_pizero.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 waveshare_rp2350_pizero.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 waveshare_rp2350_pizero.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+waveshare_rp2350_pizero.menu.otalocation.littlefs=Default (LittleFS)
+waveshare_rp2350_pizero.menu.otalocation.littlefs.build.otaobj=ota.o
+waveshare_rp2350_pizero.menu.otalocation.sdcard=SD Card (See Docs)
+waveshare_rp2350_pizero.menu.otalocation.sdcard.build.otaobj=otasd.o
 waveshare_rp2350_pizero.menu.uploadmethod.default=Default (UF2)
 waveshare_rp2350_pizero.menu.uploadmethod.default.build.ram_length=512k
 waveshare_rp2350_pizero.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -43167,6 +43740,10 @@ waveshare_rp2350_plus.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV
 waveshare_rp2350_plus.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 waveshare_rp2350_plus.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 waveshare_rp2350_plus.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+waveshare_rp2350_plus.menu.otalocation.littlefs=Default (LittleFS)
+waveshare_rp2350_plus.menu.otalocation.littlefs.build.otaobj=ota.o
+waveshare_rp2350_plus.menu.otalocation.sdcard=SD Card (See Docs)
+waveshare_rp2350_plus.menu.otalocation.sdcard.build.otaobj=otasd.o
 waveshare_rp2350_plus.menu.uploadmethod.default=Default (UF2)
 waveshare_rp2350_plus.menu.uploadmethod.default.build.ram_length=512k
 waveshare_rp2350_plus.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -43568,6 +44145,10 @@ waveshare_rp2350b_plus_w.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_
 waveshare_rp2350b_plus_w.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 waveshare_rp2350b_plus_w.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 waveshare_rp2350b_plus_w.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+waveshare_rp2350b_plus_w.menu.otalocation.littlefs=Default (LittleFS)
+waveshare_rp2350b_plus_w.menu.otalocation.littlefs.build.otaobj=ota.o
+waveshare_rp2350b_plus_w.menu.otalocation.sdcard=SD Card (See Docs)
+waveshare_rp2350b_plus_w.menu.otalocation.sdcard.build.otaobj=otasd.o
 waveshare_rp2350b_plus_w.menu.uploadmethod.default=Default (UF2)
 waveshare_rp2350b_plus_w.menu.uploadmethod.default.build.ram_length=512k
 waveshare_rp2350b_plus_w.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -43839,6 +44420,10 @@ waveshare_rp2350_lcd_0_96.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP
 waveshare_rp2350_lcd_0_96.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 waveshare_rp2350_lcd_0_96.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 waveshare_rp2350_lcd_0_96.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+waveshare_rp2350_lcd_0_96.menu.otalocation.littlefs=Default (LittleFS)
+waveshare_rp2350_lcd_0_96.menu.otalocation.littlefs.build.otaobj=ota.o
+waveshare_rp2350_lcd_0_96.menu.otalocation.sdcard=SD Card (See Docs)
+waveshare_rp2350_lcd_0_96.menu.otalocation.sdcard.build.otaobj=otasd.o
 waveshare_rp2350_lcd_0_96.menu.uploadmethod.default=Default (UF2)
 waveshare_rp2350_lcd_0_96.menu.uploadmethod.default.build.ram_length=512k
 waveshare_rp2350_lcd_0_96.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -44194,6 +44779,10 @@ waveshare_rp2350_poe_eth.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_
 waveshare_rp2350_poe_eth.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 waveshare_rp2350_poe_eth.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 waveshare_rp2350_poe_eth.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+waveshare_rp2350_poe_eth.menu.otalocation.littlefs=Default (LittleFS)
+waveshare_rp2350_poe_eth.menu.otalocation.littlefs.build.otaobj=ota.o
+waveshare_rp2350_poe_eth.menu.otalocation.sdcard=SD Card (See Docs)
+waveshare_rp2350_poe_eth.menu.otalocation.sdcard.build.otaobj=otasd.o
 waveshare_rp2350_poe_eth.menu.uploadmethod.default=Default (UF2)
 waveshare_rp2350_poe_eth.menu.uploadmethod.default.build.ram_length=512k
 waveshare_rp2350_poe_eth.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -44549,6 +45138,10 @@ weact_rp2350b.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 -DLW
 weact_rp2350b.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 weact_rp2350b.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 weact_rp2350b.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+weact_rp2350b.menu.otalocation.littlefs=Default (LittleFS)
+weact_rp2350b.menu.otalocation.littlefs.build.otaobj=ota.o
+weact_rp2350b.menu.otalocation.sdcard=SD Card (See Docs)
+weact_rp2350b.menu.otalocation.sdcard.build.otaobj=otasd.o
 weact_rp2350b.menu.uploadmethod.default=Default (UF2)
 weact_rp2350b.menu.uploadmethod.default.build.ram_length=512k
 weact_rp2350b.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -44797,6 +45390,10 @@ wiznet_5100s_evb_pico.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV
 wiznet_5100s_evb_pico.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 wiznet_5100s_evb_pico.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 wiznet_5100s_evb_pico.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+wiznet_5100s_evb_pico.menu.otalocation.littlefs=Default (LittleFS)
+wiznet_5100s_evb_pico.menu.otalocation.littlefs.build.otaobj=ota.o
+wiznet_5100s_evb_pico.menu.otalocation.sdcard=SD Card (See Docs)
+wiznet_5100s_evb_pico.menu.otalocation.sdcard.build.otaobj=otasd.o
 wiznet_5100s_evb_pico.menu.uploadmethod.default=Default (UF2)
 wiznet_5100s_evb_pico.menu.uploadmethod.default.build.ram_length=256k
 wiznet_5100s_evb_pico.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -45054,6 +45651,10 @@ wiznet_5100s_evb_pico2.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IP
 wiznet_5100s_evb_pico2.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 wiznet_5100s_evb_pico2.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 wiznet_5100s_evb_pico2.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+wiznet_5100s_evb_pico2.menu.otalocation.littlefs=Default (LittleFS)
+wiznet_5100s_evb_pico2.menu.otalocation.littlefs.build.otaobj=ota.o
+wiznet_5100s_evb_pico2.menu.otalocation.sdcard=SD Card (See Docs)
+wiznet_5100s_evb_pico2.menu.otalocation.sdcard.build.otaobj=otasd.o
 wiznet_5100s_evb_pico2.menu.uploadmethod.default=Default (UF2)
 wiznet_5100s_evb_pico2.menu.uploadmethod.default.build.ram_length=512k
 wiznet_5100s_evb_pico2.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -45302,6 +45903,10 @@ wiznet_5500_evb_pico.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6
 wiznet_5500_evb_pico.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 wiznet_5500_evb_pico.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 wiznet_5500_evb_pico.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+wiznet_5500_evb_pico.menu.otalocation.littlefs=Default (LittleFS)
+wiznet_5500_evb_pico.menu.otalocation.littlefs.build.otaobj=ota.o
+wiznet_5500_evb_pico.menu.otalocation.sdcard=SD Card (See Docs)
+wiznet_5500_evb_pico.menu.otalocation.sdcard.build.otaobj=otasd.o
 wiznet_5500_evb_pico.menu.uploadmethod.default=Default (UF2)
 wiznet_5500_evb_pico.menu.uploadmethod.default.build.ram_length=256k
 wiznet_5500_evb_pico.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -45559,6 +46164,10 @@ wiznet_5500_evb_pico2.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV
 wiznet_5500_evb_pico2.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 wiznet_5500_evb_pico2.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 wiznet_5500_evb_pico2.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+wiznet_5500_evb_pico2.menu.otalocation.littlefs=Default (LittleFS)
+wiznet_5500_evb_pico2.menu.otalocation.littlefs.build.otaobj=ota.o
+wiznet_5500_evb_pico2.menu.otalocation.sdcard=SD Card (See Docs)
+wiznet_5500_evb_pico2.menu.otalocation.sdcard.build.otaobj=otasd.o
 wiznet_5500_evb_pico2.menu.uploadmethod.default=Default (UF2)
 wiznet_5500_evb_pico2.menu.uploadmethod.default.build.ram_length=512k
 wiznet_5500_evb_pico2.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -45807,6 +46416,10 @@ wiznet_55rp20_evb_pico.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IP
 wiznet_55rp20_evb_pico.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 wiznet_55rp20_evb_pico.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 wiznet_55rp20_evb_pico.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+wiznet_55rp20_evb_pico.menu.otalocation.littlefs=Default (LittleFS)
+wiznet_55rp20_evb_pico.menu.otalocation.littlefs.build.otaobj=ota.o
+wiznet_55rp20_evb_pico.menu.otalocation.sdcard=SD Card (See Docs)
+wiznet_55rp20_evb_pico.menu.otalocation.sdcard.build.otaobj=otasd.o
 wiznet_55rp20_evb_pico.menu.uploadmethod.default=Default (UF2)
 wiznet_55rp20_evb_pico.menu.uploadmethod.default.build.ram_length=256k
 wiznet_55rp20_evb_pico.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -46055,6 +46668,10 @@ wiznet_6300_evb_pico.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6
 wiznet_6300_evb_pico.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 wiznet_6300_evb_pico.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 wiznet_6300_evb_pico.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+wiznet_6300_evb_pico.menu.otalocation.littlefs=Default (LittleFS)
+wiznet_6300_evb_pico.menu.otalocation.littlefs.build.otaobj=ota.o
+wiznet_6300_evb_pico.menu.otalocation.sdcard=SD Card (See Docs)
+wiznet_6300_evb_pico.menu.otalocation.sdcard.build.otaobj=otasd.o
 wiznet_6300_evb_pico.menu.uploadmethod.default=Default (UF2)
 wiznet_6300_evb_pico.menu.uploadmethod.default.build.ram_length=256k
 wiznet_6300_evb_pico.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -46312,6 +46929,10 @@ wiznet_6300_evb_pico2.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV
 wiznet_6300_evb_pico2.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 wiznet_6300_evb_pico2.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 wiznet_6300_evb_pico2.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+wiznet_6300_evb_pico2.menu.otalocation.littlefs=Default (LittleFS)
+wiznet_6300_evb_pico2.menu.otalocation.littlefs.build.otaobj=ota.o
+wiznet_6300_evb_pico2.menu.otalocation.sdcard=SD Card (See Docs)
+wiznet_6300_evb_pico2.menu.otalocation.sdcard.build.otaobj=otasd.o
 wiznet_6300_evb_pico2.menu.uploadmethod.default=Default (UF2)
 wiznet_6300_evb_pico2.menu.uploadmethod.default.build.ram_length=512k
 wiznet_6300_evb_pico2.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -46560,6 +47181,10 @@ wiznet_wizfi360_evb_pico.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_
 wiznet_wizfi360_evb_pico.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 wiznet_wizfi360_evb_pico.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 wiznet_wizfi360_evb_pico.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+wiznet_wizfi360_evb_pico.menu.otalocation.littlefs=Default (LittleFS)
+wiznet_wizfi360_evb_pico.menu.otalocation.littlefs.build.otaobj=ota.o
+wiznet_wizfi360_evb_pico.menu.otalocation.sdcard=SD Card (See Docs)
+wiznet_wizfi360_evb_pico.menu.otalocation.sdcard.build.otaobj=otasd.o
 wiznet_wizfi360_evb_pico.menu.uploadmethod.default=Default (UF2)
 wiznet_wizfi360_evb_pico.menu.uploadmethod.default.build.ram_length=256k
 wiznet_wizfi360_evb_pico.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -47014,6 +47639,10 @@ generic.menu.boot2.boot2_w25q16jvxq_4_padded_checksum=W25Q16JVxQ QSPI /4
 generic.menu.boot2.boot2_w25q16jvxq_4_padded_checksum.build.boot2=boot2_w25q16jvxq_4_padded_checksum
 generic.menu.boot2.boot2_w25q128jvxq_4_padded_checksum=W25Q128JV QSPI /4
 generic.menu.boot2.boot2_w25q128jvxq_4_padded_checksum.build.boot2=boot2_w25q128jvxq_4_padded_checksum
+generic.menu.otalocation.littlefs=Default (LittleFS)
+generic.menu.otalocation.littlefs.build.otaobj=ota.o
+generic.menu.otalocation.sdcard=SD Card (See Docs)
+generic.menu.otalocation.sdcard.build.otaobj=otasd.o
 generic.menu.uploadmethod.default=Default (UF2)
 generic.menu.uploadmethod.default.build.ram_length=256k
 generic.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -47572,6 +48201,10 @@ generic_rp2350.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 -DL
 generic_rp2350.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 generic_rp2350.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 generic_rp2350.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+generic_rp2350.menu.otalocation.littlefs=Default (LittleFS)
+generic_rp2350.menu.otalocation.littlefs.build.otaobj=ota.o
+generic_rp2350.menu.otalocation.sdcard=SD Card (See Docs)
+generic_rp2350.menu.otalocation.sdcard.build.otaobj=otasd.o
 generic_rp2350.menu.uploadmethod.default=Default (UF2)
 generic_rp2350.menu.uploadmethod.default.build.ram_length=512k
 generic_rp2350.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl

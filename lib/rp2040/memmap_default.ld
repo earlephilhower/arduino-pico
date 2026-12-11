@@ -60,6 +60,15 @@ SECTIONS
         KEEP (*(.OTA))
     } > FLASH
 
+    .extendedpartition : {
+        . = __flash_binary_start + 0x2fe0;
+        SHORT(2040) /* Chip ID at fixed spot in .BIN */
+        SHORT(0) /* UNUSED */
+        LONG(0) /* UNUSED */
+        LONG(0) /* UNUSED */
+        LONG(0) /* SD Card Pinout */
+    } > FLASH
+
     .partition : {
         /* Align to the last 16-bytes of the OTA region */
         /* If anyone has a better way of doing this, please submit a PR! */
