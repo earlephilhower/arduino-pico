@@ -289,6 +289,8 @@ jobs:
         cd pico-sdk
         git submodule update --init
         cd ..
+        # Windows no longer has unzip, so install it
+        # Run test
         bash ./tests/build.sh
 
 
