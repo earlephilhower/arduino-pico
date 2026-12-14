@@ -116,7 +116,7 @@ void do_ota() {
         }
         // Need to patch in the SD pinout on 3rd page if we're already written
         cnt++;
-        if ((cnt == 3) && *__SDPINOUT32__) {
+        if (cnt == 3) { // We already know we hafve valid SDPINOUT or we wouldn't be reading the file
             *(uint32_t *)&page[4096 - 0x10 - 0x04] = *((uint32_t *)__SDPINOUT__);
         }
         // Only write pages which differ (i.e. preserve OTA pages unless the OTA shim changes)
