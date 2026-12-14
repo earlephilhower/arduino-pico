@@ -195,9 +195,10 @@ function install_libraries()
             url=$(echo $i | cut -f2- -d@)
             if [ ! -e ./libzip/$zipfile ]; then
                 echo Downloading $zipfile from $url
-                curl --verbose --output ./libzip/$zipfile -L $url
+                curl --output ./libzip/$zipfile -L $url
             fi
-            unzip -d $HOME/Arduino/libraries -qo ./libzip/$zipfile
+            python3 -m zipfile -e ./libzip/$zipfile $HOME/Arduino/libraries
+            #unzip -d $HOME/Arduino/libraries -qo ./libzip/$zipfile
     done
 }
 
@@ -217,12 +218,14 @@ function install_ide()
     mkdir -p ${core_path}/tools/dist
     if [ "$WINDOWS" = "1" ]; then
         test -r ${core_path}/tools/dist/arduino-windows.zip || curl --output ${core_path}/tools/dist/arduino-windows.zip -L "${ideurl}-windows.zip"
-        unzip -q ${core_path}/tools/dist/arduino-windows.zip
+        python3 -m zipfile -e ${core_path}/tools/dist/arduino-windows.zip .
+        #unzip -q ${core_path}/tools/dist/arduino-windows.zip
         mv arduino-${idever} arduino-distrib
     elif [ "$MACOSX" = "1" ]; then
         # Hack to place arduino-builder in the same spot as sane OSes
         test -r ${core_path}/tools/dist/arduino-macos.zip || wget -q -O ${core_path}/tools/dist/arduino-macos.zip "${ideurl}-macosx.zip"
-        unzip -q ${core_path}/tools/dist/arduino-macos.zip
+        #unzip -q ${core_path}/tools/dist/arduino-macos.zip
+        python3 -m zipfile -e  ${core_path}/tools/dist/arduino-macos.zip .
         mv Arduino.app arduino-distrib
         mv arduino-distrib/Contents/Java/* arduino-distrib/.
     else
