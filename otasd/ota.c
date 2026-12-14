@@ -37,7 +37,11 @@
 #define uart_puts(a, b)
 #endif
 
+// Byte access
 uint8_t *__SDPINOUT__ = (uint8_t *)(XIP_BASE + 0x3000 - 0x10 - 0x4);
+// Whole 4 pins in a 32b word
+uint32_t *__SDPINOUT32__ = (uint32_t *)(XIP_BASE + 0x3000 - 0x10 - 0x4);
+
 int _MISO;  // AKA SPI RX  sdpinout[0]
 int _MOSI;  // AKA SPI TX  sdpinout[1]
 int _CS;    //             sdpinout[2]
@@ -101,6 +105,7 @@ void do_ota() {
 
     br = 0;
     uint32_t toWrite = XIP_BASE;
+    int cnt = 0;
     do {
         FRESULT r;
         memset(page, 0xff, 4096);
@@ -108,6 +113,11 @@ void do_ota() {
         if (r) {
             uart_puts(uart0, "\nreaderr\n");
             break;
+        }
+        // Need to patch in the SD pinout on 3rd page if we're already written
+        cnt++;
+        if ((cnt == 3) && *__SDPINOUT32__) {
+            *(uint32_t *)&page[4096 - 0x10 - 0x04] = *((uint32_t *)__SDPINOUT__);
         }
         // Only write pages which differ (i.e. preserve OTA pages unless the OTA shim changes)
         if (memcmp(page, (void*)toWrite, 4096)) {
