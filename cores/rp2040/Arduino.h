@@ -174,7 +174,6 @@ constexpr uint64_t __bitset(const int (&a)[N], size_t i = 0U) {
 #define NOPIN ((pin_size_t) 0xff)
  
 // OTASD adds these macros.  OTW user should not use them
-#define __OTASD
 #ifdef __OTASD
     #define OTASD_SCK(a)  static const uint8_t __otasdsck __attribute__ ((section (".otasdpinsck"))) __attribute__ ((__used__)) = a;
     #define OTASD_MOSI(a) static const uint8_t __otasdmosi __attribute__ ((section (".otasdpinmosi"))) __attribute__ ((__used__)) = a;
