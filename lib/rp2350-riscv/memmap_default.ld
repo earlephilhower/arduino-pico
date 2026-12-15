@@ -52,12 +52,29 @@ SECTIONS
     } > FLASH
 
     .partition : {
-        . = __flash_binary_start + 0x2ff0;
+        . = __flash_binary_start + 0x2fe0;
+        SHORT(2040)
+        SHORT(0)
+        LONG(0)
+        LONG(0)
+        __sck = .;
+        KEEP(*(.otasdpinsck));
+        ASSERT(. - __sck, "ERROR: OTA SD Card Pinout missing OTASD_SCK() definition in sketch");
+        __mosi = .;
+        KEEP(*(.otasdpinmosi));
+        ASSERT(. - __mosi, "ERROR: OTA SD Card Pinout missing OTASD_MOSI() definition in sketch");
+        __miso = .;
+        KEEP(*(.otasdpinmiso));
+        ASSERT(. - __miso, "ERROR: OTA SD Card Pinout missing OTASD_MISO() definition in sketch");
+        __cs = .;
+        KEEP(*(.otasdpincs));
+        ASSERT(. - __cs, "ERROR: OTA SD Card Pinout missing OTASD_CS() definition in sketch");
         LONG(__FS_START__)
         LONG(__FS_END__)
         LONG(__EEPROM_START__)
         LONG(__FLASH_LENGTH__)
     } > FLASH
+    ASSERT(. == __flash_binary_start + 0x3000, "Partition size error")
 
     /* The bootrom will enter the image at the point indicated in your
        IMAGE_DEF, which is usually the reset handler of your vector table.

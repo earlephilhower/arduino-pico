@@ -182,7 +182,7 @@ Read the [Contributing Guide](https://github.com/earlephilhower/arduino-pico/blo
 * Ethernet (Wired WizNet W6300, WizNet W6100, WizNet W5500, WizNet W5100, ENC28J60)
 * HTTP client and server (WebServer)
 * SSL/TLS/HTTPS
-* Over-the-Air (OTA) upgrades
+* Over-the-Air (OTA) upgrades (using LittleFS for SD cards)
 * Filesystems (LittleFS and SD/SDFS)
 * Multicore support (setup1() and loop1())
 * FreeRTOS SMP support

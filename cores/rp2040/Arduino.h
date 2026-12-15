@@ -173,6 +173,14 @@ constexpr uint64_t __bitset(const int (&a)[N], size_t i = 0U) {
 // For peripherals where a pin may be not used
 #define NOPIN ((pin_size_t) 0xff)
 
+// OTASD adds these macros.  OTW user should not use them
+#ifdef __OTASD
+#define OTASD_SCK(a)  static const uint8_t __otasdsck __attribute__ ((section (".otasdpinsck"))) __attribute__ ((__used__)) = a;
+#define OTASD_MOSI(a) static const uint8_t __otasdmosi __attribute__ ((section (".otasdpinmosi"))) __attribute__ ((__used__)) = a;
+#define OTASD_MISO(a) static const uint8_t __otasdmiso __attribute__ ((section (".otasdpinmiso"))) __attribute__ ((__used__)) = a;
+#define OTASD_CS(a)   static const uint8_t __otasdcs __attribute__ ((section (".otasdpincs"))) __attribute__ ((__used__)) = a;
+#endif
+
 #ifdef __cplusplus
 using namespace arduino;
 #endif
