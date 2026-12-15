@@ -17,6 +17,29 @@ All pull requests have to pass a set of Continuous Integration (CI) checks
 which help make sure the code compiles under different configurations and has
 no spelling or style errors.
 
+AI Generated Pull Requests
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+I personally don't use AI for coding because I do this as a hobby for the
+challenge, but if you want to use AI to generate pull requests, you're
+welcome to do so.
+
+However, when you submit a pull request it is **you**, the human, who is
+responsible for it.  So, if you use AI, please ensure you:
+
+* Actually test the pull request on real hardware yourself unless it's
+  trivial (i.e. correcting a README file, buffer off-by-one)
+* Read and understand the changes AI has suggested, and do your best to
+  sanity-check them.  If you can't understand it, you shouldn't expect
+  anyone else to.
+* Follow-up if a review comes back asking for changes.  "Drive-by" PRs
+  don't help anyone.  AI PRs that are abandoned will be unceremoniously closed.
+* Brevity is not only the soul of wit, it's also a virtue.  AI PRs
+  often produce a wall of text with a low information density (and tenuous
+  relation to reality). Please either have your prompts give condensed output,
+  or condense the output yourself.  Short and sweet makes it easier for
+  everyone.
+
 Tips for a Good Pull Request (PR)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
