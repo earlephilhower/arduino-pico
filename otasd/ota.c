@@ -81,7 +81,6 @@ void do_ota() {
 #else
     const int chipid = 2350;
 #endif
-    (void)chipid;
     if ((br != 4096) || (*((uint16_t *)(&page[0xfe0])) != chipid)) {
         uart_puts(uart0, "\nwrongarch\n");
         return;
@@ -165,7 +164,6 @@ int main(int a, char **b) {
     // if we arrive here, it looks like we have an OTA command in the LittleFS
     do_ota();
 
-    //for (volatile int i=0; i<10000000; i++) {/*noop*/ };
     // We use PIO0, clear it all
     reset_block_num(RESET_PIO0);
     // We also use GPIOs
