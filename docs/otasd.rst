@@ -85,7 +85,7 @@ Selecting SD OTA Bootloader
 In the Arduino IDE simply choose the ``Tools->OTA Location->SD Card`` menu item and rebuild your
 updated sketch and upload using traditional methods.
 
-For Platform.IO add the following code to your INI file 
+For Platform.IO add the following code to your INI file
 
 .. code:: ini
 
@@ -106,7 +106,7 @@ rename the file, the OTA bootloader will not find it and your update will fail.
 Safely eject the SD card and then install it in your device.  Reboot the device, either by removing
 power, using a ``RESET`` button, or through ``rp2040.reboot()`` in your application.
 
-The OTA will attempt to mount the card and open ``firmware.bin``.  If that's successful 
+The OTA will attempt to mount the card and open ``firmware.bin``.  If that's successful
 it will verify that the BIN is for the
 current CPU (RP2040 or RP2350).  If it isn't, or you mistakenly placed some other file (i.e. the ELF
 or UF2 file), the file will be ignored and boot will continue without update.

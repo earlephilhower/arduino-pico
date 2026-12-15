@@ -352,7 +352,7 @@ DSTATUS disk_initialize (
   if (Stat & STA_NODISK) return Stat; /* No card in the socket */
 
   power_on();
-  
+ 
   FCLK_SLOW();
   for (n = 10; n; n--) xchg_spi(0xFF);  /* 80 dummy clocks */
 
@@ -509,7 +509,7 @@ DRESULT disk_ioctl (
         if ((csd[0] >> 6) == 1) { /* SDv2? */
           csz = csd[9] + ((WORD)csd[8] << 8) + ((DWORD)(csd[7] & 63) << 16) + 1;
           *(LBA_t*)buff = csz << 10;
-        } 
+        }
 #if 0
         else {          /* SDv1 or MMCv3 */
           n = (csd[5] & 15) + ((csd[10] & 128) >> 7) + ((csd[9] & 3) << 1) + 2;

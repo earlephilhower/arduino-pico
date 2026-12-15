@@ -419,8 +419,6 @@ FreeRTOS support can be activated by adding
 
 to the ``platformio.ini``.
 
-
- 
 OTA using SD Card
 -----------------
 
@@ -433,7 +431,6 @@ OTA-over-SD can be activated by adding
 
 to the ``platformio.ini``.
 
- 
 Selecting a different core version
 ----------------------------------
 
