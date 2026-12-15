@@ -313,9 +313,9 @@ extern "C" int __wrap_atexit(void (*function)(void)) {
 
 // OTA SD defines for the partition table when not using OTASD, just set to 0
 #ifndef __OTASD
-static const uint8_t __otasdsck __attribute__ ((section (".otasdpinsck"))) __attribute__ ((__used__)) = 0;
-static const uint8_t __otasdmosi __attribute__ ((section (".otasdpinmosi"))) __attribute__ ((__used__)) = 0;
-static const uint8_t __otasdmiso __attribute__ ((section (".otasdpinmiso"))) __attribute__ ((__used__)) = 0;
-static const uint8_t __otasdcs __attribute__ ((section (".otasdpincs"))) __attribute__ ((__used__)) = 0;
+static const uint8_t __otasdsck __attribute__((section(".otasdpinsck"))) __attribute__((__used__)) = 0;
+static const uint8_t __otasdmosi __attribute__((section(".otasdpinmosi"))) __attribute__((__used__)) = 0;
+static const uint8_t __otasdmiso __attribute__((section(".otasdpinmiso"))) __attribute__((__used__)) = 0;
+static const uint8_t __otasdcs __attribute__((section(".otasdpincs"))) __attribute__((__used__)) = 0;
 #endif
 
