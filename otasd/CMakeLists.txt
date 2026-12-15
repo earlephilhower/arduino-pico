@@ -50,7 +50,6 @@ add_executable(otasd
         diskio.c
         ff.c
         ffsystem.c
-        ffunicode.c
 )
 pico_add_extra_outputs(otasd)
 pico_enable_stdio_usb(otasd 0)
