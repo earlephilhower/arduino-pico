@@ -13,10 +13,11 @@
 
 //#include <SPI.h>
 //#include <SoftwareSPI.h>
-static const int _MISO = 12;  // AKA SPI RX
-static const int _MOSI = 11;  // AKA SPI TX
-static const int _CS = 13;
-static const int _SCK = 10;
+#include <stdint.h>
+static uint8_t _MISO;
+static uint8_t _MOSI;
+static uint8_t _CS;
+static uint8_t _SCK;
 //extern SoftwareSPI softSPI; //(_SCK, _MISO, _MOSI); //, _CS);
 //#define softSPI SPI1
 
@@ -73,7 +74,8 @@ static UINT CardType;
 
 uint8_t allff[512];
 
-#include "spi.pio.h"
+#define __OTA__
+#include "../libraries/SoftwareSPI/src/spi.pio.h"
 /*-----------------------------------------------------------------------*/
 /* Interface Controls (Platform dependent)                               */
 /*-----------------------------------------------------------------------*/
@@ -90,6 +92,17 @@ void spi_setup() {
   pio_spi_init(pio0, 0, offset, 8, 35 /*divider / 4.0f*/, false, false, _SCK, _MOSI, _MISO);
   // _MISO needs a pullup...in case there's none on the board
   gpio_pull_up(_MISO);
+
+
+
+  //digitalWrite(_CS,HIGH);
+  gpio_put(_CS, 1);
+
+  //pinMode(_CS, OUTPUT);
+  gpio_set_function(_CS, GPIO_FUNC_SIO);
+  gpio_set_drive_strength(_CS, GPIO_DRIVE_STRENGTH_4MA);
+  gpio_set_dir(_CS, true);
+
 }
 #include <string.h>
 static void power_on (void)
@@ -347,6 +360,15 @@ DSTATUS disk_initialize (
 {
   BYTE n, /*cmd,*/ ty, ocr[4];
 
+    uint8_t *__SDPINOUT__ = (uint8_t *)(XIP_BASE + 0x3000 - 0x10 - 0x4);
+    _SCK = __SDPINOUT__[0];
+    _MOSI = __SDPINOUT__[1];
+    _MISO = __SDPINOUT__[2];
+    _CS = __SDPINOUT__[3];
+    if ((_MISO == _MOSI) || (_MISO == _CS) || (_MISO == _SCK) || (_MOSI == _CS) || (_MOSI == _SCK) || (_CS == _SCK) ||
+        (_MISO > 47) || (_MOSI > 47) || (_CS > 47) || (_SCK > 47)) {
+        return STA_NOINIT; // Illegal pins
+    }
 
   if (pdrv != 0) return STA_NOINIT; /* Supports only single drive */
   if (Stat & STA_NODISK) return Stat; /* No card in the socket */

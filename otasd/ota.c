@@ -37,8 +37,6 @@
 #define uart_puts(a, b)
 #endif
 
-uint8_t **__FS_START__ = (uint8_t **)(XIP_BASE + 0x3000 - 0x10 + 0x0);
-uint8_t **__FS_END__   = (uint8_t **)(XIP_BASE + 0x3000 - 0x10 + 0x4);
 
 void dumphex(uint32_t x) {
 #ifndef DEBUG
@@ -67,6 +65,34 @@ void do_ota() {
         return;
     }
     UINT br = 0;
+
+    // Check it's for this chip, skip 1st 2 pages and check 3rd.  Don't call seek to avoid linking in add'l code
+    if (f_read(&fil, page, 4096, &br)) {
+        return;
+    }
+    if ((br != 4096) || f_read(&fil, page, 4096, &br)) {
+        return;
+    }
+    if ((br != 4096) || f_read(&fil, page, 4096, &br)) {
+        return;
+    }
+#ifdef PICO_RP2040
+    const int chipid = 2040;
+#else
+    const int chipid = 2350;
+#endif
+    (void)chipid;
+    if ((br != 4096) || (*((uint16_t *)(&page[0xfe0])) != chipid)) {
+        uart_puts(uart0, "\nwrongarch\n");
+        return;
+    }
+    f_close(&fil);
+
+    if (f_open(&fil, "firmware.bin", FA_READ)) {
+        uart_puts(uart0, "\nno new fw\n");
+        return;
+    }
+    
     uint32_t toWrite = XIP_BASE;
     do {
         FRESULT r;
@@ -138,7 +164,8 @@ int main(int a, char **b) {
 
     // if we arrive here, it looks like we have an OTA command in the LittleFS
     do_ota();
-    for (volatile int i=0; i<10000000; i++) {/*noop*/ };
+
+    //for (volatile int i=0; i<10000000; i++) {/*noop*/ };
     // We use PIO0, clear it all
     reset_block_num(RESET_PIO0);
     // We also use GPIOs
@@ -179,9 +206,10 @@ void __wrap_hard_assertion_failure() {
     while (1) continue;
 }
 
-#ifndef PICO_RP2040
-#undef memset
-void *my_memset(void *s, int c, size_t n) {
+
+// The RISC-V code is enormous, so we provide minimalistic versions to fit in 12K
+#ifndef __arm__
+void *__wrap_memset(void *s, int c, size_t n) {
     uint8_t *p = (uint8_t *)s;
     for (size_t i = 0; i < n; i++) {
         p[i] = c;
@@ -189,13 +217,29 @@ void *my_memset(void *s, int c, size_t n) {
     return s;
 }
 
-#undef memcpy
-void *my_memcpy(void *dest, const void *src, size_t n) {
+void *__wrap_memcpy(void *dest, const void *src, size_t n) {
     uint8_t *s = (uint8_t *)src;
     uint8_t *d = (uint8_t *)dest;
     for (size_t i = 0; i < n; i++) {
         d[i] = s[i];
     }
     return dest;;
+}
+
+char *__wrap_strchr(const char *s, int c) {
+    do {
+        if (*s == (char)c)
+            return (char *)s;
+    } while (*s++);
+    return 0; // or NULL
+}
+
+int __wrap_memcmp(const void *s1, const void *s2, size_t n) {
+    const unsigned char *p1 = s1, *p2 = s2;
+    while (n--) {
+        if (*p1 != *p2) return *p1 - *p2;
+        p1++; p2++;
+    }
+    return 0;
 }
 #endif
