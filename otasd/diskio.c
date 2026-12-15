@@ -137,7 +137,6 @@ static BYTE xchg_spi (BYTE dat)
   uint8_t ret;
   spi_write_read((uint8_t*)&dat, &ret, 1);
   return ret;
-  //return softSPI.transfer(dat);
 }
 
 
@@ -147,7 +146,6 @@ static void xmit_spi_multi (
   UINT cnt      /* Number of bytes to send */
 )
 {
-  //softSPI.transfer(buff, nullptr, cnt);
   spi_write_read((uint8_t*)buff, NULL, cnt);
 }
 
@@ -158,7 +156,6 @@ static void rcvr_spi_multi (
   UINT cnt    /* Number of bytes to receive */
 )
 {
-  //softSPI.transfer(allff, buff, cnt);
   spi_write_read((uint8_t*)allff, (uint8_t*)buff, cnt);
 }
 
@@ -173,7 +170,7 @@ static int wait_ready (void)
   BYTE d;
   uint32_t start = time_us_32();
   do {
-    spi_write_read(allff, (uint8_t *)&d, 1); //d = softSPI.transfer(0xff);
+    spi_write_read(allff, (uint8_t *)&d, 1);
   } while ((d != 0xff) && (time_us_32() - start < 500*1000));
   return (d == 0xFF) ? 1 : 0;
 }
@@ -354,17 +351,8 @@ DSTATUS disk_initialize (
   if (pdrv != 0) return STA_NOINIT; /* Supports only single drive */
   if (Stat & STA_NODISK) return Stat; /* No card in the socket */
 
-  power_on(); //softSPI.begin(false);
+  power_on();
   
-  //digitalWrite(_CS,HIGH);
-  gpio_put(_CS, 1);
-
-  //pinMode(_CS, OUTPUT);
-  gpio_set_function(_CS, GPIO_FUNC_SIO);
-  gpio_set_drive_strength(_CS, GPIO_DRIVE_STRENGTH_4MA);
-  gpio_set_dir(_CS, true);
-
-  //power_on();             /* Initialize memory card interface */
   FCLK_SLOW();
   for (n = 10; n; n--) xchg_spi(0xFF);  /* 80 dummy clocks */
 
