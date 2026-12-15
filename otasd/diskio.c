@@ -11,21 +11,21 @@
   /
   /-------------------------------------------------------------------------*/
 
-//#include <SPI.h>
-//#include <SoftwareSPI.h>
 #include <stdint.h>
-static uint8_t _MISO;
-static uint8_t _MOSI;
-static uint8_t _CS;
-static uint8_t _SCK;
-//extern SoftwareSPI softSPI; //(_SCK, _MISO, _MOSI); //, _CS);
-//#define softSPI SPI1
-
+#include <string.h>
 #include <pico/stdlib.h>
+#include <hardware/uart.h>
+#define __OTA__
+#include "../libraries/SoftwareSPI/src/spi.pio.h"
 
 #include "ff.h"
 #include "diskio.h"
 
+// SD interface pins from flash
+static uint8_t _MISO;
+static uint8_t _MOSI;
+static uint8_t _CS;
+static uint8_t _SCK;
 
 /* MMC/SDC socket controls  (Platform dependent) */
 #define CS_LOW()    gpio_put(_CS, 0); //digitalWrite(_CS, LOW); //_LATB15 = 0 /* MMC CS = L */
@@ -68,55 +68,36 @@ static uint8_t _SCK;
 
 static volatile DSTATUS Stat = STA_NOINIT;  /* Disk status */
 
-//static volatile UINT Timer1, Timer2;    /* 1000Hz decrement timer */
-
 static UINT CardType;
 
 uint8_t allff[512];
 
-#define __OTA__
-#include "../libraries/SoftwareSPI/src/spi.pio.h"
 /*-----------------------------------------------------------------------*/
 /* Interface Controls (Platform dependent)                               */
 /*-----------------------------------------------------------------------*/
 /* When the target system does not support socket power control, there   */
 /* is nothing to do in these functions.                                  */
-//bool spisetup = false;
-#include <hardware/uart.h>
 
 
-void spi_setup() {
-  //spisetup=true;
-  uint offset = pio_add_program(pio0, &spi_cpha0_program);
-  //float divider = (float)((150000000.0+133000000.0)/2.0) / 1000000.0f;
-  pio_spi_init(pio0, 0, offset, 8, 35 /*divider / 4.0f*/, false, false, _SCK, _MOSI, _MISO);
-  // _MISO needs a pullup...in case there's none on the board
-  gpio_pull_up(_MISO);
-
-
-
-  //digitalWrite(_CS,HIGH);
-  gpio_put(_CS, 1);
-
-  //pinMode(_CS, OUTPUT);
-  gpio_set_function(_CS, GPIO_FUNC_SIO);
-  gpio_set_drive_strength(_CS, GPIO_DRIVE_STRENGTH_4MA);
-  gpio_set_dir(_CS, true);
-
-}
-#include <string.h>
 static void power_on (void)
 {
-//  softSPI.begin(true);
-//  if (!spisetup) {
-    spi_setup();
+    uint offset = pio_add_program(pio0, &spi_cpha0_program);
+    pio_spi_init(pio0, 0, offset, 8, 35 /*divider / 4.0f*/, false, false, _SCK, _MOSI, _MISO);
+    // _MISO needs a pullup...in case there's none on the board
+    gpio_pull_up(_MISO);
+
+    // CS is negative logic, drive it high to deassert
+    gpio_put(_CS, 1);
+    gpio_set_function(_CS, GPIO_FUNC_SIO);
+    gpio_set_drive_strength(_CS, GPIO_DRIVE_STRENGTH_4MA);
+    gpio_set_dir(_CS, true);
+
+    // Set up the 0xff temp buffer for transmission
     memset(allff, 0xff, 512);
-//  }
 }
 
 static void power_off (void)
 {
-  //softSPI.end();
 }
 
 
@@ -608,12 +589,13 @@ DRESULT disk_ioctl (
         if (rcvr_datablock((BYTE *)buff, 64)) res = RES_OK;
       }
       break;
+
+    case CTRL_POWER_OFF : /* Power off */
+       power_off();
+        Stat |= STA_NOINIT;
+        res = RES_OK;
+    break;
 #endif
-    //  case CTRL_POWER_OFF : /* Power off */
-    //power_off();
-    //    Stat |= STA_NOINIT;
-    //    res = RES_OK;
-    //break;
 
     default:
       res = RES_PARERR;

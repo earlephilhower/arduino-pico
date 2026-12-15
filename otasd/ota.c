@@ -56,12 +56,12 @@ uint8_t page[4096]; // Temp read page
 void do_ota() {
     FATFS fs;
     if (f_mount(&fs, "", 1)) {
-        uart_puts(uart0, "\nsd not mounted\n");
+        uart_puts(uart0, "\nnotmounted\n");
         return;
     }
     FIL fil;
     if (f_open(&fil, "firmware.bin", FA_READ)) {
-        uart_puts(uart0, "\nno new fw\n");
+        uart_puts(uart0, "\nnonewfw\n");
         return;
     }
     UINT br = 0;
@@ -89,7 +89,7 @@ void do_ota() {
     f_close(&fil);
 
     if (f_open(&fil, "firmware.bin", FA_READ)) {
-        uart_puts(uart0, "\nno new fw\n");
+        uart_puts(uart0, "\nnonewfw\n");
         return;
     }
     
@@ -104,13 +104,13 @@ void do_ota() {
         }
         // Only write pages which differ (i.e. preserve OTA pages unless the OTA shim changes)
         if (memcmp(page, (void*)toWrite, 4096)) {
-//            uart_puts(uart0, "writing\n");
+            uart_puts(uart0, "\nwriting\n");
             int save = save_and_disable_interrupts();
             flash_range_erase((intptr_t)toWrite - XIP_BASE, 4096);
             flash_range_program((intptr_t)toWrite - XIP_BASE, (const uint8_t *)page, 4096);
             restore_interrupts(save);
         } else {
-//            uart_puts(uart0, "identical to flash, skipping\n");
+            uart_puts(uart0, "\nidentical\n");
         }
         toWrite += 4096;
     } while (br);
@@ -178,6 +178,7 @@ int main(int a, char **b) {
 
     // fallback to normal boot if do_ota() failed, e.g. due to CRC failure or corruption
     boot_normal();
+    __builtin_unreachable();
 }
 #pragma GCC pop_options
 
