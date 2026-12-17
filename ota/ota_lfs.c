@@ -18,7 +18,6 @@
 */
 
 #include "ota_lfs.h"
-#include "ota_command.h"
 #include "hardware/sync.h"
 #include "hardware/flash.h"
 
