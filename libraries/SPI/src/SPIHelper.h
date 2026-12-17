@@ -142,14 +142,15 @@ public:
         }
         noInterrupts(); // Avoid race condition so the GPIO IRQs won't come back until all state is restored
         DEBUGSPI("SPI::endTransaction()");
-        // Re-enable IRQs
+        // Restore the enable bits that maskInterrupts() saved and cleared. Don't use gpio_set_irq_enabled():
+        // it would discard any edge that arrived during the transaction, so that edge's handler would never run.
+        io_bank0_irq_ctrl_hw_t *irq_ctrl_base = get_core_num() ? &iobank0_hw->proc1_irq_ctrl : &iobank0_hw->proc0_irq_ctrl;
         for (auto entry : _usingIRQs) {
             int gpio = entry.first;
-            int mode = entry.second;
-            gpio_set_irq_enabled(gpio, mode, true);
+            uint32_t savedEnables = entry.second;
+            io_rw_32 *en_reg = &irq_ctrl_base->inte[gpio / 8];
+            (*en_reg) |= savedEnables << (4 * (gpio % 8));
         }
-        io_bank0_irq_ctrl_hw_t *irq_ctrl_base = get_core_num() ? &iobank0_hw->proc1_irq_ctrl : &iobank0_hw->proc0_irq_ctrl;
-        (void) irq_ctrl_base;
         DEBUGSPI("SPI: IRQ masks = %08x %08x %08x %08x %08x %08x", (unsigned)irq_ctrl_base->inte[0], (unsigned)irq_ctrl_base->inte[1],
                  (unsigned)irq_ctrl_base->inte[2], (unsigned)irq_ctrl_base->inte[3], (GPIOIRQREGS > 4) ? (unsigned)irq_ctrl_base->inte[4] : 0,
                  (GPIOIRQREGS > 5) ? (unsigned)irq_ctrl_base->inte[5] : 0);
