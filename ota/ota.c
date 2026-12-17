@@ -29,7 +29,7 @@
 #include <hardware/uart.h>
 #include <hardware/watchdog.h>
 #include "ota_lfs.h"
-#include "ota_command.h"
+#include "../include/ota_command.h"
 
 //#define DEBUG 1
 

@@ -20,7 +20,7 @@
 #pragma once
 
 #include <LittleFS.h>
-#include <pico_base/pico/ota_command.h>
+#include <ota_command.h>
 #include <hardware/resets.h>
 
 extern uint8_t _FS_start;
