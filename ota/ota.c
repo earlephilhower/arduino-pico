@@ -155,10 +155,11 @@ void do_ota() {
                     // Only write pages which differ (i.e. preserve OTA pages unless the OTA shim changes)
                     if (memcmp(p, (void*)toWrite, 4096)) {
                         uart_puts(uart0, "writing\n");
-                        int save = save_and_disable_interrupts();
+                        // No work in other core and all this OTA is in flash, no need to disable IRQs
+                        //int save = save_and_disable_interrupts();
                         flash_range_erase((intptr_t)toWrite - XIP_BASE, 4096);
                         flash_range_program((intptr_t)toWrite - XIP_BASE, (const uint8_t *)p, 4096);
-                        restore_interrupts(save);
+                        //restore_interrupts(save);
                     } else {
                         uart_puts(uart0, "identical to flash, skipping\n");
                     }

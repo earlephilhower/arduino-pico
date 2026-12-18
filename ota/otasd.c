@@ -51,7 +51,7 @@ void dumphex(uint32_t x) {
 #endif
 }
 
-uint8_t page[4096]; // Temp read page
+uint8_t page[12 * 1024]; // Temp read page + space for OTA bootload check
 
 void do_ota() {
     FATFS fs;
@@ -59,21 +59,18 @@ void do_ota() {
         uart_puts(uart0, "\nnotmounted\n");
         return;
     }
-    FIL fil;
-    if (f_open(&fil, "firmware.bin", FA_READ)) {
+    FIL ota;
+    if (f_open(&ota, "firmware.bin", FA_READ)) {
         uart_puts(uart0, "\nnonewfw\n");
         return;
     }
     UINT br = 0;
 
-    // Check it's for this chip, skip 1st 2 pages and check 3rd.  Don't call seek to avoid linking in add'l code
-    if (f_read(&fil, page, 4096, &br)) {
+    // Check firmware.bin is for this chip
+    if (f_read(&ota, page, 12 * 1024, &br)) {
         return;
     }
-    if ((br != 4096) || f_read(&fil, page, 4096, &br)) {
-        return;
-    }
-    if ((br != 4096) || f_read(&fil, page, 4096, &br)) {
+    if (br != 12 * 1024) {
         return;
     }
 #ifdef PICO_RP2040
@@ -81,12 +78,14 @@ void do_ota() {
 #else
     const int chipid = 2350;
 #endif
-    if ((br != 4096) || (*((uint16_t *)(&page[0xfe0])) != chipid)) {
+    if (*((uint16_t *)(&page[0x2fe0])) != chipid) {
         uart_puts(uart0, "\nwrongarch\n");
         return;
     }
-    f_close(&fil);
+    // No need to close, it's RO and we're going to reset anyway
+    //f_close(&ota);
 
+    FIL fil;
     if (f_open(&fil, "firmware.bin", FA_READ)) {
         uart_puts(uart0, "\nnonewfw\n");
         return;
@@ -104,16 +103,19 @@ void do_ota() {
         // Only write pages which differ (i.e. preserve OTA pages unless the OTA shim changes)
         if (memcmp(page, (void*)toWrite, 4096)) {
             uart_puts(uart0, "\nwriting\n");
-            int save = save_and_disable_interrupts();
+            // No work in other core and all this OTA is in flash, no need to disable IRQs
+            //int save = save_and_disable_interrupts();
             flash_range_erase((intptr_t)toWrite - XIP_BASE, 4096);
             flash_range_program((intptr_t)toWrite - XIP_BASE, (const uint8_t *)page, 4096);
-            restore_interrupts(save);
+            //restore_interrupts(save);
         } else {
             uart_puts(uart0, "\nidentical\n");
         }
         toWrite += 4096;
     } while (br);
-    f_close(&fil);
+    // No need to close before rename, we're not going to use this again and it's RO anyway
+    //f_close(&fil);
+
     uart_puts(uart0, "\ncompleted\n");
     f_unlink("firmware.old");
     f_rename("firmware.cur", "firmware.old");
@@ -124,6 +126,8 @@ void do_ota() {
     while (true) {
         tight_loop_contents();
     }
+
+    __builtin_unreachable();
 }
 
 #pragma GCC push_options
