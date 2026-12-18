@@ -21,7 +21,7 @@
 
 #include <stdint.h>
 #include <stdbool.h>
-#include "ota_command.h"
+#include "../include/ota_command.h"
 
 bool lfsMount(uint8_t *start, uint32_t blockSize, uint32_t size);
 bool lfsOpen(const char *filename);
