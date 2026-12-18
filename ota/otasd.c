@@ -28,7 +28,7 @@
 #include <hardware/gpio.h>
 #include <hardware/uart.h>
 #include <hardware/watchdog.h>
-#include "ff.h"
+#include "fatfs/ff.h"
 
 //#define DEBUG 1
 
@@ -51,7 +51,7 @@ void dumphex(uint32_t x) {
 #endif
 }
 
-uint8_t page[4096]; // Temp read page
+uint8_t page[12 * 1024]; // Temp read page + space for OTA bootload check
 
 void do_ota() {
     FATFS fs;
@@ -59,21 +59,18 @@ void do_ota() {
         uart_puts(uart0, "\nnotmounted\n");
         return;
     }
-    FIL fil;
-    if (f_open(&fil, "firmware.bin", FA_READ)) {
+    FIL ota;
+    if (f_open(&ota, "firmware.bin", FA_READ)) {
         uart_puts(uart0, "\nnonewfw\n");
         return;
     }
     UINT br = 0;
 
-    // Check it's for this chip, skip 1st 2 pages and check 3rd.  Don't call seek to avoid linking in add'l code
-    if (f_read(&fil, page, 4096, &br)) {
+    // Check firmware.bin is for this chip
+    if (f_read(&ota, page, 12 * 1024, &br)) {
         return;
     }
-    if ((br != 4096) || f_read(&fil, page, 4096, &br)) {
-        return;
-    }
-    if ((br != 4096) || f_read(&fil, page, 4096, &br)) {
+    if (br != 12 * 1024) {
         return;
     }
 #ifdef PICO_RP2040
@@ -81,12 +78,14 @@ void do_ota() {
 #else
     const int chipid = 2350;
 #endif
-    if ((br != 4096) || (*((uint16_t *)(&page[0xfe0])) != chipid)) {
+    if (*((uint16_t *)(&page[0x2fe0])) != chipid) {
         uart_puts(uart0, "\nwrongarch\n");
         return;
     }
-    f_close(&fil);
+    // No need to close, it's RO and we're going to reset anyway
+    //f_close(&ota);
 
+    FIL fil;
     if (f_open(&fil, "firmware.bin", FA_READ)) {
         uart_puts(uart0, "\nnonewfw\n");
         return;
@@ -104,16 +103,19 @@ void do_ota() {
         // Only write pages which differ (i.e. preserve OTA pages unless the OTA shim changes)
         if (memcmp(page, (void*)toWrite, 4096)) {
             uart_puts(uart0, "\nwriting\n");
-            int save = save_and_disable_interrupts();
+            // No work in other core and all this OTA is in flash, no need to disable IRQs
+            //int save = save_and_disable_interrupts();
             flash_range_erase((intptr_t)toWrite - XIP_BASE, 4096);
             flash_range_program((intptr_t)toWrite - XIP_BASE, (const uint8_t *)page, 4096);
-            restore_interrupts(save);
+            //restore_interrupts(save);
         } else {
             uart_puts(uart0, "\nidentical\n");
         }
         toWrite += 4096;
     } while (br);
-    f_close(&fil);
+    // No need to close before rename, we're not going to use this again and it's RO anyway
+    //f_close(&fil);
+
     uart_puts(uart0, "\ncompleted\n");
     f_unlink("firmware.old");
     f_rename("firmware.cur", "firmware.old");
@@ -124,6 +126,8 @@ void do_ota() {
     while (true) {
         tight_loop_contents();
     }
+
+    __builtin_unreachable();
 }
 
 #pragma GCC push_options
@@ -179,66 +183,3 @@ int main(int a, char **b) {
     __builtin_unreachable();
 }
 #pragma GCC pop_options
-
-// Clear out some unwanted extra code
-int __wrap_atexit(void (*function)(void)) {
-    (void) function;
-    return 0;
-}
-
-// Clear out some unwanted extra code
-void __wrap_exit(int status) {
-    (void) status;
-    while (1) continue;
-}
-
-void __wrap_panic(const char *x) {
-    (void) x;
-    while (1) continue;
-}
-
-void __wrap_panic_unsupported() {
-    while (1) continue;
-}
-
-void __wrap_hard_assertion_failure() {
-    while (1) continue;
-}
-
-
-// The RISC-V code is enormous, so we provide minimalistic versions to fit in 12K
-#ifndef __arm__
-void *__wrap_memset(void *s, int c, size_t n) {
-    uint8_t *p = (uint8_t *)s;
-    for (size_t i = 0; i < n; i++) {
-        p[i] = c;
-    }
-    return s;
-}
-
-void *__wrap_memcpy(void *dest, const void *src, size_t n) {
-    uint8_t *s = (uint8_t *)src;
-    uint8_t *d = (uint8_t *)dest;
-    for (size_t i = 0; i < n; i++) {
-        d[i] = s[i];
-    }
-    return dest;;
-}
-
-char *__wrap_strchr(const char *s, int c) {
-    do {
-        if (*s == (char)c)
-            return (char *)s;
-    } while (*s++);
-    return 0; // or NULL
-}
-
-int __wrap_memcmp(const void *s1, const void *s2, size_t n) {
-    const unsigned char *p1 = s1, *p2 = s2;
-    while (n--) {
-        if (*p1 != *p2) return *p1 - *p2;
-        p1++; p2++;
-    }
-    return 0;
-}
-#endif
