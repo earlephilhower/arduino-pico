@@ -241,28 +241,3 @@ int main(int a, char **b) {
     boot_normal();
 }
 #pragma GCC pop_options
-
-// Clear out some unwanted extra code
-int __wrap_atexit(void (*function)(void)) {
-    (void) function;
-    return 0;
-}
-
-// Clear out some unwanted extra code
-void __wrap_exit(int status) {
-    (void) status;
-    while (1) continue;
-}
-
-void __wrap_panic(const char *x) {
-    (void) x;
-    while (1) continue;
-}
-
-void __wrap_panic_unsupported() {
-    while (1) continue;
-}
-
-void __wrap_hard_assertion_failure() {
-    while (1) continue;
-}
