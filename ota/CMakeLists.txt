@@ -90,8 +90,8 @@ foreach(TARGET ota otasd)
         LFS_NO_ASSERT=1
         LFS_NO_MALLOC=1
         PICO_PANIC_FUNCTION=
-        PICO_TIME_DEFAULT_ALARM_POOL_DISABLED=1
         PICO_NO_BINARY_INFO=1
+        PICO_TIME_DEFAULT_ALARM_POOL_DISABLED=1
     )
 
     target_compile_options(${TARGET} PUBLIC
