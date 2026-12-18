@@ -66,6 +66,35 @@ WiFi is not needed (a sleep of more than about 10 seconds, see below) power the 
 * Pico 2 W board current at 3.7 V: connected and in ``LowPower.sleepFor()`` about 51 mA, chip powered off about 4.4 mA
   (the RP2350's own sleep floor; 3.6 mA in ``dormantFor``).  See the ``WiFiPowerOffSleep`` example.
 
+The WiFi Chip Uses a PIO State Machine (Pico W / Pico 2 W)
+----------------------------------------------------------
+
+The CYW43 chip is connected through a PIO-based SPI bus.  The SDK's driver claims **one PIO state machine**, loads a 6-instruction
+program and claims **two DMA channels** for it.  Measured on a Pico 2 W:
+
+* It happens when the chip is first powered up, not at boot and not by ``WiFi.mode()``: the first ``WiFi.begin()`` or
+  ``WiFi.scanNetworks()`` does it, and so does the first ``digitalWrite()`` of ``LED_BUILTIN`` (the LED is on the chip).  ``WiFi.end()`` and
+  ``WiFi.disconnect()`` keep the chip powered, so they keep the state machine.
+* The driver looks for a free state machine from the highest PIO down: **PIO2 on the RP2350, PIO1 on the RP2040** (from the SDK source, not
+  measured on an RP2040).  The core's own PIO users (``SerialPIO``, ``Servo``, I2S, ``tone()``) take their first state machine the same
+  way, so on a Pico 2 W the first of them joins the WiFi chip on PIO2 (measured with ``tone()``).
+* ``WiFi.powerOff()`` gives the state machine, the program and both DMA channels back.  ``WiFi.powerOn()`` claims them again, on whichever PIO has a free
+  state machine at that moment.
+* The SDK has no setting for the PIO number.  To keep the chip off a PIO that a library needs whole (for example one that claims all four
+  state machines of a PIO, such as a CAN controller), start that library first, while the chip is off or not yet started: the driver then takes a state machine on
+  a PIO that still has one.  Measured on a Pico 2 W: with PIO2 fully claimed the chip came up on PIO1, with PIO1 and PIO2 both claimed
+  it came up on PIO0, joined the network and scanned normally.
+* The RP2350 has 12 state machines in 3 PIOs, so with the chip on at most two PIOs are free for libraries that need all four state machines.
+  If no state machine is free at all, ``WiFi.powerOn()`` still returns ``true`` and ``WiFi.isPoweredOn()`` is ``true``, but the chip never
+  answers (a scan finds no networks): always leave one state machine free for the chip.
+
+.. code:: cpp
+
+    WiFi.powerOff();          // releases the chip's state machine (not needed if WiFi was never started)
+    myCan1.begin();           // libraries that claim all four state machines of a PIO
+    myCan2.begin();
+    WiFi.powerOn();           // the chip takes a state machine on the PIO that is left (PIO0)
+
 Important Information
 ---------------------
 
