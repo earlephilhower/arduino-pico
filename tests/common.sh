@@ -224,8 +224,8 @@ function install_ide()
     elif [ "$MACOSX" = "1" ]; then
         # Hack to place arduino-builder in the same spot as sane OSes
         test -r ${core_path}/tools/dist/arduino-macos.zip || wget -q -O ${core_path}/tools/dist/arduino-macos.zip "${ideurl}-macosx.zip"
-        #unzip -q ${core_path}/tools/dist/arduino-macos.zip
-        python3 -m zipfile -e  ${core_path}/tools/dist/arduino-macos.zip .
+        unzip -q ${core_path}/tools/dist/arduino-macos.zip
+        #python3 -m zipfile -e  ${core_path}/tools/dist/arduino-macos.zip .
         mv Arduino.app arduino-distrib
         mv arduino-distrib/Contents/Java/* arduino-distrib/.
     else
