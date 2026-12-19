@@ -131,11 +131,19 @@ void SoftwareSPI::transfer(const void *csrc, void *cdest, size_t count) {
 
     while (txleft || rxleft) {
         while (txleft && !pio_sm_is_tx_fifo_full(_pio, _sm)) {
-            *txfifo = *src++;
+            if (src) {
+                *txfifo = *src++;
+            } else {
+                *txfifo = 0xff;
+            }
             txleft--;
         }
         while (rxleft && !pio_sm_is_rx_fifo_empty(_pio, _sm)) {
-            *dest++ = *rxfifo;
+            if (dest) {
+                *dest++ = *rxfifo;
+            } else {
+                (void)*rxfifo;
+            }
             rxleft--;
         }
     }
