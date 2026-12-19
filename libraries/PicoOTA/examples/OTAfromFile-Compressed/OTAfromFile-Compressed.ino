@@ -1,4 +1,4 @@
-// This example overwrites itself with a serial blinker sketch using OTA that 
+// This example overwrites itself with a serial blinker sketch using OTA that
 // has been compressed with GZIP
 // In general, you will get a file from the Internet, over a serial port, etc.
 // and not include it in a header like we do here for simplicity.
