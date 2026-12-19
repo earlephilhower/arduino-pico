@@ -16,8 +16,11 @@ extern void panic(const char *fmt, ...);
 #define LWIP_PLATFORM_ASSERT(x) panic("lwip")
 #endif
 
+// Only check locks if we're in debug mode for performance optimization.
+#if defined(LWIP_DEBUG) || defined(DEBUG_RP2040_CORE)
 extern void __lwip_assert_core_locked();
 #define LWIP_ASSERT_CORE_LOCKED() {__lwip_assert_core_locked();}
+#endif
 
 extern unsigned long __lwip_rand(void);
 #define LWIP_RAND() __lwip_rand()
