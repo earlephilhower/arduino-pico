@@ -53,7 +53,7 @@ SECTIONS
 
     .partition : {
         . = __flash_binary_start + 0x2fe0;
-        SHORT(2040)
+        SHORT(2350)
         SHORT(0)
         LONG(0)
         LONG(0)
