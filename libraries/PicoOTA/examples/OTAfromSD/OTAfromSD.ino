@@ -47,10 +47,10 @@ SoftwareSPI softSPI(_SCK, _MISO, _MOSI); // No CS, we use software controlled CS
 void setup() {
   Serial.begin(115200);
   delay(5000);
-  
+
   if (!SD.begin(_CS, softSPI)) {
-      Serial.println("Unable to open SD card, is the pinout correct and is there a card installed?");
-      return;
+    Serial.println("Unable to open SD card, is the pinout correct and is there a card installed?");
+    return;
   }
   Serial.printf("Writing OTA image of blinker...");
   File f = SD.open("firmware.bin", "w");
