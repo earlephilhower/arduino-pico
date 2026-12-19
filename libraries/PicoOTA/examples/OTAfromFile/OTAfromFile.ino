@@ -18,6 +18,7 @@ void setup() {
   delay(5000);
 
   Serial.printf("Writing OTA image of blinker...");
+  LittleFS.format();
   LittleFS.begin();
   File f = LittleFS.open("blink.bin", "w");
   if (sizeof(serialblink) != f.write(serialblink, sizeof(serialblink))) {
