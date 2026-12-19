@@ -232,3 +232,16 @@ extern void lwip_callback(void (*cb)(void *), void *cbData, __callback_req *buff
 extern void lwip_callback(std::function<void(void)> cb);
 
 #endif
+
+// lwip_callback is only needed for FreeRTOS.  For bare metal it just calls
+// the function passed in (essentially an expensive no-op).  To avoid the
+// overhead of making std::functions for lambdas and allocating space for the
+// captures, use the C preprocessor to remove the call completely in bare metal.
+#ifndef __FREERTOS
+#define LWIP_CALLBACK(...)
+#define LWIP_CALLBACK_END()
+#else
+#define LWIP_CALLBACK(...) lwip_callback([__VA_ARGS__]()
+#define LWIP_CALLBACK_END() )
+#endif
+

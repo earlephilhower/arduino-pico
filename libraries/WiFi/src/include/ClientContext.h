@@ -48,7 +48,7 @@ public:
     ClientContext(tcp_pcb* pcb, discard_cb_t discard_cb, void* discard_cb_arg) :
         _pcb(pcb), _rx_buf(0), _rx_buf_offset(0), _discard_cb(discard_cb), _discard_cb_arg(discard_cb_arg), _refcnt(0), _next(0),
         _sync(::getDefaultPrivateGlobalSyncValue()) {
-        lwip_callback([this]() {
+        LWIP_CALLBACK(this) {
             LWIPMutex m;
             tcp_setprio(_pcb, TCP_PRIO_MIN);
             tcp_arg(_pcb, this);
@@ -59,7 +59,8 @@ public:
 
             // keep-alive not enabled by default
             //keepAlive();
-        });
+        }
+        LWIP_CALLBACK_END();
     }
 
     tcp_pcb* getPCB() {
@@ -67,7 +68,7 @@ public:
     }
 
     err_t abort() {
-        lwip_callback([this]() {
+        LWIP_CALLBACK(this) {
             LWIPMutex m;
             if (_pcb) {
                 DEBUGV(":abort\r\n");
@@ -79,13 +80,14 @@ public:
                 tcp_abort(_pcb);
                 _pcb = nullptr;
             }
-        });
+        }
+        LWIP_CALLBACK_END();
         return ERR_ABRT;
     }
 
     err_t close() {
         err_t ret = ERR_OK;
-        lwip_callback([this, &ret]() {
+        LWIP_CALLBACK(this, &ret) {
             LWIPMutex m;
             if (_pcb) {
                 DEBUGV(":close\r\n");
@@ -102,7 +104,8 @@ public:
                 }
                 _pcb = nullptr;
             }
-        });
+        }
+        LWIP_CALLBACK_END();
         return ret;
     }
 
@@ -172,17 +175,18 @@ public:
 
     size_t availableForWrite() const {
         size_t ret = 0;
-        lwip_callback([this, &ret]() {
+        LWIP_CALLBACK(this, &ret) {
             LWIPMutex m;
             if (_pcb) {
                 ret = tcp_sndbuf(_pcb);
             }
-        });
+        }
+        LWIP_CALLBACK_END();
         return ret;
     }
 
     void setNoDelay(bool nodelay) {
-        lwip_callback([this, nodelay]() {
+        LWIP_CALLBACK(this, nodelay) {
             LWIPMutex m;
             if (!_pcb) {
                 return;
@@ -192,18 +196,19 @@ public:
             } else {
                 tcp_nagle_enable(_pcb);
             }
-        });
+        }
+        LWIP_CALLBACK_END();
     }
 
     bool getNoDelay() const {
         bool ret = false;
-        lwip_callback([this, &ret]() {
+        LWIP_CALLBACK(this, &ret) {
             LWIPMutex m;
-            if (!_pcb) {
-                return;
+            if (_pcb) {
+                ret = tcp_nagle_disabled(_pcb);
             }
-            ret = tcp_nagle_disabled(_pcb);
-        });
+        }
+        LWIP_CALLBACK_END();
         return ret;
     }
 
@@ -221,40 +226,37 @@ public:
 
     const ip_addr_t* getRemoteAddress() const {
         ip_addr_t* ret = 0;
-        lwip_callback([this, &ret]() {
+        LWIP_CALLBACK(this, &ret) {
             LWIPMutex m;
-            if (!_pcb) {
-                return;
+            if (_pcb) {
+                ret = &_pcb->remote_ip;
             }
-
-            ret = &_pcb->remote_ip;
-        });
+        }
+        LWIP_CALLBACK_END();
         return ret;
     }
 
     uint16_t getRemotePort() const {
         uint16_t ret = 0;
-        lwip_callback([this, &ret]() {
+        LWIP_CALLBACK(this, &ret) {
             LWIPMutex m;
-            if (!_pcb) {
-                return;
+            if (_pcb) {
+                ret = _pcb->remote_port;
             }
-
-            ret = _pcb->remote_port;
-        });
+        }
+        LWIP_CALLBACK_END();
         return ret;
     }
 
     const ip_addr_t* getLocalAddress() const {
         ip_addr_t *ret = 0;
-        lwip_callback([this, &ret]() {
+        LWIP_CALLBACK(this, &ret) {
             LWIPMutex m;
-            if (!_pcb) {
-                return;
+            if (_pcb) {
+                ret = &_pcb->local_ip;
             }
-
-            ret = &_pcb->local_ip;
-        });
+        }
+        LWIP_CALLBACK_END();
         return ret;
     }
 
@@ -368,22 +370,22 @@ public:
             }
 
             int sndbuf = -1;
-            lwip_callback([this, &prevsndbuf, &last_sent, &sndbuf]() {
+            LWIP_CALLBACK(this, &prevsndbuf, &last_sent, &sndbuf) {
                 LWIPMutex m;
-                if (!_pcb) {
-                    return;
-                }
-                // force lwIP to send what can be sent
-                tcp_output(_pcb);
+                if (_pcb) {
+                    // force lwIP to send what can be sent
+                    tcp_output(_pcb);
 
-                sndbuf = tcp_sndbuf(_pcb);
-                if (sndbuf != prevsndbuf) {
-                    // send buffer has changed (or first iteration)
-                    prevsndbuf = sndbuf;
-                    // We just sent a bit, move timeout forward
-                    last_sent = millis();
+                    sndbuf = tcp_sndbuf(_pcb);
+                    if (sndbuf != prevsndbuf) {
+                        // send buffer has changed (or first iteration)
+                        prevsndbuf = sndbuf;
+                        // We just sent a bit, move timeout forward
+                        last_sent = millis();
+                    }
                 }
-            });
+            }
+            LWIP_CALLBACK_END();
             // esp_yield(); // from sys or os context
 
             if (!_pcb) {
@@ -401,16 +403,16 @@ public:
 
     uint8_t state() const {
         uint8_t ret = CLOSED;
-        lwip_callback([this, &ret]() {
+        LWIP_CALLBACK(this, &ret) {
             LWIPMutex m;
             if (!_pcb || _pcb->state == CLOSE_WAIT || _pcb->state == CLOSING) {
                 // CLOSED for WiFIClient::status() means nothing more can be written
                 ret = CLOSED;
-                return;
+            } else {
+                ret = _pcb->state;
             }
-
-            ret = _pcb->state;
-        });
+        }
+        LWIP_CALLBACK_END();
         return ret;
     }
 
@@ -573,17 +575,17 @@ protected:
         while (_written < _datalen) {
             const auto remaining = _datalen - _written;
             size_t next_chunk_size = 0;
-            lwip_callback([this, &next_chunk_size, &remaining, &scale]() {
+            LWIP_CALLBACK(this, &next_chunk_size, &remaining, &scale) {
                 LWIPMutex m;
-                if (!_pcb) {
-                    return;
+                if (_pcb) {
+                    next_chunk_size = std::min((size_t)tcp_sndbuf(_pcb), remaining);
+                    // Potentially reduce transmit size if we are tight on memory, but only if it doesn't return a 0 chunk size
+                    if (next_chunk_size > (size_t)(1 << scale)) {
+                        next_chunk_size >>= scale;
+                    }
                 }
-                next_chunk_size = std::min((size_t)tcp_sndbuf(_pcb), remaining);
-                // Potentially reduce transmit size if we are tight on memory, but only if it doesn't return a 0 chunk size
-                if (next_chunk_size > (size_t)(1 << scale)) {
-                    next_chunk_size >>= scale;
-                }
-            });
+            }
+            LWIP_CALLBACK_END();
             if (!next_chunk_size) {
                 break;
             }
@@ -607,15 +609,15 @@ protected:
             }
 
             err_t err;
-            lwip_callback([this, &err, &buf, &next_chunk_size, &flags]() {
-
+            LWIP_CALLBACK(this, &err, &buf, &next_chunk_size, &flags) {
                 LWIPMutex m;
                 if (!_pcb || state() == CLOSED) {
                     err = ERR_CLSD;
+                } else {
+                    err = tcp_write(_pcb, buf, next_chunk_size, flags);
                 }
-                err = tcp_write(_pcb, buf, next_chunk_size, flags);
-            });
-
+            }
+            LWIP_CALLBACK_END();
 
             DEBUGV(":wrc %d %d %d", next_chunk_size, remaining, (int)err);
 
@@ -637,7 +639,7 @@ protected:
         }
 
         if (has_written) {
-            lwip_callback([this]() {
+            LWIP_CALLBACK(this) {
                 LWIPMutex m;
                 if (_pcb) {
                     // lwIP's tcp_output doc: "Find out what we can send and send it"
@@ -645,7 +647,8 @@ protected:
                     // more info: https://lists.gnu.org/archive/html/lwip-users/2017-11/msg00134.html
                     tcp_output(_pcb);
                 }
-            });
+            }
+            LWIP_CALLBACK_END();
         }
 
         return has_written;
@@ -685,12 +688,13 @@ protected:
             pbuf_ref(_rx_buf);
             pbuf_free(head);
         }
-        lwip_callback([this, size]() {
+        LWIP_CALLBACK(this, size) {
             LWIPMutex m;
             if (_pcb) {
                 tcp_recved(_pcb, size);
             }
-        });
+        }
+        LWIP_CALLBACK_END();
     }
 
     err_t _recv(tcp_pcb* pcb, pbuf* pb, err_t err) {
