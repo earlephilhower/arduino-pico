@@ -30,6 +30,15 @@
 #include <pico.h>
 #undef PICO_RP2350A // Set in the RP2350 SDK boards file, overridden in the variant pins_arduino.h
 #include <pins_arduino.h>
+#if defined(PICO_RP2350) && PICO_RP2350A
+// platform_defs.h was read through pico.h with libpico's board header (PICO_RP2350A 0)
+#undef NUM_ADC_CHANNELS
+#undef ADC_BASE_PIN
+#undef NUM_BANK0_GPIOS
+#define NUM_ADC_CHANNELS _u(5)
+#define ADC_BASE_PIN _u(26)
+#define NUM_BANK0_GPIOS _u(30)
+#endif
 #include <hardware/gpio.h> // Required for the port*Register macros
 #include "debug_internal.h"
 
