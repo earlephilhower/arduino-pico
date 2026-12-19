@@ -38,6 +38,10 @@
 #endif
 
 
+uint8_t __attribute__((section (".globals"))) page[12 * 1024]; // Temp read page + space for OTA bootload check
+uint8_t __attribute__((section (".globals"))) allff[512];
+
+
 void dumphex(uint32_t x) {
 #ifndef DEBUG
     (void) x;
@@ -51,7 +55,6 @@ void dumphex(uint32_t x) {
 #endif
 }
 
-uint8_t page[12 * 1024]; // Temp read page + space for OTA bootload check
 
 void do_ota() {
     FATFS fs;

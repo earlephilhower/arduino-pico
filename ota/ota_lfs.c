@@ -107,7 +107,7 @@ static lfs_file_t _file;
 
 unsigned char __attribute__((section (".globals"))) uzlib_read_buff[4096];
 unsigned char __attribute__((section (".globals"))) gzip_dict[32768];
-uint8_t __attribute__((section (".globals")))_flash_buff[4096]; // no room for this on the stack
+uint8_t __attribute__((section (".globals")))_flash_buff[12 * 1024]; // no room for this on the stack
 struct uzlib_uncomp __attribute__((section (".globals"))) m_uncomp;
 
 uint8_t __attribute__((section (".globals")))_ota_buff[256];

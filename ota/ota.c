@@ -106,6 +106,26 @@ uint32_t __attribute__ ((noinline)) crc32() {
 #pragma GCC pop_options
 #endif
 
+bool open_file(const char *fname, uint32_t foffset) {
+    uart_puts(uart0, "write: open ");
+    uart_puts(uart0, fname);
+    uart_puts(uart0, " = ");
+    if (!lfsOpen(fname)) {
+        uart_puts(uart0, "failed\n");
+        return false;
+    }
+    uart_puts(uart0, "success\n");
+    uart_puts(uart0, "seek ");
+    dumphex(foffset);
+    uart_puts(uart0, " = ");
+    if (!lfsSeek(foffset)) {
+        uart_puts(uart0, "failed\n");
+        return false;
+    }
+    uart_puts(uart0, "success\n");
+    return true;
+}
+
 void do_ota() {
     uint32_t crc = crc32();
     if (crc != _ota_cmd.crc32) {
@@ -121,24 +141,34 @@ void do_ota() {
     for (uint32_t i = 0; i < _ota_cmd.count; i++) {
         switch (_ota_cmd.cmd[i].command) {
             case _OTA_WRITE:
-                uart_puts(uart0, "write: open ");
-                uart_puts(uart0, _ota_cmd.cmd[i].write.filename);
-                uart_puts(uart0, " = ");
-                if (!lfsOpen(_ota_cmd.cmd[i].write.filename)) {
-                    uart_puts(uart0, "failed\n");
+                if (!open_file(_ota_cmd.cmd[i].write.filename, _ota_cmd.cmd[i].write.fileOffset)) {
                     return;
                 }
-                uart_puts(uart0, "success\n");
-                uart_puts(uart0, "seek ");
-                dumphex(_ota_cmd.cmd[i].write.fileOffset);
-                uart_puts(uart0, " = ");
-                if (!lfsSeek(_ota_cmd.cmd[i].write.fileOffset)) {
-                    uart_puts(uart0, "failed\n");
-                    return;
-                }
-                uart_puts(uart0, "success\n");
+
                 uint32_t toRead = _ota_cmd.cmd[i].write.fileLength;
                 uint32_t toWrite = _ota_cmd.cmd[i].write.flashAddress;
+
+                // Verify the CPU architecture if the upload contains an app
+                if ((toWrite == XIP_BASE) && (toRead > 12 * 1024)) {
+                    uint8_t *p = lfsRead(12 * 1024);
+                    if (!p) {
+                        uart_puts(uart0, "read failed\n");
+                        return;
+                    }
+#ifdef PICO_RP2040
+                    const int chipid = 2040;
+#else
+                    const int chipid = 2350;
+#endif
+                    if (*((uint16_t *)(&p[0x2fe0])) != chipid) {
+                        uart_puts(uart0, "\nwrongarch\n");
+                        return;
+                    }
+                    // Just re-open the file from scratch.  Can't reverse seek
+                    if (!open_file(_ota_cmd.cmd[i].write.filename, _ota_cmd.cmd[i].write.fileOffset)) {
+                        return;
+                    }
+                }
 
                 while (toRead) {
                     uint32_t len = (toRead < 4096) ? toRead : 4096;

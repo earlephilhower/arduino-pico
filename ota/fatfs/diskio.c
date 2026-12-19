@@ -70,7 +70,7 @@ static volatile DSTATUS Stat = STA_NOINIT;  /* Disk status */
 
 static UINT CardType;
 
-uint8_t allff[512];
+extern uint8_t allff[512];
 
 /*-----------------------------------------------------------------------*/
 /* Interface Controls (Platform dependent)                               */
