@@ -15,6 +15,7 @@ elif [ "$BUILD_PARITY" = "odd" ]; then
     rem=1
 fi
 
+export FQBN=pico:rp2040:rpipico:flash=2097152_131072,freq=200,opt=Small,os=none,profile=Disabled,rtti=Disabled,stackprotect=Disabled,exceptions=Disabled,dbgport=Disabled,dbglvl=None,usbstack=picosdk,ipbtstack=ipv4only,otalocation=littlefs,uploadmethod=default
 export PICO_BOARD=rp2040
 
 install_arduino nodebug
