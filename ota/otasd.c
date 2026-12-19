@@ -38,8 +38,8 @@
 #endif
 
 
-uint8_t __attribute__((section (".globals"))) page[12 * 1024]; // Temp read page + space for OTA bootload check
-uint8_t __attribute__((section (".globals"))) allff[512];
+uint8_t __attribute__((section (".globals"))) __attribute__((aligned(4))) page[12 * 1024]; // Temp read page + space for OTA bootload check
+uint8_t __attribute__((section (".globals"))) __attribute__((aligned(4))) allff[512];
 
 
 void dumphex(uint32_t x) {
