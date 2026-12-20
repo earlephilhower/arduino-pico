@@ -9,6 +9,7 @@
 Wiznet5100lwIP eth(17, SPI, 21);
 #define ETHUSED
 #elif defined(ARDUINO_WIZNET_5500_EVB_PICO) || defined(ARDUINO_WIZNET_5500_EVB_PICO2)
+#include <W5500lwIP.h>
 Wiznet5500lwIP eth(17, SPI, 21);
 #define ETHUSED
 #elif defined(PICO_CYW43_SUPPORTED)
