@@ -24,8 +24,8 @@
 MEMORY
 {
     INCLUDE "pico_flash_region.ld"
-    RAM(rwx) : ORIGIN =  0x20000000, LENGTH = 212k
-    GLOBALS(rwx) :   ORIGIN = 0x20035000, LENGTH = 44k
+    RAM(rwx) : ORIGIN =  0x20000000, LENGTH = 512k - 64k
+    GLOBALS(rwx) :   ORIGIN = 0x20000000 + (512k - 64k), LENGTH = 63k
     SCRATCH_X(rwx) : ORIGIN = 0x20080000, LENGTH = 4k
     SCRATCH_Y(rwx) : ORIGIN = 0x20081000, LENGTH = 4k
 }
@@ -263,6 +263,8 @@ SECTIONS
         KEEP(*(.embedded_end_block*))
         PROVIDE(__flash_binary_end = .);
     } > FLASH =0xaa
+
+    ASSERT ((__flash_binary_end < ORIGIN(FLASH) + 0x2fe0), "OTA flash overflowed")
 
     /* stack limit is poorly named, but historically is maximum heap ptr */
     __StackLimit = ORIGIN(RAM) + LENGTH(RAM);

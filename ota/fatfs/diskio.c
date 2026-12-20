@@ -16,7 +16,7 @@
 #include <pico/stdlib.h>
 #include <hardware/uart.h>
 #define __OTA__
-#include "../libraries/SoftwareSPI/src/spi.pio.h"
+#include "../../libraries/SoftwareSPI/src/spi.pio.h"
 
 #include "ff.h"
 #include "diskio.h"
@@ -70,7 +70,7 @@ static volatile DSTATUS Stat = STA_NOINIT;  /* Disk status */
 
 static UINT CardType;
 
-uint8_t allff[512];
+extern uint8_t allff[512];
 
 /*-----------------------------------------------------------------------*/
 /* Interface Controls (Platform dependent)                               */

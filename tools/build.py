@@ -23,6 +23,7 @@
 from __future__ import print_function
 import sys
 import os
+import re
 import argparse
 import platform
 import subprocess
@@ -68,16 +69,31 @@ def compile(tmp_dir, sketch, cache, tools_dir, hardware_dir, ide_path, f, args):
                    'dbgport={dbgport},' \
                    'dbglvl={dbglvl},' \
                    'usbstack={usbstack}'.format(**vars(args))
-        if ("libraries/WiFi" in sketch) or ("/ArduinoOTA" in sketch) or ("/HTTPClient" in sketch) or ('/HTTPUpdate' in sketch) or ('/WebServer' in sketch) or ('/DNSServer' in sketch) or ('/BT' in sketch) or ('/BLE' in sketch) or ('/Bluetooth' in sketch):
+
+    if ("libraries/WiFi" in sketch) or ("/ArduinoOTA" in sketch) or ("/HTTPClient" in sketch) or ('/HTTPUpdate' in sketch) or ('/WebServer' in sketch) or ('/DNSServer' in sketch) or ('/BT' in sketch) or ('/BLE' in sketch) or ('/Bluetooth' in sketch):
+        if "rpipico2" in fqbn:
+            fqbn = fqbn.replace("rpipico2", "rpipico2w")
+        else:
             fqbn = fqbn.replace("rpipico", "rpipicow")
-        if ('/BT' in sketch) or ('/BLE' in sketch) or ('/Bluetooth' in sketch):
+
+    if ('/BT' in sketch) or ('/BLE' in sketch) or ('/Bluetooth' in sketch):
+        if "ipbtstack=" in fqbn:
+            fqbn = re.sub('ipbtstack=[iA-Za-z0-9]+,', 'ipbtstack=ipv4btcble,', fqbn)
+        else:
             fqbn = fqbn + ",ipbtstack=ipv4btcble"
-        if '/Profiling' in sketch:
+
+    if '/Profiling' in sketch:
+        if "profile=" in fqbn:
+            fqbn = re.sub('profile=[a-zA-Z0-9]+,', 'profile=Enabled,', fqbn)
+        else:
             fqbn = fqbn + ",profile=Enabled"
-        if '/FreeRTOS' in sketch:
-            fqbn = fqbn + ",os=freertos"
+
     if '/FreeRTOS' in sketch:
-        fqbn = fqbn + ",os=freertos"
+        if "os=" in fqbn:
+            fqbn = re.sub('os=[a-zA-Z0-9]+,', 'os=freertos,', fqbn)
+        else:
+            fqbn = fqbn + ",os=freertos"
+
     cmd += [fqbn]
     cmd += ['-built-in-libraries', ide_path + '/libraries']
     cmd += ['-ide-version=10607']

@@ -9,18 +9,19 @@
 
 #include <PicoOTA.h>
 #include <LittleFS.h>
-#include "blink_100_1000_rp2040.h"
-#include "blink_500_500_rp2350.h"
-#include "blink_250_250_rp2350-riscv.h"
+#include "serialblink.h"
+
+static_assert(FS_END - FS_START >= 128 * 1024, "Set the filesystem size to 128K or larger to run");
 
 void setup() {
   Serial.begin(115200);
   delay(5000);
 
   Serial.printf("Writing OTA image of blinker...");
+  LittleFS.format();
   LittleFS.begin();
   File f = LittleFS.open("blink.bin", "w");
-  if (sizeof(blink) != f.write(blink, sizeof(blink))) {
+  if (sizeof(serialblink) != f.write(serialblink, sizeof(serialblink))) {
     Serial.printf("Unable to write OTA binary.  Is the filesystem size set?\n");
     return;
   }

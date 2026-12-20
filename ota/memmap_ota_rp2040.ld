@@ -24,11 +24,11 @@
 MEMORY
 {
     FLASH(rx) :      ORIGIN = 0x10000100, LENGTH = 16384k
-    RAM(rwx) :       ORIGIN = 0x20000000, LENGTH = 212k
+    RAM(rwx) :       ORIGIN = 0x20000000, LENGTH = 256k - 64k
     /* We split RAM into main (where the flash->ram code will be copied) and GLOBALS which has all large arrays */
     /* By placing those arrays at the end of RAM we can avoid overwriting uninitialize_ram from the main app as */
     /* long as those vars are stored after 12K by using an alignment value in the main app linker file. */
-    GLOBALS(rwx) :   ORIGIN = 0x20035000, LENGTH = 44k
+    GLOBALS(rwx) :   ORIGIN = 0x20000000 + (256k - 64k), LENGTH = 63k
     SCRATCH_X(rwx) : ORIGIN = 0x20040000, LENGTH = 4k
     SCRATCH_Y(rwx) : ORIGIN = 0x20041000, LENGTH = 4k
 }
@@ -228,6 +228,8 @@ SECTIONS {
     .flash_end : {
         __flash_binary_end = .;
     } > FLASH
+
+    ASSERT ((__flash_binary_end < ORIGIN(FLASH) + 0x2fe0), "OTA flash overflowed")
 
     /* stack limit is poorly named, but historically is maximum heap ptr */
     __StackLimit = ORIGIN(RAM) + LENGTH(RAM);
