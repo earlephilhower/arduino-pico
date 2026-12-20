@@ -4,9 +4,7 @@ docs/_build
 ota/build
 ota/build-rp2350
 ota/build-rp2350-riscv
-otasd/build
-otasd/build-rp2350
-otasd/build-rp2350-riscv
+tests/astyle
 tools/__pycache__
 tools/dist
 tools/libpico/boot
