@@ -231,4 +231,14 @@ extern void lwip_callback(void (*cb)(void *), void *cbData, __callback_req *buff
 
 extern void lwip_callback(std::function<void(void)> cb);
 
+template <class F>
+inline void lwip_callback(F&& cb) {
+#ifdef __FREERTOS
+    std::function<void(void)> fn(std::ref(cb)); // reference only, no allocation
+    lwip_callback(fn);                         // blocks until done, so cb stays valid
+#else
+    cb();
+#endif
+}
+
 #endif

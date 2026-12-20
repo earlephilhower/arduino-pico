@@ -612,8 +612,9 @@ protected:
                 LWIPMutex m;
                 if (!_pcb || state() == CLOSED) {
                     err = ERR_CLSD;
+                } else {
+                    err = tcp_write(_pcb, buf, next_chunk_size, flags);
                 }
-                err = tcp_write(_pcb, buf, next_chunk_size, flags);
             });
 
 
