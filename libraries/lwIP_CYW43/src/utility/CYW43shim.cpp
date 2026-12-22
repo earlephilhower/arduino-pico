@@ -78,7 +78,7 @@ bool CYW43::begin(const uint8_t* address, netif* netif) {
 
         // An open network has no password: never strlen() a null pointer
         const size_t passwordLen = _password ? strlen(_password) : 0;
-        
+
         // Not currently possible to hook up igmp_mac_filter and mld_mac_filter
         // TODO: implement igmp_mac_filter and mld_mac_filter
         // Implement cyw43_set_allmulti(_self, true) using exposed ioctl call (may not be functional in SDK 1.5?)
