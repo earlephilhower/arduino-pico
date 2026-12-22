@@ -76,6 +76,9 @@ bool CYW43::begin(const uint8_t* address, netif* netif) {
             authmode = CYW43_AUTH_OPEN;
         }
 
+        // An open network has no password: never strlen() a null pointer
+        const size_t passwordLen = _password ? strlen(_password) : 0;
+
         // Not currently possible to hook up igmp_mac_filter and mld_mac_filter
         // TODO: implement igmp_mac_filter and mld_mac_filter
         // Implement cyw43_set_allmulti(_self, true) using exposed ioctl call (may not be functional in SDK 1.5?)
@@ -95,13 +98,13 @@ bool CYW43::begin(const uint8_t* address, netif* netif) {
         // cyw43_cb_tcpip_set_link_up() then brings it up and lwIP starts DHCP at that moment.
         netif_set_link_down(netif);
 
-        cyw43_wifi_join(&cyw43_state, strlen(_ssid), (const uint8_t *)_ssid, strlen(_password), (const uint8_t *)_password, authmode, (_bssid[0] | _bssid[1] | _bssid[2] | _bssid[3] | _bssid[4] | _bssid[5]) ? _bssid : nullptr, CYW43_CHANNEL_NONE);
+        cyw43_wifi_join(&cyw43_state, strlen(_ssid), (const uint8_t *)_ssid, passwordLen, (const uint8_t *)_password, authmode, (_bssid[0] | _bssid[1] | _bssid[2] | _bssid[3] | _bssid[4] | _bssid[5]) ? _bssid : nullptr, CYW43_CHANNEL_NONE);
         uint32_t start = millis();
         while (millis() - start < (long unsigned int)_timeout) {
             auto link = cyw43_wifi_link_status(&cyw43_state, 0);
             if (link != 1) {
                 // Some error, we can retry
-                cyw43_wifi_join(&cyw43_state, strlen(_ssid), (const uint8_t *)_ssid, strlen(_password), (const uint8_t *)_password, authmode, (_bssid[0] | _bssid[1] | _bssid[2] | _bssid[3] | _bssid[4] | _bssid[5]) ? _bssid : nullptr, CYW43_CHANNEL_NONE);
+                cyw43_wifi_join(&cyw43_state, strlen(_ssid), (const uint8_t *)_ssid, passwordLen, (const uint8_t *)_password, authmode, (_bssid[0] | _bssid[1] | _bssid[2] | _bssid[3] | _bssid[4] | _bssid[5]) ? _bssid : nullptr, CYW43_CHANNEL_NONE);
             } else if (cyw43_state.wifi_join_state == 1) {
                 // Link state can == 1 even if the negotiation is ongoing.  Check the internal negotiaion state.  When it hits 1 we are actually connected
                 // NOTE: cyw43_wifi_join() also sets wifi_join_state to 1 (ACTIVE) when it *starts* a join; the
