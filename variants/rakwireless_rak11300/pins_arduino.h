@@ -5,12 +5,34 @@
 //    RAK datasheet: https://docs.rakwireless.com/Product-Categories/WisDuo/RAK11300-Module/Datasheet/#overview
 //    Internal wiring of SX1262 module: https://forum.rakwireless.com/t/rak11300-pinout-rp2040-to-sx1262/8414/
 
+// RAK's libraries and WisBlock examples test for this to detect the board
+#define _VARIANT_RAK11300_
+
+// LEDs on the RAK11310 WisBlock Core: green and blue
+#define PIN_LED1       (23u)
+#define PIN_LED2       (24u)
+#define LED_GREEN      PIN_LED1
+#define LED_BLUE       PIN_LED2
+#define LED_CONN       PIN_LED2
+#define PIN_LED        LED_GREEN
+
+// WisBlock pin names, as RAK's examples and libraries use them
+#define WB_IO1         (6u)
+#define WB_IO2         (22u)
+#define WB_IO3         (7u)
+#define WB_IO4         (28u)
+#define WB_IO5         (9u)
+#define WB_IO6         (8u)
+#define WB_A0          (26u)
+#define WB_A1          (27u)
+
 // Serial
 #define PIN_SERIAL1_TX (0u)
 #define PIN_SERIAL1_RX (1u)
 
-#define PIN_SERIAL2_TX (5u)
-#define PIN_SERIAL2_RX (4u)
+// On the RP2040, GPIO4 can only be UART1 TX and GPIO5 UART1 RX
+#define PIN_SERIAL2_TX (4u)
+#define PIN_SERIAL2_RX (5u)
 
 // SPI
 #define PIN_SPI0_MISO  (16u)
