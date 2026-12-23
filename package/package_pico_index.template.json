@@ -495,22 +495,22 @@
                "toolsDependencies": [
                   {
                      "packager": "rp2040",
-                     "version": "5.0.0-9576866",
+                     "version": "0.0.0-6e628d2",
                      "name": "pqt-gcc"
                   },
                   {
                      "packager": "rp2040",
-                     "version": "5.0.0-9576866",
+                     "version": "0.0.0-6e628d2",
                      "name": "pqt-gcc-riscv"
                   },
                   {
                      "packager": "rp2040",
-                     "version": "5.0.0-9576866",
+                     "version": "0.0.0-6e628d2",
                      "name": "pqt-mklittlefs"
                   },
                   {
                      "packager": "rp2040",
-                     "version": "5.0.0-9576866",
+                     "version": "0.0.0-6e628d2",
                      "name": "pqt-pioasm"
                   },
                   {
@@ -520,12 +520,12 @@
                   },
                   {
                      "packager": "rp2040",
-                     "version": "5.0.0-9576866",
+                     "version": "0.0.0-6e628d2",
                      "name": "pqt-openocd"
                   },
                   {
                      "packager": "rp2040",
-                     "version": "5.0.0-9576866",
+                     "version": "0.0.0-6e628d2",
                      "name": "pqt-picotool"
                   }
                ],
@@ -536,188 +536,41 @@
          ],
          "tools": [
             {
-               "version": "5.0.0-9576866",
+               "version": "0.0.0-6e628d2",
                "name": "pqt-gcc",
                "systems": [
                   {
-                     "host": "arm64-apple-darwin",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/aarch64-apple-darwin20.4.arm-none-eabi-78c24be.260719.tar.gz",
-                     "archiveFileName": "aarch64-apple-darwin20.4.arm-none-eabi-78c24be.260719.tar.gz",
-                     "checksum": "SHA-256:f061035dbc2573003947518363121a997409ea5241dcf63a55c05b5e50da3f3d",
-                     "size": "104012680"
-                  },
-                  {
-                     "host": "aarch64-linux-gnu",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/aarch64-linux-gnu.arm-none-eabi-78c24be.260719.tar.gz",
-                     "archiveFileName": "aarch64-linux-gnu.arm-none-eabi-78c24be.260719.tar.gz",
-                     "checksum": "SHA-256:7904fad29f5d75891a1e86e3ba321e1eb20cd3a6d125a9919c2a462d80960973",
-                     "size": "116794173"
-                  },
-                  {
-                     "host": "arm-linux-gnueabihf",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/arm-linux-gnueabihf.arm-none-eabi-78c24be.260719.tar.gz",
-                     "archiveFileName": "arm-linux-gnueabihf.arm-none-eabi-78c24be.260719.tar.gz",
-                     "checksum": "SHA-256:db55104f088dbc0da01fd8ea37e37438d6ea5efeccf0d769e57919c43697cb18",
-                     "size": "109990520"
-                  },
-                  {
-                     "host": "i686-pc-linux-gnu",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/i686-linux-gnu.arm-none-eabi-78c24be.260719.tar.gz",
-                     "archiveFileName": "i686-linux-gnu.arm-none-eabi-78c24be.260719.tar.gz",
-                     "checksum": "SHA-256:5db59f8dae837a56841c3d39cee0cdf0ff964d3fe1e082d4a0a295acb9b75e20",
-                     "size": "120537665"
-                  },
-                  {
-                     "host": "i686-mingw32",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/i686-w64-mingw32.arm-none-eabi-78c24be.260719.zip",
-                     "archiveFileName": "i686-w64-mingw32.arm-none-eabi-78c24be.260719.zip",
-                     "checksum": "SHA-256:be0376a229c8d200efe3d0ed98e7b17ddfe1e52b67ebe2daff97f98b74a61671",
-                     "size": "126138812"
-                  },
-                  {
-                     "host": "x86_64-apple-darwin",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/x86_64-apple-darwin20.4.arm-none-eabi-78c24be.260719.tar.gz",
-                     "archiveFileName": "x86_64-apple-darwin20.4.arm-none-eabi-78c24be.260719.tar.gz",
-                     "checksum": "SHA-256:92e87504d8e336fda29b9680e92f1dde1b86138883bfd8fb33925167b82c0dc3",
-                     "size": "117259567"
-                  },
-                  {
                      "host": "x86_64-pc-linux-gnu",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/x86_64-linux-gnu.arm-none-eabi-78c24be.260719.tar.gz",
-                     "archiveFileName": "x86_64-linux-gnu.arm-none-eabi-78c24be.260719.tar.gz",
-                     "checksum": "SHA-256:c61d50abd186f5e222fb6003ac1c3d657f4716a408d2efe4316020709714ff68",
-                     "size": "118008659"
-                  },
-                  {
-                     "host": "x86_64-mingw32",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/x86_64-w64-mingw32.arm-none-eabi-78c24be.260719.zip",
-                     "archiveFileName": "x86_64-w64-mingw32.arm-none-eabi-78c24be.260719.zip",
-                     "checksum": "SHA-256:ecdc402f54d92cb44cd5d3b0dee89d51922e799d7fa5ead90fc74cabd95ed9ad",
-                     "size": "130142209"
+                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/0.0.0/x86_64-linux-gnu.arm-none-eabi-6e628d2.261215.tar.gz",
+                     "archiveFileName": "x86_64-linux-gnu.arm-none-eabi-6e628d2.261215.tar.gz",
+                     "checksum": "SHA-256:ac6f8101c30894bd24f43f7c21a9e7b0873b25a474400bd342b9476c1c5b935b",
+                     "size": "117333440"
                   }
                ]
             },
             {
-               "version": "5.0.0-9576866",
+               "version": "0.0.0-6e628d2",
                "name": "pqt-picotool",
                "systems": [
                   {
-                     "host": "arm64-apple-darwin",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/aarch64-apple-darwin20.4.picotool-6f6458d.260719.tar.gz",
-                     "archiveFileName": "aarch64-apple-darwin20.4.picotool-6f6458d.260719.tar.gz",
-                     "checksum": "SHA-256:ca419e1c3cbfcbbf3b75580a6286a9a3799a4003a8900f143182fe68dae514e7",
-                     "size": "856206"
-                  },
-                  {
-                     "host": "aarch64-linux-gnu",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/aarch64-linux-gnu.picotool-6f6458d.260719.tar.gz",
-                     "archiveFileName": "aarch64-linux-gnu.picotool-6f6458d.260719.tar.gz",
-                     "checksum": "SHA-256:7804abfe8b5177db2dc08d5c35047192f4cd2b637257a0ede61ba1edf9b3fcf9",
-                     "size": "959059"
-                  },
-                  {
-                     "host": "arm-linux-gnueabihf",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/arm-linux-gnueabihf.picotool-6f6458d.260719.tar.gz",
-                     "archiveFileName": "arm-linux-gnueabihf.picotool-6f6458d.260719.tar.gz",
-                     "checksum": "SHA-256:5e7ac11c82c0be984abd14770d41981153f5fa6ffca201f713cbe5fe2e43850c",
-                     "size": "892698"
-                  },
-                  {
-                     "host": "i686-pc-linux-gnu",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/i686-linux-gnu.picotool-6f6458d.260719.tar.gz",
-                     "archiveFileName": "i686-linux-gnu.picotool-6f6458d.260719.tar.gz",
-                     "checksum": "SHA-256:bbc25d70694578816a3040e008627e0112b367fd9251e1698c9ba80453fcb094",
-                     "size": "1053863"
-                  },
-                  {
-                     "host": "i686-mingw32",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/i686-w64-mingw32.picotool-6f6458d.260719.zip",
-                     "archiveFileName": "i686-w64-mingw32.picotool-6f6458d.260719.zip",
-                     "checksum": "SHA-256:cf3e544ec391334455cee2d33f5de85cf4d976cd3c199f43694d54c455c56a08",
-                     "size": "1335370"
-                  },
-                  {
-                     "host": "x86_64-apple-darwin",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/x86_64-apple-darwin20.4.picotool-6f6458d.260719.tar.gz",
-                     "archiveFileName": "x86_64-apple-darwin20.4.picotool-6f6458d.260719.tar.gz",
-                     "checksum": "SHA-256:1d0213938d07118954f85a9b728f541b3b873e18a108c4d638f203137ba7d45e",
-                     "size": "829476"
-                  },
-                  {
                      "host": "x86_64-pc-linux-gnu",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/x86_64-linux-gnu.picotool-6f6458d.260719.tar.gz",
-                     "archiveFileName": "x86_64-linux-gnu.picotool-6f6458d.260719.tar.gz",
-                     "checksum": "SHA-256:06d25f7b203b382a5d79da3f6d4cb202aeef482edededbe86981c61b123437f4",
-                     "size": "999138"
-                  },
-                  {
-                     "host": "x86_64-mingw32",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/x86_64-w64-mingw32.picotool-6f6458d.260719.zip",
-                     "archiveFileName": "x86_64-w64-mingw32.picotool-6f6458d.260719.zip",
-                     "checksum": "SHA-256:c5d8f1b4ea345b67464402561b5b5ea36bc62962f051bc4d5245c0ca888126cd",
-                     "size": "1270393"
+                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/0.0.0/x86_64-linux-gnu.picotool-6f6458d.261215.tar.gz",
+                     "archiveFileName": "x86_64-linux-gnu.picotool-6f6458d.261215.tar.gz",
+                     "checksum": "SHA-256:6aae108784175d1fd85196c05c9c80a1d18fc6f79513d8e7f2153a1456cf40a5",
+                     "size": "1021657"
                   }
                ]
             },
             {
-               "version": "5.0.0-9576866",
+               "version": "0.0.0-6e628d2",
                "name": "pqt-openocd",
                "systems": [
                   {
-                     "host": "arm64-apple-darwin",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/aarch64-apple-darwin20.4.openocd-acff23ffd.260719.tar.gz",
-                     "archiveFileName": "aarch64-apple-darwin20.4.openocd-acff23ffd.260719.tar.gz",
-                     "checksum": "SHA-256:fa264d34c98a7e4327f9317273d5f4735f833f2140f5ec5ba8dea4a8d159e4b6",
-                     "size": "1981023"
-                  },
-                  {
-                     "host": "aarch64-linux-gnu",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/aarch64-linux-gnu.openocd-acff23ffd.260719.tar.gz",
-                     "archiveFileName": "aarch64-linux-gnu.openocd-acff23ffd.260719.tar.gz",
-                     "checksum": "SHA-256:2762132a796ccc1dde3f2237707659d6200b43ef1ba3f1c8334778922c294440",
-                     "size": "7533111"
-                  },
-                  {
-                     "host": "arm-linux-gnueabihf",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/arm-linux-gnueabihf.openocd-acff23ffd.260719.tar.gz",
-                     "archiveFileName": "arm-linux-gnueabihf.openocd-acff23ffd.260719.tar.gz",
-                     "checksum": "SHA-256:07196af11863bb1dfe2b5fac9fcb55a74524102bf5b700b46419012d8526d459",
-                     "size": "7379086"
-                  },
-                  {
-                     "host": "i686-pc-linux-gnu",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/i686-linux-gnu.openocd-acff23ffd.260719.tar.gz",
-                     "archiveFileName": "i686-linux-gnu.openocd-acff23ffd.260719.tar.gz",
-                     "checksum": "SHA-256:ca4d8f4a2773bf364ecadaf0294ea5bd5df6400f8812da7b0359814672290363",
-                     "size": "7117368"
-                  },
-                  {
-                     "host": "i686-mingw32",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/i686-w64-mingw32.openocd-acff23ffd.260719.zip",
-                     "archiveFileName": "i686-w64-mingw32.openocd-acff23ffd.260719.zip",
-                     "checksum": "SHA-256:425056d9ef15d460632f8a6553a84d3494aaba092587d19397292fb27d41776c",
-                     "size": "2597199"
-                  },
-                  {
-                     "host": "x86_64-apple-darwin",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/x86_64-apple-darwin20.4.openocd-acff23ffd.260719.tar.gz",
-                     "archiveFileName": "x86_64-apple-darwin20.4.openocd-acff23ffd.260719.tar.gz",
-                     "checksum": "SHA-256:10453ad7971073e185a2accaea3ee661b6bcc2b9e74fdc1cdc3b7463b23d0eda",
-                     "size": "3193823"
-                  },
-                  {
                      "host": "x86_64-pc-linux-gnu",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/x86_64-linux-gnu.openocd-acff23ffd.260719.tar.gz",
-                     "archiveFileName": "x86_64-linux-gnu.openocd-acff23ffd.260719.tar.gz",
-                     "checksum": "SHA-256:8a749afce5722ef3807e465f3844f27cd9c8ba3f514ed00efad11e81c1cf13b6",
-                     "size": "7556836"
-                  },
-                  {
-                     "host": "x86_64-mingw32",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/x86_64-w64-mingw32.openocd-acff23ffd.260719.zip",
-                     "archiveFileName": "x86_64-w64-mingw32.openocd-acff23ffd.260719.zip",
-                     "checksum": "SHA-256:02ca5cda7070c001e9973578c79b370e6279f52fa8b0aed08af7a623a693a5b7",
-                     "size": "2541781"
+                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/0.0.0/x86_64-linux-gnu.openocd-acff23ffd.261215.tar.gz",
+                     "archiveFileName": "x86_64-linux-gnu.openocd-acff23ffd.261215.tar.gz",
+                     "checksum": "SHA-256:42e5f03b1de3143f559dcde1be5532e6162c953f3554cf02a61dce9dea848c59",
+                     "size": "7476863"
                   }
                ]
             },
@@ -791,188 +644,41 @@
                ]
             },
             {
-               "version": "5.0.0-9576866",
+               "version": "0.0.0-6e628d2",
                "name": "pqt-gcc-riscv",
                "systems": [
                   {
-                     "host": "arm64-apple-darwin",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/aarch64-apple-darwin20.4.riscv32-unknown-elf-78c24be.260719.tar.gz",
-                     "archiveFileName": "aarch64-apple-darwin20.4.riscv32-unknown-elf-78c24be.260719.tar.gz",
-                     "checksum": "SHA-256:e41f09327fc3cf46e72418bccfbaaf8c82fc53f8f03f99a52e0e317ae4200b07",
-                     "size": "172392537"
-                  },
-                  {
-                     "host": "aarch64-linux-gnu",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/aarch64-linux-gnu.riscv32-unknown-elf-78c24be.260719.tar.gz",
-                     "archiveFileName": "aarch64-linux-gnu.riscv32-unknown-elf-78c24be.260719.tar.gz",
-                     "checksum": "SHA-256:23807ba9d5475b6ee0c3a7c1744af0794d3e2b7dd72f32a9763580ff9843aad7",
-                     "size": "190749406"
-                  },
-                  {
-                     "host": "arm-linux-gnueabihf",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/arm-linux-gnueabihf.riscv32-unknown-elf-78c24be.260719.tar.gz",
-                     "archiveFileName": "arm-linux-gnueabihf.riscv32-unknown-elf-78c24be.260719.tar.gz",
-                     "checksum": "SHA-256:efe94133c30d72b08109650e931f003b7fcc92097bd46d011664a9f7668b35ae",
-                     "size": "179996240"
-                  },
-                  {
-                     "host": "i686-pc-linux-gnu",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/i686-linux-gnu.riscv32-unknown-elf-78c24be.260719.tar.gz",
-                     "archiveFileName": "i686-linux-gnu.riscv32-unknown-elf-78c24be.260719.tar.gz",
-                     "checksum": "SHA-256:81d883f4ea90314f7fcd55297654f8d9d91153ac68304cf9a38eaa06cac96a69",
-                     "size": "193508904"
-                  },
-                  {
-                     "host": "i686-mingw32",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/i686-w64-mingw32.riscv32-unknown-elf-78c24be.260719.zip",
-                     "archiveFileName": "i686-w64-mingw32.riscv32-unknown-elf-78c24be.260719.zip",
-                     "checksum": "SHA-256:4cf613cc2f2ab2ce5a96443041cffeaba7fadc60e25243877c7ec9dbedf96571",
-                     "size": "195308396"
-                  },
-                  {
-                     "host": "x86_64-apple-darwin",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/x86_64-apple-darwin20.4.riscv32-unknown-elf-78c24be.260719.tar.gz",
-                     "archiveFileName": "x86_64-apple-darwin20.4.riscv32-unknown-elf-78c24be.260719.tar.gz",
-                     "checksum": "SHA-256:09216a85ea495c1eaf3c00084da9f5eaddf72e7e31003ad8b0dd04e6b65b64f6",
-                     "size": "186044970"
-                  },
-                  {
                      "host": "x86_64-pc-linux-gnu",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/x86_64-linux-gnu.riscv32-unknown-elf-78c24be.260719.tar.gz",
-                     "archiveFileName": "x86_64-linux-gnu.riscv32-unknown-elf-78c24be.260719.tar.gz",
-                     "checksum": "SHA-256:efa35f24e7e86909a760b2508165a1886014dbb2bb752b7d19b212cd0941e735",
-                     "size": "192441830"
-                  },
-                  {
-                     "host": "x86_64-mingw32",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/x86_64-w64-mingw32.riscv32-unknown-elf-78c24be.260719.zip",
-                     "archiveFileName": "x86_64-w64-mingw32.riscv32-unknown-elf-78c24be.260719.zip",
-                     "checksum": "SHA-256:e5887af28dc9f88d4ef7344ec5a6212f7d3924db6d2dd063257c5d03e7b64c1f",
-                     "size": "199931139"
+                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/0.0.0/x86_64-linux-gnu.riscv32-unknown-elf-6e628d2.261215.tar.gz",
+                     "archiveFileName": "x86_64-linux-gnu.riscv32-unknown-elf-6e628d2.261215.tar.gz",
+                     "checksum": "SHA-256:5bcce5975c539bfdc9c50a53b9c8ce4c88a82ac73a026d9992e0776d22c45f89",
+                     "size": "187490125"
                   }
                ]
             },
             {
-               "version": "5.0.0-9576866",
+               "version": "0.0.0-6e628d2",
                "name": "pqt-pioasm",
                "systems": [
                   {
-                     "host": "arm64-apple-darwin",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/aarch64-apple-darwin20.4.pioasm-98a542c1.260719.tar.gz",
-                     "archiveFileName": "aarch64-apple-darwin20.4.pioasm-98a542c1.260719.tar.gz",
-                     "checksum": "SHA-256:95fd300d469d842fca63979f9ac581c8e3dc96150a835b9b72ffbce2dcecc550",
-                     "size": "269768"
-                  },
-                  {
-                     "host": "aarch64-linux-gnu",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/aarch64-linux-gnu.pioasm-98a542c1.260719.tar.gz",
-                     "archiveFileName": "aarch64-linux-gnu.pioasm-98a542c1.260719.tar.gz",
-                     "checksum": "SHA-256:96c4ce06a2fb7056e3526d6c7f9244053c9f2151136a5c576d80e0d1c90e66f2",
-                     "size": "644504"
-                  },
-                  {
-                     "host": "arm-linux-gnueabihf",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/arm-linux-gnueabihf.pioasm-98a542c1.260719.tar.gz",
-                     "archiveFileName": "arm-linux-gnueabihf.pioasm-98a542c1.260719.tar.gz",
-                     "checksum": "SHA-256:cc2f7b2ba07312ceebb85ca9bb1b1ed2e1e8023d3db7b7fa7bca8d68964724b4",
-                     "size": "577928"
-                  },
-                  {
-                     "host": "i686-pc-linux-gnu",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/i686-linux-gnu.pioasm-98a542c1.260719.tar.gz",
-                     "archiveFileName": "i686-linux-gnu.pioasm-98a542c1.260719.tar.gz",
-                     "checksum": "SHA-256:c605ab122cd9d4216a5870111d099ba263d1db15b59e1ecb69d92b0b769b2744",
-                     "size": "703659"
-                  },
-                  {
-                     "host": "i686-mingw32",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/i686-w64-mingw32.pioasm-98a542c1.260719.zip",
-                     "archiveFileName": "i686-w64-mingw32.pioasm-98a542c1.260719.zip",
-                     "checksum": "SHA-256:5b51304714726c6d9ff6f0a93bcdc0d8d0433b67bdb149dd8d1f9ec4b9ddbba5",
-                     "size": "798637"
-                  },
-                  {
-                     "host": "x86_64-apple-darwin",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/x86_64-apple-darwin20.4.pioasm-98a542c1.260719.tar.gz",
-                     "archiveFileName": "x86_64-apple-darwin20.4.pioasm-98a542c1.260719.tar.gz",
-                     "checksum": "SHA-256:9f7e6c0f505f36568b4cf7c82d8f33287cdbabf62d567f10b5002885e9358913",
-                     "size": "780198"
-                  },
-                  {
                      "host": "x86_64-pc-linux-gnu",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/x86_64-linux-gnu.pioasm-98a542c1.260719.tar.gz",
-                     "archiveFileName": "x86_64-linux-gnu.pioasm-98a542c1.260719.tar.gz",
-                     "checksum": "SHA-256:98faaffe3efdaa8f2133463cee49b06033e41dcff5c75e547615873e20257b8c",
-                     "size": "650377"
-                  },
-                  {
-                     "host": "x86_64-mingw32",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/x86_64-w64-mingw32.pioasm-98a542c1.260719.zip",
-                     "archiveFileName": "x86_64-w64-mingw32.pioasm-98a542c1.260719.zip",
-                     "checksum": "SHA-256:dee88d690ade2ba462aeb759f9435162f355e588d944bca0ab0a2a593e84837f",
-                     "size": "930002"
+                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/0.0.0/x86_64-linux-gnu.pioasm-98a542c1.261215.tar.gz",
+                     "archiveFileName": "x86_64-linux-gnu.pioasm-98a542c1.261215.tar.gz",
+                     "checksum": "SHA-256:e7fc952c54a491722abac502eceff020aaa26073a184bf33d57d7468d89dbb9c",
+                     "size": "651533"
                   }
                ]
             },
             {
-               "version": "5.0.0-9576866",
+               "version": "0.0.0-6e628d2",
                "name": "pqt-mklittlefs",
                "systems": [
                   {
-                     "host": "arm64-apple-darwin",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/aarch64-apple-darwin20.4.mklittlefs-db0513a.260719.tar.gz",
-                     "archiveFileName": "aarch64-apple-darwin20.4.mklittlefs-db0513a.260719.tar.gz",
-                     "checksum": "SHA-256:ae511c33a1d1ea954672df074233089a967fb405e6dea872c00cee77e241820f",
-                     "size": "72424"
-                  },
-                  {
-                     "host": "aarch64-linux-gnu",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/aarch64-linux-gnu.mklittlefs-db0513a.260719.tar.gz",
-                     "archiveFileName": "aarch64-linux-gnu.mklittlefs-db0513a.260719.tar.gz",
-                     "checksum": "SHA-256:8dcef13830fb7038ebff299bb613b804b1dc7cdafcfea85ee7f742335f239a99",
-                     "size": "683743"
-                  },
-                  {
-                     "host": "arm-linux-gnueabihf",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/arm-linux-gnueabihf.mklittlefs-db0513a.260719.tar.gz",
-                     "archiveFileName": "arm-linux-gnueabihf.mklittlefs-db0513a.260719.tar.gz",
-                     "checksum": "SHA-256:08d084f07882ebea020e67c3d05cd5dd9f9090aa50f3e7c13a9a71435e0a7cbb",
-                     "size": "632894"
-                  },
-                  {
-                     "host": "i686-pc-linux-gnu",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/i686-linux-gnu.mklittlefs-db0513a.260719.tar.gz",
-                     "archiveFileName": "i686-linux-gnu.mklittlefs-db0513a.260719.tar.gz",
-                     "checksum": "SHA-256:db65a1a222cf8cdbd99f6b827e3030e58a59858b8f34c378e48a61c35d1dca15",
-                     "size": "665558"
-                  },
-                  {
-                     "host": "i686-mingw32",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/i686-w64-mingw32.mklittlefs-db0513a.260719.zip",
-                     "archiveFileName": "i686-w64-mingw32.mklittlefs-db0513a.260719.zip",
-                     "checksum": "SHA-256:fb24d42cbc52f80ed502a82d39b300836b9501c67ad956b76711dc3103c48232",
-                     "size": "1232369"
-                  },
-                  {
-                     "host": "x86_64-apple-darwin",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/x86_64-apple-darwin20.4.mklittlefs-db0513a.260719.tar.gz",
-                     "archiveFileName": "x86_64-apple-darwin20.4.mklittlefs-db0513a.260719.tar.gz",
-                     "checksum": "SHA-256:e8096fc8d1eaac4386571ea8ed4d9137a6983c25cf715dbfefcb0990e89d4b82",
-                     "size": "621802"
-                  },
-                  {
                      "host": "x86_64-pc-linux-gnu",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/x86_64-linux-gnu.mklittlefs-db0513a.260719.tar.gz",
-                     "archiveFileName": "x86_64-linux-gnu.mklittlefs-db0513a.260719.tar.gz",
-                     "checksum": "SHA-256:21efb8d2668a21081110701fe559a873cecff70f049eb4cef5ba8b1b87ee2642",
-                     "size": "690378"
-                  },
-                  {
-                     "host": "x86_64-mingw32",
-                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/5.0.0/x86_64-w64-mingw32.mklittlefs-db0513a.260719.zip",
-                     "archiveFileName": "x86_64-w64-mingw32.mklittlefs-db0513a.260719.zip",
-                     "checksum": "SHA-256:2e1e2eb83492b145fc011af0a76a6bf81c9aa2480ea126d93bb7f151d53bb8fb",
-                     "size": "1328420"
+                     "url": "https://github.com/earlephilhower/pico-quick-toolchain/releases/download/0.0.0/x86_64-linux-gnu.mklittlefs-db0513a.261215.tar.gz",
+                     "archiveFileName": "x86_64-linux-gnu.mklittlefs-db0513a.261215.tar.gz",
+                     "checksum": "SHA-256:9bd87d550a3c0fb3ab38b0c85124fd3425b882cee852e73674b9157e6a8b6dca",
+                     "size": "661518"
                   }
                ]
             }
