@@ -31225,7 +31225,7 @@ pimoroni_badgeware_badger.build.boot2=none
 pimoroni_badgeware_badger.build.usb_manufacturer="Pimoroni"
 pimoroni_badgeware_badger.build.usb_product="Badger 2350"
 pimoroni_badgeware_badger.build.psram_length=0x800000
-pimoroni_badgeware_badger.build.extra_flags=-DPICO_CYW43_SUPPORTED=1 -DCYW43_PIN_WL_DYNAMIC=0
+pimoroni_badgeware_badger.build.extra_flags=-DPICO_CYW43_SUPPORTED=1 -DCYW43_PIN_WL_DYNAMIC=0 -DPICO_CYW43_PINOUT={23,24,24,24,29,25}
 pimoroni_badgeware_badger.menu.flash.16777216_0=16MB (no FS)
 pimoroni_badgeware_badger.menu.flash.16777216_0.upload.maximum_size=16769024
 pimoroni_badgeware_badger.menu.flash.16777216_0.build.flash_total=16777216
@@ -31462,12 +31462,14 @@ pimoroni_badgeware_badger.menu.dbglvl.SPI=SPI
 pimoroni_badgeware_badger.menu.dbglvl.SPI.build.debug_level=-DDEBUG_RP2040_SPI
 pimoroni_badgeware_badger.menu.dbglvl.Wire=Wire
 pimoroni_badgeware_badger.menu.dbglvl.Wire.build.debug_level=-DDEBUG_RP2040_WIRE
+pimoroni_badgeware_badger.menu.dbglvl.BTStack=BTStack
+pimoroni_badgeware_badger.menu.dbglvl.BTStack.build.debug_level=-DDEBUG_RP2040_BTSTACK
 pimoroni_badgeware_badger.menu.dbglvl.Bluetooth=Bluetooth
 pimoroni_badgeware_badger.menu.dbglvl.Bluetooth.build.debug_level=-DDEBUG_RP2040_BLUETOOTH
 pimoroni_badgeware_badger.menu.dbglvl.LWIP=LWIP
 pimoroni_badgeware_badger.menu.dbglvl.LWIP.build.debug_level=-DLWIP_DEBUG=1
 pimoroni_badgeware_badger.menu.dbglvl.All=All
-pimoroni_badgeware_badger.menu.dbglvl.All.build.debug_level=-DDEBUG_RP2040_WIRE -DDEBUG_RP2040_SPI -DDEBUG_RP2040_CORE -DDEBUG_RP2040_BLUETOOTH -DLWIP_DEBUG=1
+pimoroni_badgeware_badger.menu.dbglvl.All.build.debug_level=-DDEBUG_RP2040_WIRE -DDEBUG_RP2040_SPI -DDEBUG_RP2040_CORE -DDEBUG_RP2040_BTSTACK -DDEBUG_RP2040_BLUETOOTH -DLWIP_DEBUG=1
 pimoroni_badgeware_badger.menu.dbglvl.NDEBUG=NDEBUG
 pimoroni_badgeware_badger.menu.dbglvl.NDEBUG.build.debug_level=-DNDEBUG
 pimoroni_badgeware_badger.menu.usbstack.picosdk=Pico SDK
@@ -31502,6 +31504,12 @@ pimoroni_badgeware_badger.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP
 pimoroni_badgeware_badger.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
 pimoroni_badgeware_badger.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=liblwip-bt.a
 pimoroni_badgeware_badger.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -DCYW43_ENABLE_BLUETOOTH=1 -D__LWIP_MEMMULT=2
+pimoroni_badgeware_badger.menu.otalocation.littlefs=Default (LittleFS)
+pimoroni_badgeware_badger.menu.otalocation.littlefs.build.otaobj=ota.o
+pimoroni_badgeware_badger.menu.otalocation.littlefs.build.otadefines=
+pimoroni_badgeware_badger.menu.otalocation.sdcard=SD Card (See Docs)
+pimoroni_badgeware_badger.menu.otalocation.sdcard.build.otaobj=otasd.o
+pimoroni_badgeware_badger.menu.otalocation.sdcard.build.otadefines=-D__OTASD=1
 pimoroni_badgeware_badger.menu.uploadmethod.default=Default (UF2)
 pimoroni_badgeware_badger.menu.uploadmethod.default.build.ram_length=512k
 pimoroni_badgeware_badger.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
@@ -31513,12 +31521,14 @@ pimoroni_badgeware_badger.menu.uploadmethod.picotool=Picotool
 pimoroni_badgeware_badger.menu.uploadmethod.picotool.build.ram_length=512k
 pimoroni_badgeware_badger.menu.uploadmethod.picotool.build.debugscript=picoprobe.tcl
 pimoroni_badgeware_badger.menu.uploadmethod.picotool.build.picodebugflags=-DENABLE_PICOTOOL_USB
+pimoroni_badgeware_badger.menu.uploadmethod.picotool.upload.wait_for_upload_port=false
 pimoroni_badgeware_badger.menu.uploadmethod.picotool.upload.maximum_data_size=524288
 pimoroni_badgeware_badger.menu.uploadmethod.picotool.upload.tool=picotool
 pimoroni_badgeware_badger.menu.uploadmethod.picotool.upload.tool.default=picotool
 pimoroni_badgeware_badger.menu.uploadmethod.picoprobe_cmsis_dap=Picoprobe/Debugprobe (CMSIS-DAP)
 pimoroni_badgeware_badger.menu.uploadmethod.picoprobe_cmsis_dap.build.ram_length=512k
 pimoroni_badgeware_badger.menu.uploadmethod.picoprobe_cmsis_dap.build.debugscript=picoprobe_cmsis_dap.tcl
+pimoroni_badgeware_badger.menu.uploadmethod.picoprobe_cmsis_dap.upload.wait_for_upload_port=false
 pimoroni_badgeware_badger.menu.uploadmethod.picoprobe_cmsis_dap.upload.maximum_data_size=524288
 pimoroni_badgeware_badger.menu.uploadmethod.picoprobe_cmsis_dap.upload.tool=picoprobe_cmsis_dap
 pimoroni_badgeware_badger.menu.uploadmethod.picoprobe_cmsis_dap.upload.tool.default=picoprobe_cmsis_dap
