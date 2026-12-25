@@ -31225,7 +31225,7 @@ pimoroni_badgeware_badger.build.boot2=none
 pimoroni_badgeware_badger.build.usb_manufacturer="Pimoroni"
 pimoroni_badgeware_badger.build.usb_product="Badger 2350"
 pimoroni_badgeware_badger.build.psram_length=0x800000
-pimoroni_badgeware_badger.build.extra_flags=-DPICO_CYW43_SUPPORTED=1 -DCYW43_PIN_WL_DYNAMIC=0 -DPICO_CYW43_PINOUT={23,24,24,24,29,25}
+pimoroni_badgeware_badger.build.extra_flags=-DPICO_CYW43_SUPPORTED=1 -DPICO_CYW43_PINOUT=23,24,24,24,29,25
 pimoroni_badgeware_badger.menu.flash.16777216_0=16MB (no FS)
 pimoroni_badgeware_badger.menu.flash.16777216_0.upload.maximum_size=16769024
 pimoroni_badgeware_badger.menu.flash.16777216_0.build.flash_total=16777216

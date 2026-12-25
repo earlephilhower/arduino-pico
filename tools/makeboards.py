@@ -737,7 +737,7 @@ MakeBoard("pimoroni_servo2040", "rp2040", "Pimoroni", "Servo2040", "0x2e8a", "0x
 MakeBoard("pimoroni_tiny2040", "rp2040", "Pimoroni", "Tiny2040", "0x2e8a", "0x100a", 500, "PIMORONI_TINY2040", 2, 0, "boot2_w25q64jv_4_padded_checksum")
 MakeBoard("pimoroni_tiny2350", "rp2350", "Pimoroni", "Tiny2350", "0x2e8a", "0x100b", 500, "PIMORONI_TINY2350", 4, 0, "none")
 MakeBoard("pimoroni_explorer", "rp2350", "Pimoroni", "Explorer", "0x2e8a", "0x10c0", 500, "PIMORONI_EXPLORER", 16, 0, "none")
-MakeBoard("pimoroni_badgeware_badger", "rp2350", "Pimoroni", "Badger 2350", "0x2e8a", "0x1100", 500, "PIMORONI_BADGER_EINK", 16, 8, "none", ["PICO_CYW43_SUPPORTED=1", "CYW43_PIN_WL_DYNAMIC=0", "PICO_CYW43_PINOUT={23,24,24,24,29,25}"])
+MakeBoard("pimoroni_badgeware_badger", "rp2350", "Pimoroni", "Badger 2350", "0x2e8a", "0x1100", 500, "PIMORONI_BADGER_EINK", 16, 8, "none", ["PICO_CYW43_SUPPORTED=1", "PICO_CYW43_PINOUT=23,24,24,24,29,25"])
 
 # Pintronix
 MakeBoard("pintronix_pinmax", "rp2040", "Pintronix", "PinMax", "0x2e8a", "0x9101", 250, "PINTRONIX_PINMAX", 4, 0, "boot2_w25q080_2_padded_checksum")

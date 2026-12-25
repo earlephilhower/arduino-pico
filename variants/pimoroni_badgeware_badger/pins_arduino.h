@@ -1,6 +1,5 @@
 #pragma once
 
-#include <cstdint>
 #include <stdint.h>
 
 #include <cyw43_wrappers.h>
@@ -34,10 +33,12 @@
 // SPI
 #define PIN_EPAPER_BUSY (16u)
 #define PIN_EPAPER_CS (17u)
-#define PIN_EPAPER_SCLK (18u)
-#define PIN_EPAPER_MOSI (19u)
-#define PIN_EPAPER_DC (20u)
-#define PIN_EPAPER_RES (21u)
+#define PIN_SPI0_SCK (18u)
+#define PIN_SPI0_MOSI (19u)
+#define PIN_SPI0_MISO (31)
+#define PIN_SPI0_DC (20u)
+#define PIN_SPI0_RESET (21u)
+#define PIN_SPI0_SS PIN_EPAPER_CS
 
 // Wire
 #define PIN_WIRE0_SDA (4u)
@@ -48,6 +49,13 @@
 #define SERIAL_HOWMANY (0u)
 #define SPI_HOWMANY (1u)
 #define WIRE_HOWMANY (1u)
+
+// No SPI
+
+#define PIN_SERIAL1_TX (31)
+#define PIN_SERIAL1_RX (31)
+#define PIN_SERIAL2_TX (31)
+#define PIN_SERIAL2_RX (31)
 
 // PSRAM
 #define RP2350_PSRAM_CS (8u)
