@@ -115,6 +115,7 @@ Read the [Contributing Guide](https://github.com/earlephilhower/arduino-pico/blo
 * Pimoroni Tiny2040
 * Pimoroni Tiny2350
 * Pimoroni Explorer
+* Pimoroni Badger 2350
 * Pintronix PinMax
 * RAKwireless RAK11300
 * redscorp RP2040-Eins
