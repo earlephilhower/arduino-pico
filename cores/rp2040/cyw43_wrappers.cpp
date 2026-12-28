@@ -190,6 +190,51 @@ extern "C" void __pinMode(pin_size_t pin, PinMode mode);
 extern "C" void __digitalWrite(pin_size_t pin, PinStatus val);
 extern "C" PinStatus __digitalRead(pin_size_t pin);
 
+// WiFi.powerOff() is in effect: set by powerOff(), cleared by powerOn().  The driver powers the chip up again by itself when a call needs it
+// (WiFi.begin(), a scan, an LED write), so the chip counts as off only while WL_ON is low as well.  WiFi.isPoweredOn() and the GPIO check
+// below read this one place.
+static bool __cywOffRequested = false;
+
+extern "C" bool __cyw43PoweredOff() {
+    return __cywOffRequested && !gpio_get_out_level(CYW43_PIN_WL_REG_ON);
+}
+
+extern "C" void __cyw43SetOffRequested(bool off) {
+    __cywOffRequested = off;
+}
+
+// analogRead(29) is VSYS / 3 on the Pico W / Pico 2 W.  The divider (R5 20 kOhm, then Q1, then R6 10 kOhm to ground) is connected by Q1, whose gate is GPIO25 (the
+// chip's select line), and GPIO29 is the chip's clock while the chip is powered.  With the chip off, analogRead(29) turns the divider on for the read only (it draws
+// about 0.12 mA at 3.7 V while it is on) and gives GPIO25 back as an input; the divider is settled a few microseconds after GPIO25 goes high.
+extern "C" bool __cyw43VsysReadBegin(pin_size_t pin) {
+    if ((CYW43_PIN_WL_CS != 25) || (CYW43_PIN_WL_CLOCK != 29) || (pin != CYW43_PIN_WL_CLOCK) || !__cyw43PoweredOff()) {
+        return false;
+    }
+    gpio_init(CYW43_PIN_WL_CS);
+    gpio_set_dir(CYW43_PIN_WL_CS, GPIO_OUT);
+    gpio_put(CYW43_PIN_WL_CS, 1);
+    adc_gpio_init(CYW43_PIN_WL_CLOCK); // the chip's clock pin (a PIO pin) back to an ADC input
+    busy_wait_us(50);
+    return true;
+}
+
+extern "C" void __cyw43VsysReadEnd(bool switched) {
+    if (switched) {
+        gpio_put(CYW43_PIN_WL_CS, 0);                 // discharge the FET's gate (it stays on while the pin floats with the gate charged), then release the pin as the driver left it
+        busy_wait_us(5);
+        gpio_set_dir(CYW43_PIN_WL_CS, GPIO_IN);
+        gpio_set_function(CYW43_PIN_WL_CS, GPIO_FUNC_NULL);
+    }
+}
+
+// What a CYW43 GPIO call (LED_BUILTIN and the chip's other GPIOs, pins 64 and up) does while WiFi.powerOff() is in effect.  The chip cannot answer:
+// panic with a message rather than a silent LED that never lights.  Making it a silent no-op instead is a change in this one function.
+static void __cywGpioOffCheck(pin_size_t pin) {
+    if (__cyw43PoweredOff()) {
+        panic("CYW43 GPIO %d (pin %d) used while WiFi.powerOff() is in effect; call WiFi.powerOn() first", pin - 64, pin);
+    }
+}
+
 extern "C" void cyw43_pinMode(pin_size_t pin, PinMode mode) {
 #if defined PIN_LED
     if (!__isPicoW && (pin == PIN_LED)) {
@@ -212,6 +257,7 @@ extern "C" void cyw43_digitalWrite(pin_size_t pin, PinStatus val) {
     if (pin < 64) {
         __digitalWrite(pin, val);
     } else {
+        __cywGpioOffCheck(pin);
         cyw43_arch_gpio_put(pin - 64, val == HIGH ? 1 : 0);
     }
 }
@@ -225,6 +271,7 @@ extern "C" PinStatus cyw43_digitalRead(pin_size_t pin) {
     if (pin < 64) {
         return __digitalRead(pin);
     } else {
+        __cywGpioOffCheck(pin);
         return cyw43_arch_gpio_get(pin - 64) ? HIGH : LOW;
     }
 }
