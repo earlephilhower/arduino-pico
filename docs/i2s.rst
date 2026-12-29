@@ -74,6 +74,9 @@ Call before ``I2S::begin()``
 bool setMCLKmult(int mult)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Sets the sample rate to MCLK multiplier value.  Only multiples of 64 are valid.
+MCLK is kept at exactly this multiple of the sample rate whenever the multiplier
+is a whole multiple of the number of bit clocks per sample.  The sample rate
+itself is only exact when the system clock is a multiple of MCLK.
 Call before ``I2S::begin()``
 
 bool setBitsPerSample(int bits)
@@ -100,6 +103,9 @@ Changes the system clock to optimise for the desired samplerate for well known s
 If the sample rate is not included in the scan in ``I2SBrute.ino``, the sysclock will remain unchanged.
 Note that using ``setSysClk()`` may affect the timing of other sysclk-dependent functions.
 Should be called before any I2S functions and any other sysclk dependent initialisations.
+When MCLK is enabled the system clock is instead chosen to be as close as possible to a
+multiple of MCLK, for any sample rate.  For this ``setMCLK()`` or ``setMCLKmult()``
+need to be called before ``setSysClk()``.
 
 bool setLSBJFormat()
 ~~~~~~~~~~~~~~~~~~~~
