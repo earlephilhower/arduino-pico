@@ -23,10 +23,10 @@
 #define pio_i2s_mclk_pio_version 0
 
 static __pio_const uint16_t pio_i2s_mclk_program_instructions[] = {
-            //     .wrap_target
+    //     .wrap_target
     0xe001, //  0: set    pins, 1
     0xe000, //  1: set    pins, 0
-            //     .wrap
+    //     .wrap
 };
 
 #if !PICO_NO_HARDWARE
@@ -56,7 +56,7 @@ static inline pio_sm_config pio_i2s_mclk_program_get_default_config(uint offset)
 #define pio_i2s_out_pio_version 0
 
 static __pio_const uint16_t pio_i2s_out_program_instructions[] = {
-            //     .wrap_target
+    //     .wrap_target
     0xa822, //  0: mov    x, y            side 1
     0x6001, //  1: out    pins, 1         side 0
     0x0841, //  2: jmp    x--, 1          side 1
@@ -65,7 +65,7 @@ static __pio_const uint16_t pio_i2s_out_program_instructions[] = {
     0x7001, //  5: out    pins, 1         side 2
     0x1845, //  6: jmp    x--, 5          side 3
     0x6001, //  7: out    pins, 1         side 0
-            //     .wrap
+    //     .wrap
 };
 
 #if !PICO_NO_HARDWARE
@@ -99,7 +99,7 @@ static __pio_const uint16_t pio_i2s_out_slave_16_program_instructions[] = {
     0x2020, //  0: wait   0 pin, 0
     0x20a0, //  1: wait   1 pin, 0
     0x00c0, //  2: jmp    pin, 0
-            //     .wrap_target
+    //     .wrap_target
     0x8080, //  3: pull   noblock
     0x2020, //  4: wait   0 pin, 0
     0x6001, //  5: out    pins, 1
@@ -110,7 +110,7 @@ static __pio_const uint16_t pio_i2s_out_slave_16_program_instructions[] = {
     0x6001, // 10: out    pins, 1
     0x20a0, // 11: wait   1 pin, 0
     0x00c9, // 12: jmp    pin, 9
-            //     .wrap
+    //     .wrap
 };
 
 #if !PICO_NO_HARDWARE
@@ -143,7 +143,7 @@ static __pio_const uint16_t pio_i2s_out_slave_32_program_instructions[] = {
     0x2020, //  0: wait   0 pin, 0
     0x20a0, //  1: wait   1 pin, 0
     0x00c0, //  2: jmp    pin, 0
-            //     .wrap_target
+    //     .wrap_target
     0x8080, //  3: pull   noblock
     0x2020, //  4: wait   0 pin, 0
     0x6001, //  5: out    pins, 1
@@ -155,7 +155,7 @@ static __pio_const uint16_t pio_i2s_out_slave_32_program_instructions[] = {
     0x6001, // 11: out    pins, 1
     0x20a0, // 12: wait   1 pin, 0
     0x00ca, // 13: jmp    pin, 10
-            //     .wrap
+    //     .wrap
 };
 
 #if !PICO_NO_HARDWARE
@@ -185,12 +185,12 @@ static inline pio_sm_config pio_i2s_out_slave_32_program_get_default_config(uint
 #define pio_tdm_out_pio_version 0
 
 static __pio_const uint16_t pio_tdm_out_program_instructions[] = {
-            //     .wrap_target
+    //     .wrap_target
     0xb822, //  0: mov    x, y            side 3
     0x6001, //  1: out    pins, 1         side 0
     0x0841, //  2: jmp    x--, 1          side 1
     0x7001, //  3: out    pins, 1         side 2
-            //     .wrap
+    //     .wrap
 };
 
 #if !PICO_NO_HARDWARE
@@ -221,14 +221,14 @@ static inline pio_sm_config pio_tdm_out_program_get_default_config(uint offset) 
 #define pio_tdm_inout_pio_version 0
 
 static __pio_const uint16_t pio_tdm_inout_program_instructions[] = {
-            //     .wrap_target
+    //     .wrap_target
     0xa922, //  0: mov    x, y            side 1 [1]
     0x6001, //  1: out    pins, 1         side 0
     0x4001, //  2: in     pins, 1         side 0
     0x1941, //  3: jmp    x--, 1          side 3 [1]
     0x5001, //  4: in     pins, 1         side 2
     0x7001, //  5: out    pins, 1         side 2
-            //     .wrap
+    //     .wrap
 };
 
 #if !PICO_NO_HARDWARE
@@ -259,7 +259,7 @@ static inline pio_sm_config pio_tdm_inout_program_get_default_config(uint offset
 #define pio_lsbj_out_pio_version 0
 
 static __pio_const uint16_t pio_lsbj_out_program_instructions[] = {
-            //     .wrap_target
+    //     .wrap_target
     0xa822, //  0: mov    x, y            side 1
     0x7001, //  1: out    pins, 1         side 2
     0x1841, //  2: jmp    x--, 1          side 3
@@ -268,7 +268,7 @@ static __pio_const uint16_t pio_lsbj_out_program_instructions[] = {
     0x6001, //  5: out    pins, 1         side 0
     0x0845, //  6: jmp    x--, 5          side 1
     0x6001, //  7: out    pins, 1         side 0
-            //     .wrap
+    //     .wrap
 };
 
 #if !PICO_NO_HARDWARE
@@ -299,7 +299,7 @@ static inline pio_sm_config pio_lsbj_out_program_get_default_config(uint offset)
 #define pio_i2s_in_pio_version 0
 
 static __pio_const uint16_t pio_i2s_in_program_instructions[] = {
-            //     .wrap_target
+    //     .wrap_target
     0xa022, //  0: mov    x, y            side 0
     0x4801, //  1: in     pins, 1         side 1
     0x0041, //  2: jmp    x--, 1          side 0
@@ -308,7 +308,7 @@ static __pio_const uint16_t pio_i2s_in_program_instructions[] = {
     0x5801, //  5: in     pins, 1         side 3
     0x1045, //  6: jmp    x--, 5          side 2
     0x5801, //  7: in     pins, 1         side 3
-            //     .wrap
+    //     .wrap
 };
 
 #if !PICO_NO_HARDWARE
@@ -342,7 +342,7 @@ static __pio_const uint16_t pio_i2s_in_slave_program_instructions[] = {
     0x2021, //  0: wait   0 pin, 1
     0x20a1, //  1: wait   1 pin, 1
     0x00c0, //  2: jmp    pin, 0
-            //     .wrap_target
+    //     .wrap_target
     0x2021, //  3: wait   0 pin, 1
     0x20a1, //  4: wait   1 pin, 1
     0x4001, //  5: in     pins, 1
@@ -352,7 +352,7 @@ static __pio_const uint16_t pio_i2s_in_slave_program_instructions[] = {
     0x20a1, //  9: wait   1 pin, 1
     0x4001, // 10: in     pins, 1
     0x00c8, // 11: jmp    pin, 8
-            //     .wrap
+    //     .wrap
 };
 
 #if !PICO_NO_HARDWARE
@@ -383,7 +383,7 @@ static inline pio_sm_config pio_i2s_in_slave_program_get_default_config(uint off
 
 static __pio_const uint16_t pio_i2s_inout_program_instructions[] = {
     0x4801, //  0: in     pins, 1         side 1
-            //     .wrap_target
+    //     .wrap_target
     0xa822, //  1: mov    x, y            side 1
     0x6101, //  2: out    pins, 1         side 0 [1]
     0x4801, //  3: in     pins, 1         side 1
@@ -396,7 +396,7 @@ static __pio_const uint16_t pio_i2s_inout_program_instructions[] = {
     0x1848, // 10: jmp    x--, 8          side 3
     0x6101, // 11: out    pins, 1         side 0 [1]
     0x4801, // 12: in     pins, 1         side 1
-            //     .wrap
+    //     .wrap
 };
 
 #if !PICO_NO_HARDWARE
@@ -430,7 +430,7 @@ static __pio_const uint16_t pio_i2s_inout_slave_16_program_instructions[] = {
     0x2020, //  0: wait   0 pin, 0
     0x20a0, //  1: wait   1 pin, 0
     0x00c0, //  2: jmp    pin, 0
-            //     .wrap_target
+    //     .wrap_target
     0x8080, //  3: pull   noblock
     0x2020, //  4: wait   0 pin, 0
     0x6001, //  5: out    pins, 1
@@ -444,7 +444,7 @@ static __pio_const uint16_t pio_i2s_inout_slave_16_program_instructions[] = {
     0x4001, // 13: in     pins, 1
     0x00ca, // 14: jmp    pin, 10
     0x8000, // 15: push   noblock
-            //     .wrap
+    //     .wrap
 };
 
 #if !PICO_NO_HARDWARE
@@ -477,7 +477,7 @@ static __pio_const uint16_t pio_i2s_inout_slave_32_program_instructions[] = {
     0x2020, //  0: wait   0 pin, 0
     0x20a0, //  1: wait   1 pin, 0
     0x00c0, //  2: jmp    pin, 0
-            //     .wrap_target
+    //     .wrap_target
     0x8080, //  3: pull   noblock
     0x2020, //  4: wait   0 pin, 0
     0x6001, //  5: out    pins, 1
@@ -493,7 +493,7 @@ static __pio_const uint16_t pio_i2s_inout_slave_32_program_instructions[] = {
     0x4001, // 15: in     pins, 1
     0x00cc, // 16: jmp    pin, 12
     0x8000, // 17: push   noblock
-            //     .wrap
+    //     .wrap
 };
 
 #if !PICO_NO_HARDWARE
