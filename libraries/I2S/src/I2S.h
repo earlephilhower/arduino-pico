@@ -177,6 +177,8 @@ private:
     void *_cbdataOutput;
 
     void MCLKbegin();
+    int _MCLKDivider();
+    int _bitClkDivider();
 
     AudioBufferManager *_arbInput;
     AudioBufferManager *_arbOutput;

@@ -23,6 +23,7 @@
 #include "I2S.h"
 #include "pio_i2s.pio.h"
 #include <pico/stdlib.h>
+#include <hardware/pll.h>
 
 
 I2S::I2S(PinMode direction, pin_size_t bclk, pin_size_t data, pin_size_t mclk, pin_size_t data_rx) {
@@ -66,6 +67,7 @@ I2S::I2S(PinMode direction, pin_size_t bclk, pin_size_t data, pin_size_t mclk, p
     _multMCLK = 256;
     _isSlave = false;
     _pgm = nullptr;
+    _i2sMCLK = nullptr;
 }
 
 I2S::~I2S() {
@@ -149,8 +151,10 @@ bool I2S::setFrequency(int newFreq) {
             pio_sm_set_clkdiv_int_frac(_pio, _sm, 1, 0);
         } else {
             if (_MCLKenabled) {
-                int bitClk = _freq * _bps * (_isTDM ? (double)_tdmChannels : 2.0) /* channels */ * (_isInput && _isOutput ? 4.0 : 2.0) /* edges per clock */;
-                pio_sm_set_clkdiv_int_frac(_pio, _sm, clock_get_hz(clk_sys) / bitClk, 0);
+                pio_sm_set_clkdiv_int_frac(_pio, _sm, _bitClkDivider(), 0);
+                if (_i2sMCLK) {
+                    pio_sm_set_clkdiv_int_frac(_pioMCLK, _smMCLK, _MCLKDivider(), 0);
+                }
             } else {
                 float bitClk = _freq * _bps * (_isTDM ? (double)_tdmChannels : 2.0) /* channels */ * (_isInput && _isOutput ? 4.0 : 2.0) /* edges per clock */;
                 pio_sm_set_clkdiv(_pio, _sm, (float)clock_get_hz(clk_sys) / bitClk);
@@ -161,6 +165,49 @@ bool I2S::setFrequency(int newFreq) {
 }
 
 bool I2S::setSysClk(int samplerate) { // optimise sys_clk for desired samplerate
+    if (_MCLKenabled) {
+        // MCLK is divided down from the system clock by a whole number and the bit clock follows
+        // it, so the sample rate is only as accurate as the system clock is close to a multiple
+        // of MCLK.  Look for the PLL setting which comes closest, within the range of system
+        // clocks used by the table below.
+#ifdef PICO_RP2350
+        const uint32_t minHz = 100000000, maxHz = 156000000;
+#else
+        const uint32_t minHz = 150000000, maxHz = 216000000;
+#endif
+        uint32_t mClk = (uint32_t)_multMCLK * samplerate * 2 /* edges per clock */;
+        uint32_t best = 0;
+        uint64_t bestError = UINT64_MAX; // In parts per billion of the sample rate
+        uint32_t bestDistance = UINT32_MAX;
+        for (uint32_t fbdiv = PICO_PLL_VCO_MIN_FREQ_HZ / XOSC_HZ; mClk && (fbdiv <= PICO_PLL_VCO_MAX_FREQ_HZ / XOSC_HZ); fbdiv++) {
+            uint32_t vco = fbdiv * XOSC_HZ;
+            if (vco < PICO_PLL_VCO_MIN_FREQ_HZ) {
+                continue;
+            }
+            for (uint32_t postdiv1 = 1; postdiv1 <= 7; postdiv1++) {
+                for (uint32_t postdiv2 = 1; postdiv2 <= postdiv1; postdiv2++) {
+                    if (vco % (postdiv1 * postdiv2)) {
+                        continue;
+                    }
+                    uint32_t hz = vco / (postdiv1 * postdiv2);
+                    if ((hz < minHz) || (hz > maxHz) || (hz < mClk)) {
+                        continue;
+                    }
+                    uint64_t error = (uint64_t)(hz % mClk) * 1000000000ULL / hz;
+                    uint32_t distance = hz > (uint32_t)F_CPU ? hz - (uint32_t)F_CPU : (uint32_t)F_CPU - hz;
+                    // Stay as close as possible to the configured CPU speed between equals
+                    if ((error < bestError) || ((error == bestError) && (distance < bestDistance))) {
+                        best = hz;
+                        bestError = error;
+                        bestDistance = distance;
+                    }
+                }
+            }
+        }
+        if (best) {
+            return set_sys_clock_hz(best, false);
+        }
+    }
     if (_isInput && _isOutput) {
         samplerate *= 2; // We need 4 clocks per bit, not 2, in dual mode
     }
@@ -306,13 +353,37 @@ void I2S::onReceive(void(*fn)(void *), void *cbData) {
     }
 }
 
+int I2S::_MCLKDivider() {
+    int mClk = _multMCLK * _freq * 2.0 /* edges per clock */;
+    int div = clock_get_hz(clk_sys) / mClk;
+    return div > 0 ? div : 1;
+}
+
+int I2S::_bitClkDivider() {
+    // PIO clocks per sample for the bit clock and for MCLK
+    int bitClkPerSample = _bps * (_isTDM ? _tdmChannels : 2) /* channels */ * (_isInput && _isOutput ? 4 : 2) /* edges per clock */;
+    int mClkPerSample = _multMCLK * 2 /* edges per clock */;
+
+    // Both dividers are whole numbers.  Dividing the system clock separately for each of them
+    // leaves MCLK at something other than _multMCLK times the sample rate unless the system
+    // clock happens to be a multiple of both.  Derive the bit clock divider from the MCLK one
+    // instead, so that the two clocks always keep their ratio.
+    int mClkSysPerSample = _MCLKDivider() * mClkPerSample;
+    if ((mClkSysPerSample % bitClkPerSample) == 0) {
+        return mClkSysPerSample / bitClkPerSample;
+    }
+
+    // The ratio between the clocks is not a whole number, they can only be approximated
+    int div = clock_get_hz(clk_sys) / (_freq * bitClkPerSample);
+    return div > 0 ? div : 1;
+}
+
 void I2S::MCLKbegin() {
     int off = 0;
     _i2sMCLK = new PIOProgram(&pio_i2s_mclk_program);
     _i2sMCLK->prepare(&_pioMCLK, &_smMCLK, &off, _pinMCLK, 1); // not sure how to use the same PIO
     pio_i2s_MCLK_program_init(_pioMCLK, _smMCLK, off, _pinMCLK);
-    int mClk = _multMCLK * _freq * 2.0 /* edges per clock */;
-    pio_sm_set_clkdiv_int_frac(_pioMCLK, _smMCLK, clock_get_hz(clk_sys) / mClk, 0);
+    pio_sm_set_clkdiv_int_frac(_pioMCLK, _smMCLK, _MCLKDivider(), 0);
     pio_sm_set_enabled(_pioMCLK, _smMCLK, true);
 }
 
