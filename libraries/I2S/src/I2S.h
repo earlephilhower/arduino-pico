@@ -181,6 +181,7 @@ private:
     AudioBufferManager *_arbInput;
     AudioBufferManager *_arbOutput;
     pio_program_t *swap2SideSet(const pio_program_t *src);
+    const pio_program_t *setWaitPin(const pio_program_t *src, int pin);
     pio_program_t *_pgm;
     PIOProgram *_i2s;
     PIOProgram *_i2sMCLK;

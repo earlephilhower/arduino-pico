@@ -39,8 +39,12 @@ any input or output can happen.
 bool setSlave()
 ~~~~~~~~~~~~~~~
 Enables slave mode.  BCLK and LRCLK are inputs and used to control the
-timing of the DOUT output.  Only normal I2S output and input modes are
-supported in slave mode.
+timing of the DOUT output.  Only normal I2S output, input and bidirectional
+modes are supported in slave mode.
+
+In bidirectional slave mode ``setBCLK``, ``setDOUT`` and ``setDIN`` may be any
+pins, with LRCLK on the pin after BCLK.  Each channel is expected to take as
+many bit clocks as there are bits per sample.
 
 In I2S input slave mode, the clock pins and swapClocks are ignored.  The pins
 must be consecutive starting with DIN, then BCLK, then LRCLK.

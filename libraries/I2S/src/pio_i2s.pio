@@ -236,6 +236,79 @@ right1:
     in pins, 1       side 0b01
 .wrap  ; Loop back to beginning...
 
+.program pio_i2s_inout_slave_16
+; The C code replaces the pin of every "wait" with BCLK relative to DIN, so that DIN, DOUT,
+; BCLK and LRCLK can be on any pins (see I2S::setWaitPin)
+; Words are pulled and pushed at the channel boundaries seen on LRCLK and never block, so the
+; state machine can not lose its place in the frame: silence (X) is sent on underflow and
+; received words are dropped on overflow.
+
+; IN 0 = DIN
+; OUT 0 = DOUT
+; EXECCTRL_JMP_PIN = LRCLK
+
+waitfirstbit:
+    wait 0 pin 0
+    wait 1 pin 0
+    jmp pin waitfirstbit ; LRCLK1 == right channel, so if high keep waiting
+
+.wrap_target
+    pull noblock
+xferleft:
+    wait 0 pin 0 ; Falling edge start sending
+    out pins, 1  ; Shift out a bit
+    wait 1 pin 0 ; Both ends grab data here
+    in pins, 1   ; Shift in a bit
+    jmp pin xferright ; LRCLK == 1 => right channel
+    jmp xferleft
+
+xferright:
+    wait 0 pin 0 ; Falling edge start sending
+    out pins, 1  ; Shift out a bit
+    wait 1 pin 0 ; Both ends grab data here
+    in pins, 1   ; Shift in a bit
+    jmp pin xferright ; LRCLK == 1 => right channel
+    push noblock
+.wrap
+
+.program pio_i2s_inout_slave_32
+; The C code replaces the pin of every "wait" with BCLK relative to DIN, so that DIN, DOUT,
+; BCLK and LRCLK can be on any pins (see I2S::setWaitPin)
+; Words are pulled and pushed at the channel boundaries seen on LRCLK and never block, so the
+; state machine can not lose its place in the frame: silence (X) is sent on underflow and
+; received words are dropped on overflow.
+
+; IN 0 = DIN
+; OUT 0 = DOUT
+; EXECCTRL_JMP_PIN = LRCLK
+
+waitfirstbit:
+    wait 0 pin 0
+    wait 1 pin 0
+    jmp pin waitfirstbit ; LRCLK1 == right channel, so if high keep waiting
+
+.wrap_target
+    pull noblock
+xferleft:
+    wait 0 pin 0 ; Falling edge start sending
+    out pins, 1  ; Shift out a bit
+    wait 1 pin 0 ; Both ends grab data here
+    in pins, 1   ; Shift in a bit
+    jmp pin nextright ; LRCLK == 1 => right channel
+    jmp xferleft
+
+nextright:
+    push noblock
+    pull noblock
+xferright:
+    wait 0 pin 0 ; Falling edge start sending
+    out pins, 1  ; Shift out a bit
+    wait 1 pin 0 ; Both ends grab data here
+    in pins, 1   ; Shift in a bit
+    jmp pin xferright ; LRCLK == 1 => right channel
+    push noblock
+.wrap
+
 
 % c-sdk {
 
@@ -447,6 +520,33 @@ static inline void pio_i2s_in_slave_program_init I2S_INIT_PARAMS {
     pio_sm_set_consecutive_pindirs(pio, sm, data_in_pin, 3, false);
 }
 
+
+
+static inline void pio_i2s_inout_slave_program_init I2S_INIT_PARAMS {
+    I2S_INIT_PARAMS_VOID;
+    pio_gpio_init(pio, data_in_pin);
+    pio_gpio_init(pio, data_out_pin);
+    pio_gpio_init(pio, clock_pin_base);
+    pio_gpio_init(pio, clock_pin_base + 1);
+
+    // 16-bits does a pull and a push every L+R frame.  24/32 bits do them every L or R side
+    pio_sm_config sm_config = bits > 16 ? pio_i2s_inout_slave_32_program_get_default_config(offset) : pio_i2s_inout_slave_16_program_get_default_config(offset);
+
+    sm_config_set_in_pins(&sm_config, data_in_pin);
+    sm_config_set_out_pins(&sm_config, data_out_pin, 1);
+    sm_config_set_jmp_pin(&sm_config, clock_pin_base + 1);
+
+    sm_config_set_in_shift(&sm_config, false, false, (bits <= 16) ? 2 * bits : bits);
+    sm_config_set_out_shift(&sm_config, false, false, (bits <= 16) ? 2 * bits : bits);
+
+    pio_sm_init(pio, sm, offset, &sm_config);
+
+    pio_sm_set_consecutive_pindirs(pio, sm, data_in_pin, 1, false);
+    pio_sm_set_consecutive_pindirs(pio, sm, data_out_pin, 1, true);
+    pio_sm_set_consecutive_pindirs(pio, sm, clock_pin_base, 2, false);
+
+    pio_sm_exec(pio, sm, pio_encode_set(pio_x, 0));
+}
 
 
 static inline void pio_i2s_inout_program_init I2S_INIT_PARAMS {
