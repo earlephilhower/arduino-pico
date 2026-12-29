@@ -416,6 +416,102 @@ static inline pio_sm_config pio_i2s_inout_program_get_default_config(uint offset
     sm_config_set_sideset(&c, 2, false, false);
     return c;
 }
+#endif
+
+// ---------------------- //
+// pio_i2s_inout_slave_16 //
+// ---------------------- //
+
+#define pio_i2s_inout_slave_16_wrap_target 3
+#define pio_i2s_inout_slave_16_wrap 15
+#define pio_i2s_inout_slave_16_pio_version 0
+
+static __pio_const uint16_t pio_i2s_inout_slave_16_program_instructions[] = {
+    0x2020, //  0: wait   0 pin, 0
+    0x20a0, //  1: wait   1 pin, 0
+    0x00c0, //  2: jmp    pin, 0
+    //     .wrap_target
+    0x8080, //  3: pull   noblock
+    0x2020, //  4: wait   0 pin, 0
+    0x6001, //  5: out    pins, 1
+    0x20a0, //  6: wait   1 pin, 0
+    0x4001, //  7: in     pins, 1
+    0x00ca, //  8: jmp    pin, 10
+    0x0004, //  9: jmp    4
+    0x2020, // 10: wait   0 pin, 0
+    0x6001, // 11: out    pins, 1
+    0x20a0, // 12: wait   1 pin, 0
+    0x4001, // 13: in     pins, 1
+    0x00ca, // 14: jmp    pin, 10
+    0x8000, // 15: push   noblock
+    //     .wrap
+};
+
+#if !PICO_NO_HARDWARE
+static __pio_const struct pio_program pio_i2s_inout_slave_16_program = {
+    .instructions = pio_i2s_inout_slave_16_program_instructions,
+    .length = 16,
+    .origin = -1,
+    .pio_version = pio_i2s_inout_slave_16_pio_version,
+#if PICO_PIO_VERSION > 0
+    .used_gpio_ranges = 0x0
+#endif
+};
+
+static inline pio_sm_config pio_i2s_inout_slave_16_program_get_default_config(uint offset) {
+    pio_sm_config c = pio_get_default_sm_config();
+    sm_config_set_wrap(&c, offset + pio_i2s_inout_slave_16_wrap_target, offset + pio_i2s_inout_slave_16_wrap);
+    return c;
+}
+#endif
+
+// ---------------------- //
+// pio_i2s_inout_slave_32 //
+// ---------------------- //
+
+#define pio_i2s_inout_slave_32_wrap_target 3
+#define pio_i2s_inout_slave_32_wrap 17
+#define pio_i2s_inout_slave_32_pio_version 0
+
+static __pio_const uint16_t pio_i2s_inout_slave_32_program_instructions[] = {
+    0x2020, //  0: wait   0 pin, 0
+    0x20a0, //  1: wait   1 pin, 0
+    0x00c0, //  2: jmp    pin, 0
+    //     .wrap_target
+    0x8080, //  3: pull   noblock
+    0x2020, //  4: wait   0 pin, 0
+    0x6001, //  5: out    pins, 1
+    0x20a0, //  6: wait   1 pin, 0
+    0x4001, //  7: in     pins, 1
+    0x00ca, //  8: jmp    pin, 10
+    0x0004, //  9: jmp    4
+    0x8000, // 10: push   noblock
+    0x8080, // 11: pull   noblock
+    0x2020, // 12: wait   0 pin, 0
+    0x6001, // 13: out    pins, 1
+    0x20a0, // 14: wait   1 pin, 0
+    0x4001, // 15: in     pins, 1
+    0x00cc, // 16: jmp    pin, 12
+    0x8000, // 17: push   noblock
+    //     .wrap
+};
+
+#if !PICO_NO_HARDWARE
+static __pio_const struct pio_program pio_i2s_inout_slave_32_program = {
+    .instructions = pio_i2s_inout_slave_32_program_instructions,
+    .length = 18,
+    .origin = -1,
+    .pio_version = pio_i2s_inout_slave_32_pio_version,
+#if PICO_PIO_VERSION > 0
+    .used_gpio_ranges = 0x0
+#endif
+};
+
+static inline pio_sm_config pio_i2s_inout_slave_32_program_get_default_config(uint offset) {
+    pio_sm_config c = pio_get_default_sm_config();
+    sm_config_set_wrap(&c, offset + pio_i2s_inout_slave_32_wrap_target, offset + pio_i2s_inout_slave_32_wrap);
+    return c;
+}
 
 static inline void pio_i2s_MCLK_program_init(PIO pio, uint sm, uint offset, uint MCLK_pin) {
     pio_gpio_init(pio, MCLK_pin);
@@ -574,6 +670,25 @@ static inline void pio_i2s_in_slave_program_init I2S_INIT_PARAMS {
     sm_config_set_jmp_pin(&sm_config, data_in_pin + 2);
     pio_sm_init(pio, sm, offset, &sm_config);
     pio_sm_set_consecutive_pindirs(pio, sm, data_in_pin, 3, false);
+}
+static inline void pio_i2s_inout_slave_program_init I2S_INIT_PARAMS {
+    I2S_INIT_PARAMS_VOID;
+    pio_gpio_init(pio, data_in_pin);
+    pio_gpio_init(pio, data_out_pin);
+    pio_gpio_init(pio, clock_pin_base);
+    pio_gpio_init(pio, clock_pin_base + 1);
+    // 16-bits does a pull and a push every L+R frame.  24/32 bits do them every L or R side
+    pio_sm_config sm_config = bits > 16 ? pio_i2s_inout_slave_32_program_get_default_config(offset) : pio_i2s_inout_slave_16_program_get_default_config(offset);
+    sm_config_set_in_pins(&sm_config, data_in_pin);
+    sm_config_set_out_pins(&sm_config, data_out_pin, 1);
+    sm_config_set_jmp_pin(&sm_config, clock_pin_base + 1);
+    sm_config_set_in_shift(&sm_config, false, false, (bits <= 16) ? 2 * bits : bits);
+    sm_config_set_out_shift(&sm_config, false, false, (bits <= 16) ? 2 * bits : bits);
+    pio_sm_init(pio, sm, offset, &sm_config);
+    pio_sm_set_consecutive_pindirs(pio, sm, data_in_pin, 1, false);
+    pio_sm_set_consecutive_pindirs(pio, sm, data_out_pin, 1, true);
+    pio_sm_set_consecutive_pindirs(pio, sm, clock_pin_base, 2, false);
+    pio_sm_exec(pio, sm, pio_encode_set(pio_x, 0));
 }
 static inline void pio_i2s_inout_program_init I2S_INIT_PARAMS {
     I2S_INIT_PARAMS_VOID;

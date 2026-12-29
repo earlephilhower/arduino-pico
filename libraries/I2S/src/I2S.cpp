@@ -337,6 +337,50 @@ pio_program_t *I2S::swap2SideSet(const pio_program_t *in) {
 }
 
 
+// Programs with their "wait" instructions pointed at a pin.  PIOProgram identifies a program by its
+// address and leaves it loaded, so these are kept for reuse and never freed.
+struct I2SWaitPinProgram {
+    const pio_program_t *source;
+    int pin;
+    pio_program_t program;
+    I2SWaitPinProgram *next;
+};
+static I2SWaitPinProgram *_waitPinPrograms = nullptr;
+
+const pio_program_t *I2S::setWaitPin(const pio_program_t *in, int pin) {
+    // A "wait" reads a pin through the input mapping, which wraps around after 32 pins.  With the
+    // mapping starting at the data pin, giving a "wait" the distance to another pin reaches it
+    // wherever it is.
+    pin &= 0x1f;
+    for (I2SWaitPinProgram *p = _waitPinPrograms; p; p = p->next) {
+        if (p->source == in && p->pin == pin) {
+            return &p->program;
+        }
+    }
+
+    I2SWaitPinProgram *p = (I2SWaitPinProgram *)malloc(sizeof(I2SWaitPinProgram));
+    uint16_t *dest = (uint16_t *)malloc(in->length * sizeof(uint16_t));
+    if (!p || !dest) {
+        free(p);
+        free(dest);
+        return nullptr;
+    }
+    for (int i = 0; i < in->length; i++) {
+        uint16_t insn = in->instructions[i];
+        if ((insn & 0xe060) == 0x2020) { // WAIT with a pin as its source
+            insn = (insn & ~0x1f) | pin;
+        }
+        dest[i] = insn;
+    }
+    p->source = in;
+    p->pin = pin;
+    p->program = *in;
+    p->program.instructions = dest;
+    p->next = _waitPinPrograms;
+    _waitPinPrograms = p;
+    return &p->program;
+}
+
 bool I2S::begin() {
     if (_running) {
         return false;
@@ -350,6 +394,7 @@ bool I2S::begin() {
     // Probably should have started API with an enum/bitmask instead of bunch of flags, but we're here now...
     const pio_program *pgm;
     void (*init)(PIO pio, uint sm, uint offset, uint data_in_pin, uint data_out_pin, uint clock_pin_base, uint bits, uint channels);
+    bool waitsOnClock = false;
     const int _SLAVE = 1 << 0;
     const int _OUTPUT = 1 << 1;
     const int _INPUT = 1 << 2;
@@ -364,6 +409,15 @@ bool I2S::begin() {
             pgm = &pio_i2s_out_slave_16_program;
         }
         init = pio_i2s_out_slave_program_init;
+        break;
+    case _SLAVE + _OUTPUT + _INPUT:
+        if (_bps > 16) {
+            pgm = &pio_i2s_inout_slave_32_program;
+        } else {
+            pgm = &pio_i2s_inout_slave_16_program;
+        }
+        init = pio_i2s_inout_slave_program_init;
+        waitsOnClock = true;
         break;
     case _OUTPUT + _INPUT + _TDM:
         pgm = &pio_tdm_inout_program;
@@ -399,7 +453,15 @@ bool I2S::begin() {
         return false;
     }
 
-    if (_swapClocks) {
+    if (waitsOnClock) {
+        // BCLK is found relative to DIN
+        pgm = setWaitPin(pgm, (int)_pinBCLK - (int)_pinDIN);
+        if (!pgm) {
+            _running = false;
+            return false;
+        }
+        _i2s = new PIOProgram(pgm);
+    } else if (_swapClocks) {
         // If we swap, we need to save the generated bits and free on ::end
         _pgm = swap2SideSet(pgm);
         _i2s = new PIOProgram(_pgm);
